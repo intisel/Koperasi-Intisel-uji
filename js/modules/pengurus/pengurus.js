@@ -6,7 +6,19 @@ const pkIc = v => v === 'Y' ? '✅' : v === 'N' ? '❌' : '⏳';
 const pkTgl = s => s ? String(s).split('-').reverse().join('/') : '-';
 const pkLabel = {REVIEW_PENGURUS:'⏳ Direview Pengurus', MENUNGGU_PIMPINAN:'⏳ Menunggu Pimpinan', MENUNGGU_PENCAIRAN:'💸 Menunggu Pencairan', DISETUJUI:'✅ Disetujui (berjalan)', LUNAS:'🎉 Lunas', DITOLAK:'❌ Ditolak'};
 const pkBadge = j => j === 'KASBON' ? '<span class="badge" style="background:#fff3cd;color:#8a6100">KASBON</span> ' : '';
-const pkApi = async body => (await fetch(API_URL, {method:'POST', body:JSON.stringify(body)})).json();
+/* SUPER ADMIN: sesi SA bertindak sebagai salah satu peran (Pimpinan bawaan). "sbg" dikirim di tiap permintaan; server yang memutuskan (hanya sesi SA yang diindahkan). */
+let pkSa = sessionStorage.getItem('pk_sa') === '1', pkSbg = sessionStorage.getItem('pk_sbg') || 'PIM';
+const PK_SBG = {PIM:'Pimpinan', P1:'Penasehat', P2:'Ketua', P3:'Bendahara'};
+function pkSaHapus(){ pkSa = false; pkSbg = 'PIM'; try{ sessionStorage.removeItem('pk_sa'); sessionStorage.removeItem('pk_sbg'); }catch(e){} }
+const pkApi = async body => { if(pkSa && pkToken && !body.sbg) body = Object.assign({sbg: pkSbg}, body); return (await fetch(API_URL, {method:'POST', body:JSON.stringify(body)})).json(); };
+function pkSbgTampil(r){ // pilihan "Bertindak sebagai" di dasbor (hanya Super Admin)
+  const b = $('pkSbgBar'); if(!b) return; b.classList.toggle('hidden', !(r && r.sa !== undefined && pkSa)); if(!pkSa) return;
+  const sel = $('pkSbgSel'); if(sel) sel.value = pkSbg;
+}
+function pkSbgGanti(v){
+  if(!PK_SBG[v]) return; pkSbg = v; try{ sessionStorage.setItem('pk_sbg', v); }catch(e){}
+  if(currentRoute !== 'pengurus-dashboard') goReplace('pengurus-dashboard'); else pkMuat();
+}
 const pkPesan = (m, err, el) => { $(el || 'pkPesan').innerHTML = m ? `<div class="${err ? 'err' : 'ok'}">${esc(m)}</div>` : ''; };
 const pkEmailVal = () => $('pkEmail').value.trim().toLowerCase();
 const pkEmailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
@@ -17,7 +29,7 @@ function pkLihat(ids, on){ ids.forEach(i => $(i).type = on ? 'text' : 'password'
 function pengurusRender(name){
   if(name === 'pengurus'){
     if(pkToken) pkApi({a:'keluar', token:pkToken}).catch(() => {});
-    pkToken = ''; sessionStorage.removeItem('pk_token');
+    pkToken = ''; sessionStorage.removeItem('pk_token'); pkSaHapus();
     $('pkLogin').classList.remove('hidden'); $('pkDash').classList.add('hidden'); pkTab('pw');
   } else {
     $('pkLogin').classList.add('hidden'); $('pkDash').classList.remove('hidden');
@@ -43,12 +55,13 @@ function pkTab(t){
 }
 function pkMasuk(r){ // sesi berhasil dibuat
   pkToken = r.token; sessionStorage.setItem('pk_token', pkToken);
+  pkSa = r.jabatan === 'Super Admin'; pkSbg = 'PIM'; try{ sessionStorage.setItem('pk_sa', pkSa ? '1' : '0'); sessionStorage.setItem('pk_sbg', pkSbg); }catch(e){}
   ['pkKode','pkPw','pkAturKode','pkBaru','pkBaru2'].forEach(i => $(i).value = ''); $('pkKodeWrap').classList.add('hidden');
   goReplace('pengurus-dashboard'); // ganti layar login di riwayat: tombol back dari dasbor langsung ke halaman depan
 }
 function pkSesiHapus(){ // dipanggil saat berpindah ke Anggota: sesi pengurus dihapus
   if(pkToken){ pkApi({a:'keluar', token:pkToken}).catch(() => {}); }
-  pkToken = ''; sessionStorage.removeItem('pk_token');
+  pkToken = ''; sessionStorage.removeItem('pk_token'); pkSaHapus();
 }
 function pengurusBuka(){ // tombol Pengurus di halaman depan: sesi aktif -> langsung ke dasbor; sesi anggota dihapus
   if(typeof anggotaSesiHapus === 'function') anggotaSesiHapus();
@@ -139,11 +152,11 @@ async function pkKeluar(){
   if(typeof pkAsliToken !== 'undefined' && pkAsliToken){ pkLihatKeluar(); return; }
   if(!await dialogKonfirmasi('Apakah Anda yakin ingin keluar?')) return;
   try{ await pkApi({a:'keluar', token:pkToken}); }catch(e){}
-  pkToken = ''; sessionStorage.removeItem('pk_token');
+  pkToken = ''; sessionStorage.removeItem('pk_token'); pkSaHapus();
   const lv = ROUTE_LEVEL[currentRoute] || 0;
   if(lv > 0) history.go(-lv); else goReplace('pengurus');
 }
-function pkExpired(){ if(typeof pkAsliToken !== 'undefined' && pkAsliToken){ pkLihatKeluar(true); return; } pkToken = ''; sessionStorage.removeItem('pk_token'); goReplace('pengurus'); pkPesan('Sesi berakhir. Silakan masuk lagi.', true); }
+function pkExpired(){ if(typeof pkAsliToken !== 'undefined' && pkAsliToken){ pkLihatKeluar(true); return; } pkToken = ''; sessionStorage.removeItem('pk_token'); pkSaHapus(); goReplace('pengurus'); pkPesan('Sesi berakhir. Silakan masuk lagi.', true); }
 
 /* --- dasbor --- */
 /* Pemuatan data pengurus: animasi tower tampil pada pemuatan pertama setiap login (tidak untuk 'Muat ulang' / pindah menu berikutnya) dan hilang setelah data terbaca */
@@ -161,7 +174,7 @@ async function pkMuatIsi(){
     if(!r.ok){ if(r.expired) pkExpired(); else $('pkMenunggu').innerHTML = `<div class="err">${esc(r.msg)}</div>`; return; }
     pkBisaCatat = r.bisaCatat; pkKetua = !!r.ketua; if($('pkLihatBtn')) $('pkLihatBtn').classList.toggle('hidden', !pkKetua || !!pkAsliToken); if($('agTabBtnT')) $('agTabBtnT').classList.toggle('hidden', !r.bisaCatat); pkBisaVerif = !!r.bisaVerif; pkHariIni = r.hariIni; plLokasiBoleh = !!(r.lokasi !== undefined ? r.lokasi : r.ketua); $('plTabBtnL').classList.toggle('hidden', !plLokasiBoleh);
     if(!(typeof pkAsliToken !== 'undefined' && pkAsliToken)){ try{ localStorage.setItem('pk_terakhir', JSON.stringify({nama: r.nama, jabatan: r.jabatan || r.peran || ''})); }catch(e){} } // diingat untuk beranda (bukan saat Ketua 'lihat sebagai pengurus lain')
-    $('pkNama').innerText = r.nama; $('pkPeran').innerText = r.jabatan || r.peran; jbHeader(r); profilBarPk(r); if(!$('avPk').dataset.foto) fotoTerapkan($('avPk'), fotoCache.pk, r.nama); fotoMuatPk();
+    $('pkNama').innerText = r.nama; $('pkPeran').innerText = r.jabatan || r.peran; jbHeader(r); pkSbgTampil(r); profilBarPk(r); if(!$('avPk').dataset.foto) fotoTerapkan($('avPk'), fotoCache.pk, r.nama); fotoMuatPk();
     const bj = r.rekap.berjalan;
     r.menunggu.sort((x, y) => ((y.disiplin && y.disiplin.tingkat === 'A+') ? 1 : 0) - ((x.disiplin && x.disiplin.tingkat === 'A+') ? 1 : 0)); // anggota teladan (A+) didahulukan, urutan lain tetap
     $('pkMenunggu').innerHTML = r.menunggu.length ? r.menunggu.map(pkKartu).join('') : '<p class="small">Tidak ada pengajuan yang menunggu keputusan Anda. ✅</p>';

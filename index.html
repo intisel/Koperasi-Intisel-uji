@@ -687,6 +687,7 @@ body.kartu-open{overflow:hidden}
         <div class="sesiinfo"><b id="pkNama"></b><div class="small" id="pkPeran"></div><div class="small" id="pkMasa"></div></div>
         <button class="sesibtn bell big" onclick="inboxBuka()" aria-label="Notifikasi">🔔<i class="bellbadge" id="bellBadgePk"></i></button>
       </div>
+      <div id="pkSbgBar" class="hidden" style="margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:#fef3c7;border:1.5px solid #f59e0b"><label for="pkSbgSel" style="display:block;font-weight:800;font-size:13px;color:#92400e;margin-bottom:4px">⭐ Super Admin — bertindak sebagai</label><select id="pkSbgSel" onchange="pkSbgGanti(this.value)" style="width:100%;padding:9px;border-radius:10px;border:1.5px solid #d97706;font-size:15px;font-weight:700;background:#fff"><option value="PIM">👑 Pimpinan (persetujuan akhir)</option><option value="P1">🧭 Penasehat</option><option value="P2">🛡️ Ketua</option><option value="P3">💰 Bendahara</option></select></div>
       <div class="pkaksi"><span class="back-link" onclick="pkMuat()">↻ Muat ulang</span><span class="back-link" onclick="pkGantiTampil()">🔑 Ganti password</span><span class="back-link keluar" onclick="pkKeluar()">Keluar</span></div>
     </div>
     <div class="card hidden" id="pkGanti">

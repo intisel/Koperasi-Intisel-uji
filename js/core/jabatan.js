@@ -3,7 +3,8 @@ const JABATAN = {
   pimpinan:  {warna:'#6d28d9', muda:'#ede9fe', ikon:'👑', tugas:['Memutuskan pengajuan pinjaman pada tahap akhir','Satu-satunya yang dapat menyetujui pengampunan keterlambatan']},
   ketua:     {warna:'#0d3b6e', muda:'#dbeafe', ikon:'🛡️', tugas:['Mengelola operasional koperasi dan mencatat pembayaran','Memverifikasi laporan bayar anggota, mengelola data dan lokasi']},
   bendahara: {warna:'#047857', muda:'#d1fae5', ikon:'💰', tugas:['Mencatat kas dan memverifikasi pembayaran','Mengawasi saldo, mutasi, dan budget bulanan']},
-  penasehat: {warna:'#c2410c', muda:'#ffedd5', ikon:'🧭', tugas:['Memberi arahan dan meninjau pengajuan','Ikut memutuskan perubahan data dan dispensasi']}
+  penasehat: {warna:'#c2410c', muda:'#ffedd5', ikon:'🧭', tugas:['Memberi arahan dan meninjau pengajuan','Ikut memutuskan perubahan data dan dispensasi']},
+  'super admin': {warna:'#111827', muda:'#fef3c7', ikon:'⭐', tugas:['Mengatur seluruh sistem','Bertindak mewakili Pimpinan, Penasehat, Ketua, atau Bendahara (pilih di dasbor)','Setiap tindakan dicatat di tab LogSuperAdmin']}
 };
 function jbInfo(j){ const k = String(j || '').toLowerCase().trim(); return JABATAN[k] || Object.keys(JABATAN).map(x => JABATAN[x]).find((v, i) => k.indexOf(Object.keys(JABATAN)[i]) >= 0) || null; }
 function jbBadge(j){ // lencana kecil: ikon + nama jabatan berwarna
