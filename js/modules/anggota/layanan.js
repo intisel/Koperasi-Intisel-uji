@@ -122,14 +122,14 @@ function sesiBuka(){ // tombol Anggota di halaman depan & refresh di layar anggo
   if(s){ muatLayar(true); sesiMasuk(s).then(tungguDataAnggota).finally(() => muatLayar(false)); } // layar login disembunyikan oleh animasi memuat selama data diambil
 }
 /* Animasi memuat layar penuh (menggantikan kilasan layar login saat masuk otomatis dari sesi tersimpan).
-   Pemanjat menara memakai helm + harness, naik bertahap (tangan & kaki bergantian, silang) dan tersambung tali pengaman dari puncak menara.
+   Pemanjat menara memakai helm + harness, memanjat tangga di tengah menara: tangan kanan/kiri bergantian meraih tiap anak tangga, kaki ikut menapak, dan tersambung tali pengaman dari puncak menara.
    Seluruh gerak dibangkitkan dari satu garis waktu (MT_DUR detik) supaya tangan, kaki, badan, dan tali selalu sinkron. */
-const MT_DUR = 11.5;
+const MT_DUR = 14;
 function muatMenara(){
-  const N = 8, P0 = 4, W = 10, RC = 4.5, NAIK = 11, Y0 = 158, LT = 200, f = x => +x.toFixed(2); // N langkah; tiap langkah W% (tangan mencari pegangan RC%, lalu badan ditarik naik)
+  const N = 10, P0 = 3, W = 7.5, RC = 3.5, NAIK = 9.1, Y0 = 158, LT = 200, f = x => +x.toFixed(2); // N langkah; tiap langkah W% (tangan meraih anak tangga berikutnya RC%, lalu badan ditarik naik 1 anak tangga = NAIK)
   const SENDI = { // sudut [paha/lengan atas, betis/lengan bawah] dalam derajat, sisi kanan (sisi kiri dicerminkan)
-    lengan: { bawah: [-40, -110], jangkau: [-160, -8], tarik: [-100, -55] },
-    kaki:   { lurus: [-8, 8], angkat: [-80, 70], tekuk: [-35, 15] }
+    lengan: { bawah: [-107.5, -145], jangkau: [-180, 0], tarik: [-130.5, -99] }, // tangan memegang anak tangga di x tetap; tiap tangan naik 2 anak tangga per siklus
+    kaki:   { lurus: [-24, 35.5], angkat: [-102.7, 152.6], tekuk: [-64.4, 107] } // telapak selalu jatuh di anak tangga (sudut dihitung dari panjang paha/betis 9,5)
   };
   const POLA = { // [awal, saat mencari pegangan, akhir langkah] untuk langkah 'aktif' (anggota ini bergerak) dan 'kedua' (badan naik, anggota ini mengikuti)
     lengan: { aktif: ['bawah', 'jangkau', 'tarik'], kedua: ['tarik', 'tarik', 'bawah'] },
@@ -162,11 +162,14 @@ function muatMenara(){
     + '.mt-sd{transform-origin:0 0;transform-box:view-box}'
     + '@media(prefers-reduced-motion:reduce){#muatLayar *{animation:none!important}}';
   const sd = (cls, x, y, d) => '<g transform="translate(' + x + ' ' + y + ')"><g class="mt-sd ' + cls + '">' + d + '</g></g>';
-  const lengan = (sisi, x) => sd('mt-' + sisi + 'a0', x, -18, '<line x2="0" y2="9" stroke="#e8761b" stroke-width="3.4" stroke-linecap="round"/>' + sd('mt-' + sisi + 'a1', 0, 9, '<line x2="0" y2="9" stroke="#e8761b" stroke-width="3.4" stroke-linecap="round"/><circle cy="10" r="2.2" fill="#3d4450"/>'));
-  const kaki = (sisi, x) => sd('mt-' + sisi + 'k0', x, 0, '<line x2="0" y2="8" stroke="#1d3d6e" stroke-width="4.2" stroke-linecap="round"/><line x1="-2.5" y1="3" x2="2.5" y2="3" stroke="#2b2f36" stroke-width="1.6"/>' + sd('mt-' + sisi + 'k1', 0, 8, '<line x2="0" y2="9" stroke="#1d3d6e" stroke-width="4" stroke-linecap="round"/><rect x="-2.8" y="8" width="5.6" height="3.6" rx="1.6" fill="#3b2f2a"/>'));
+  const lengan = (sisi, x) => sd('mt-' + sisi + 'a0', x, -18, '<line x2="0" y2="10" stroke="#e8761b" stroke-width="3.4" stroke-linecap="round"/>' + sd('mt-' + sisi + 'a1', 0, 10, '<line x2="0" y2="10" stroke="#e8761b" stroke-width="3.4" stroke-linecap="round"/><circle cy="10" r="2.3" fill="#3d4450"/>'));
+  const kaki = (sisi, x) => sd('mt-' + sisi + 'k0', x, 0, '<line x2="0" y2="9.5" stroke="#1d3d6e" stroke-width="4.2" stroke-linecap="round"/><line x1="-2.5" y1="3" x2="2.5" y2="3" stroke="#2b2f36" stroke-width="1.6"/>' + sd('mt-' + sisi + 'k1', 0, 9.5, '<line x2="0" y2="9.5" stroke="#1d3d6e" stroke-width="4" stroke-linecap="round"/><rect x="-3" y="8" width="6" height="3.4" rx="1.6" fill="#3b2f2a"/>'));
   const menara = '<line class="mt-r" x1="65" y1="2" x2="65" y2="22"/><circle class="mt-k" cx="65" cy="3" r="3"/><path class="mt-r" d="M52 22 L28 186 M78 22 L102 186"/><path class="mt-r" d="M52 22 L78 22"/><path class="mt-r" d="M24 186 L106 186"/>'
     + '<g class="mt-b"><path d="M50 40 L80 40M46 70 L84 70M42 100 L88 100M38 130 L92 130M33 160 L97 160"/><path d="M52 22 L80 40 L46 70 L84 70 L42 100 L88 100 L38 130 L92 130 L33 160 L97 160 L28 186"/><path d="M78 22 L50 40 L84 70 L46 70 L88 100 L42 100 L92 130 L38 130 L97 160 L33 160"/></g>'
     + '<circle cx="65" cy="22" r="2.6" fill="none" stroke="#7b8794" stroke-width="1.4"/>'; // cincin tambatan tali di puncak
+  let tangga = '<g stroke="#8a99ab" stroke-linecap="round"><path d="M56 24 V184 M74 24 V184" stroke-width="2.2" fill="none"/><path stroke-width="1.9" d="'; // tangga tegak di tengah menara; jarak anak tangga = jarak naik badan
+  for(let y = 26.7; y < 184; y += NAIK) tangga += 'M56 ' + f(y) + ' H74';
+  tangga += '"/></g>';
   const tali = '<line class="mt-tl" x1="65" y1="22" x2="55.9" y2="' + (22 + LT) + '"/>';
   const pekerja = '<g class="mt-wk"><g transform="translate(65 ' + Y0 + ') scale(1.3)">'
     + kaki('k', 3.5) + kaki('l', -3.5)
@@ -176,7 +179,7 @@ function muatMenara(){
     + lengan('k', 6) + lengan('l', -6)
     + '<circle cx="0" cy="-26" r="5" fill="#f2c7a1"/><path d="M-6.6 -26.4 A6.6 6.6 0 0 1 6.6 -26.4 Z" fill="#ffd400"/><rect x="-7.4" y="-27" width="14.8" height="2" rx="1" fill="#e6b800"/>'
     + '</g></g>';
-  return { css, svg: '<svg viewBox="0 0 130 190" aria-hidden="true">' + menara + tali + pekerja + '</svg>' };
+  return { css, svg: '<svg viewBox="0 0 130 190" aria-hidden="true">' + menara + tangga + tali + pekerja + '</svg>' };
 }
 let muatTimer = 0;
 function muatLayar(tampil, teks){
