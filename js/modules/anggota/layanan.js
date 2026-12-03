@@ -174,7 +174,7 @@ function muatMenara(){
     + '<path class="mt-r" d="M' + f(C - 14) + ' 22 L' + f(C - 30) + ' 186 M' + f(C + 14) + ' 22 L' + f(C + 30) + ' 186"/>'
     + '<path d="M65 22 V186" stroke="#5b86bd" stroke-width="1" opacity=".55"/>' // kaki tengah (Leg-1) tampak depan
     + '<g class="mt-b"><path d="' + dat + '"/><path d="' + sil + '"/></g>'
-    + panel(-1, 27, 18) + panel(1, 27, 18) + panel(-1, 57, 20) + panel(1, 57, 20) + dish(-1, 90, 4.6) + dish(1, 90, 4.6) + dish(-1, 112, 3.8) + dish(1, 126, 3.8)
+    + panel(-1, 27, 18) + panel(1, 27, 18) + dish(-1, 90, 4.6) + dish(1, 126, 3.8)
     + '<path d="M2 186 H128" stroke="#134e8a" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="169" width="25" height="17" rx="1.5" fill="#f4f6f8" stroke="' + TG + '" stroke-width="1.2"/><path d="M17.5 169 V186M8 174 H14M21 174 H27" stroke="#aab4c0" stroke-width="1"/><path d="M114 168 V186" stroke="' + TG + '" stroke-width="1.6"/><rect x="109.5" y="159" width="9" height="10" rx="1" fill="#fff" stroke="' + TG + '" stroke-width="1.1"/><circle cx="114" cy="164" r="1.8" fill="none" stroke="#7b8794" stroke-width=".9"/>' // shelter BTS dan kotak KWH di dasar
     + '<circle cx="65" cy="22" r="2.6" fill="none" stroke="#7b8794" stroke-width="1.4"/>'; // cincin tambatan tali di puncak
   let tangga = '<g stroke="#8a99ab" stroke-linecap="round"><path d="M56 24 V184 M74 24 V184" stroke-width="2.2" fill="none"/><path stroke-width="1.9" d="'; // tangga tegak di tengah menara; jarak anak tangga = jarak naik badan
