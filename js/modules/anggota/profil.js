@@ -29,5 +29,6 @@ function profilRender(dariSegar){
       profilBaris('🏦', 'Rekening BNI', a.rekAkhir ? '•••• •••• ' + a.rekAkhir : '', 'Belum terdata') + `</div>` +
     `<div class="pfcard"><div class="pfjudul">Kontak Darurat</div>` +
       profilBaris('🧑‍🤝‍🧑', 'Nama', p.namaDarurat) + profilBaris('📞', 'Nomor HP', p.hpDarurat) + profilBaris('🔗', 'Hubungan', p.hubungan) + `</div>` +
+    temaKartu() +
     `<p class="small" style="text-align:center;margin:10px 4px">Nomor HP, email, alamat, dan kontak darurat terisi dari formulir pengajuan terakhir Anda. Data lain bersumber dari data anggota koperasi; bila ada yang keliru, hubungi pengurus lewat menu <b>Kontak &amp; Bantuan</b>.</p>`;
 }
