@@ -121,15 +121,72 @@ function sesiBuka(){ // tombol Anggota di halaman depan & refresh di layar anggo
   go('anggota');
   if(s){ muatLayar(true); sesiMasuk(s).then(tungguDataAnggota).finally(() => muatLayar(false)); } // layar login disembunyikan oleh animasi memuat selama data diambil
 }
-/* Animasi memuat layar penuh (menggantikan kilasan layar login saat masuk otomatis dari sesi tersimpan) */
+/* Animasi memuat layar penuh (menggantikan kilasan layar login saat masuk otomatis dari sesi tersimpan).
+   Pemanjat menara memakai helm + harness, naik bertahap (tangan & kaki bergantian, silang) dan tersambung tali pengaman dari puncak menara.
+   Seluruh gerak dibangkitkan dari satu garis waktu (MT_DUR detik) supaya tangan, kaki, badan, dan tali selalu sinkron. */
+const MT_DUR = 11.5;
+function muatMenara(){
+  const N = 8, P0 = 4, W = 10, RC = 4.5, NAIK = 11, Y0 = 158, LT = 200, f = x => +x.toFixed(2); // N langkah; tiap langkah W% (tangan mencari pegangan RC%, lalu badan ditarik naik)
+  const SENDI = { // sudut [paha/lengan atas, betis/lengan bawah] dalam derajat, sisi kanan (sisi kiri dicerminkan)
+    lengan: { bawah: [-40, -110], jangkau: [-160, -8], tarik: [-100, -55] },
+    kaki:   { lurus: [-8, 8], angkat: [-80, 70], tekuk: [-35, 15] }
+  };
+  const POLA = { // [awal, saat mencari pegangan, akhir langkah] untuk langkah 'aktif' (anggota ini bergerak) dan 'kedua' (badan naik, anggota ini mengikuti)
+    lengan: { aktif: ['bawah', 'jangkau', 'tarik'], kedua: ['tarik', 'tarik', 'bawah'] },
+    kaki:   { aktif: ['lurus', 'angkat', 'tekuk'], kedua: ['tekuk', 'tekuk', 'lurus'] }
+  };
+  const kf = (nama, daftar) => '@keyframes ' + nama + '{' + daftar.map(([p, isi]) => f(p) + '%{' + isi + 'animation-timing-function:ease-in-out}').join('') + '}';
+  const garis = (jenis, off) => {
+    const P = POLA[jenis], awal = (off % 2 === 0 ? P.aktif : P.kedua)[0], out = [[0, awal], [P0, awal]];
+    for(let i = 0; i < N; i++){ const s = ((i - off) % 2 + 2) % 2 === 0 ? P.aktif : P.kedua, p = P0 + W * i; out.push([p + RC, s[1]], [p + W, s[2]]); }
+    out.push([98, out[out.length - 1][1]], [100, awal]);
+    return out;
+  };
+  let css = '';
+  [['k', 1], ['l', -1]].forEach(([sisi, tanda]) => ['lengan', 'kaki'].forEach(jenis => {
+    const off = (jenis === 'lengan') === (sisi === 'k') ? 0 : 1; // tangan kanan & kaki kiri bergerak bersamaan (silang), lalu sebaliknya
+    [0, 1].forEach(j => {
+      const kd = sisi + (jenis === 'lengan' ? 'a' : 'k') + j, g = garis(jenis, off);
+      css += kf('mt_' + kd, g.map(([p, k]) => [p, 'transform:rotate(' + tanda * SENDI[jenis][k][j] + 'deg);'])) + '.mt-' + kd + '{animation-name:mt_' + kd + '}';
+    });
+  }));
+  const badan = [[0, 0, 0], [P0, 0, 1]];
+  for(let i = 0; i < N; i++){ const p = P0 + W * i; badan.push([p + RC, -NAIK * i, 1], [p + W, -NAIK * (i + 1), 1]); }
+  badan.push([94, -NAIK * N, 1], [98, -NAIK * N, 0], [100, 0, 0]);
+  css += kf('mt_naik', badan.map(([p, y, o]) => [p, 'transform:translateY(' + y + 'px);opacity:' + o + ';']));
+  css += kf('mt_tali', badan.map(([p, y, o]) => [p, 'transform:scaleY(' + f((Y0 - 2.6 + y - 22) / LT) + ');opacity:' + o + ';'])); // tali memanjang/memendek mengikuti badan, ujung atas tetap di puncak menara
+  css += '#muatLayar{position:fixed;inset:0;z-index:9000;background:#e9eef6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#134e8a;font-weight:700;font-size:16px}#muatLayar svg{width:150px;height:220px;overflow:visible}'
+    + '.mt-r{stroke:#134e8a;stroke-width:2.4;fill:none;stroke-linecap:round}.mt-b{stroke:#5b86bd;stroke-width:1.6;fill:none}.mt-k{fill:#e53935;animation:mtKedip 1s infinite}@keyframes mtKedip{50%{opacity:.2}}'
+    + '.mt-wk,.mt-tl,.mt-sd{animation-duration:' + MT_DUR + 's;animation-iteration-count:infinite;animation-timing-function:linear}.mt-wk{animation-name:mt_naik;transform:translateY(-44px)}'
+    + '.mt-tl{animation-name:mt_tali;transform-origin:65px 22px;transform-box:view-box;transform:scaleY(.45);stroke:#e8761b;stroke-width:1.8;stroke-linecap:round}'
+    + '.mt-sd{transform-origin:0 0;transform-box:view-box}'
+    + '@media(prefers-reduced-motion:reduce){#muatLayar *{animation:none!important}}';
+  const sd = (cls, x, y, d) => '<g transform="translate(' + x + ' ' + y + ')"><g class="mt-sd ' + cls + '">' + d + '</g></g>';
+  const lengan = (sisi, x) => sd('mt-' + sisi + 'a0', x, -18, '<line x2="0" y2="9" stroke="#e8761b" stroke-width="3.4" stroke-linecap="round"/>' + sd('mt-' + sisi + 'a1', 0, 9, '<line x2="0" y2="9" stroke="#e8761b" stroke-width="3.4" stroke-linecap="round"/><circle cy="10" r="2.2" fill="#3d4450"/>'));
+  const kaki = (sisi, x) => sd('mt-' + sisi + 'k0', x, 0, '<line x2="0" y2="8" stroke="#1d3d6e" stroke-width="4.2" stroke-linecap="round"/><line x1="-2.5" y1="3" x2="2.5" y2="3" stroke="#2b2f36" stroke-width="1.6"/>' + sd('mt-' + sisi + 'k1', 0, 8, '<line x2="0" y2="9" stroke="#1d3d6e" stroke-width="4" stroke-linecap="round"/><rect x="-2.8" y="8" width="5.6" height="3.6" rx="1.6" fill="#3b2f2a"/>'));
+  const menara = '<line class="mt-r" x1="65" y1="2" x2="65" y2="22"/><circle class="mt-k" cx="65" cy="3" r="3"/><path class="mt-r" d="M52 22 L28 186 M78 22 L102 186"/><path class="mt-r" d="M52 22 L78 22"/><path class="mt-r" d="M24 186 L106 186"/>'
+    + '<g class="mt-b"><path d="M50 40 L80 40M46 70 L84 70M42 100 L88 100M38 130 L92 130M33 160 L97 160"/><path d="M52 22 L80 40 L46 70 L84 70 L42 100 L88 100 L38 130 L92 130 L33 160 L97 160 L28 186"/><path d="M78 22 L50 40 L84 70 L46 70 L88 100 L42 100 L92 130 L38 130 L97 160 L33 160"/></g>'
+    + '<circle cx="65" cy="22" r="2.6" fill="none" stroke="#7b8794" stroke-width="1.4"/>'; // cincin tambatan tali di puncak
+  const tali = '<line class="mt-tl" x1="65" y1="22" x2="55.9" y2="' + (22 + LT) + '"/>';
+  const pekerja = '<g class="mt-wk"><g transform="translate(65 ' + Y0 + ') scale(1.3)">'
+    + kaki('k', 3.5) + kaki('l', -3.5)
+    + '<rect x="-6" y="-20" width="12" height="20" rx="3" fill="#f58220"/><rect x="-6" y="-9" width="12" height="2.4" fill="#fff4c2"/>'
+    + '<path d="M-4.6 -18 L4.6 -4.6 M4.6 -18 L-4.6 -4.6" stroke="#2b2f36" stroke-width="1.5" stroke-linecap="round"/><rect x="-6.3" y="-5" width="12.6" height="3.6" rx="1" fill="#2b2f36"/><rect x="-1.4" y="-4.6" width="2.8" height="2.8" rx=".6" fill="#ffd400"/>' // harness: tali bahu silang + sabuk
+    + '<circle cx="0" cy="-12" r="1.5" fill="none" stroke="#cfd8dc" stroke-width="1"/><ellipse cx="-7" cy="-2.2" rx="1.5" ry="2.3" fill="none" stroke="#dfe6ec" stroke-width="1.1"/>' // cincin punggung + karabiner tempat tali pengaman
+    + lengan('k', 6) + lengan('l', -6)
+    + '<circle cx="0" cy="-26" r="5" fill="#f2c7a1"/><path d="M-6.6 -26.4 A6.6 6.6 0 0 1 6.6 -26.4 Z" fill="#ffd400"/><rect x="-7.4" y="-27" width="14.8" height="2" rx="1" fill="#e6b800"/>'
+    + '</g></g>';
+  return { css, svg: '<svg viewBox="0 0 130 190" aria-hidden="true">' + menara + tali + pekerja + '</svg>' };
+}
 let muatTimer = 0;
 function muatLayar(tampil, teks){
   let e = document.getElementById('muatLayar');
   if(!tampil){ clearTimeout(muatTimer); if(e) e.remove(); return; }
   if(e) return;
-  if(!document.getElementById('muatLayarCss')){ const st = document.createElement('style'); st.id = 'muatLayarCss'; st.textContent = '#muatLayar{position:fixed;inset:0;z-index:9000;background:#e9eef6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#134e8a;font-weight:700;font-size:16px}#muatLayar svg{width:150px;height:220px;overflow:visible}.mt-r{stroke:#134e8a;stroke-width:2.4;fill:none;stroke-linecap:round}.mt-b{stroke:#5b86bd;stroke-width:1.6;fill:none}.mt-k{fill:#e53935;animation:mtKedip 1s infinite}.mt-pk{animation:mtNaik 1.8s linear infinite}.mt-gy{animation:mtGoyang .5s ease-in-out infinite;transform-box:fill-box}.mt-tg{transform-box:fill-box;transform-origin:50% 0}.mt-a1{animation:mtLengan 1s ease-in-out infinite}.mt-a2{animation:mtLengan 1s ease-in-out infinite -.5s}.mt-l1{animation:mtKaki 1s ease-in-out infinite -.5s}.mt-l2{animation:mtKaki 1s ease-in-out infinite}@keyframes mtKedip{50%{opacity:.2}}@keyframes mtNaik{0%{transform:translateY(0);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translateY(-140px);opacity:0}}@keyframes mtGoyang{50%{transform:translateX(1.2px)}}@keyframes mtLengan{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(25deg)}}@keyframes mtKaki{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(20deg)}}@media(prefers-reduced-motion:reduce){#muatLayar *{animation-duration:3s!important}}'; document.head.appendChild(st); }
+  const mt = muatMenara();
+  if(!document.getElementById('muatLayarCss')){ const st = document.createElement('style'); st.id = 'muatLayarCss'; st.textContent = mt.css; document.head.appendChild(st); }
   e = document.createElement('div'); e.id = 'muatLayar'; e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite');
-  e.innerHTML = '<svg viewBox="0 0 130 190" aria-hidden="true"><line class="mt-r" x1="65" y1="2" x2="65" y2="22"/><circle class="mt-k" cx="65" cy="3" r="3"/><path class="mt-r" d="M52 22 L28 186 M78 22 L102 186"/><path class="mt-r" d="M52 22 L78 22"/><path class="mt-r" d="M24 186 L106 186"/><g class="mt-b"><path d="M50 40 L80 40M46 70 L84 70M42 100 L88 100M38 130 L92 130M33 160 L97 160"/><path d="M52 22 L80 40 L46 70 L84 70 L42 100 L88 100 L38 130 L92 130 L33 160 L97 160 L28 186"/><path d="M78 22 L50 40 L84 70 L46 70 L88 100 L42 100 L92 130 L38 130 L97 160 L33 160"/></g><g class="mt-pk"><g class="mt-gy"><g transform="translate(65 170)"><g class="mt-tg mt-a2"><line x1="-4" y1="-18" x2="-11" y2="-30" stroke="#e8761b" stroke-width="3.4" stroke-linecap="round"/></g><g class="mt-tg mt-l2"><line x1="-2" y1="0" x2="-4" y2="14" stroke="#1d3d6e" stroke-width="3.6" stroke-linecap="round"/></g><rect x="-6" y="-20" width="12" height="20" rx="3" fill="#f58220"/><rect x="-6" y="-9" width="12" height="2.4" fill="#fff4c2"/><g class="mt-tg mt-l1"><line x1="2" y1="0" x2="5" y2="14" stroke="#1d3d6e" stroke-width="3.6" stroke-linecap="round"/></g><g class="mt-tg mt-a1"><line x1="4" y1="-18" x2="11" y2="-30" stroke="#e8761b" stroke-width="3.4" stroke-linecap="round"/></g><circle cx="0" cy="-26" r="5" fill="#f2c7a1"/><path d="M-6.4 -27 A6.4 6.4 0 0 1 6.4 -27 Z" fill="#ffd400"/><rect x="-7.4" y="-27.6" width="14.8" height="2" rx="1" fill="#e6b800"/></g></g></g></svg><span>Memuat data Anda...</span>'; if(teks) e.querySelector('span').textContent = teks; document.body.appendChild(e);
+  e.innerHTML = mt.svg + '<span>Memuat data Anda...</span>'; if(teks) e.querySelector('span').textContent = teks; document.body.appendChild(e);
   muatTimer = setTimeout(() => muatLayar(false), 25000); // pengaman: jangan pernah menutupi layar selamanya
 }
 /* Peringatan sebelum sesi habis: spanduk (tidak memblokir layar) selama SESI_PERINGATAN_MENIT menit terakhir; saat habis, otomatis keluar. */
