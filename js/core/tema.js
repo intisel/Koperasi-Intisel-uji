@@ -19,8 +19,10 @@ function temaKartu(){ // kartu 'Tampilan' di menu Profil
 }
 (function(){
   const st = document.createElement('style'); st.id = 'temaCss';
-  const BALIK = 'html[data-tema=gelap] :is(.header,.btn,.pfhead,.jbhead,.hero,.slideshow,.av,.nm-avatar,.tema-sw,img,video,canvas,#muatLayar svg)';
-  const DALAM = 'html[data-tema=gelap] :is(.header,.btn,.pfhead,.jbhead,.hero,.slideshow,.av,#muatLayar svg) :is(img,video,canvas,.av,.btn,svg)'; // sudah ikut dibalik oleh induknya: jangan dibalik dua kali
+  // Daftar elemen yang warnanya harus 'dibalik sekali lagi' agar tampil asli: foto (img, video, canvas, latar bergambar), header, tombol berwarna, ilustrasi.
+  // Hanya elemen terluar yang dibalik: yang berada di dalam elemen daftar ini ikut kembali normal bersama induknya (kalau dibalik lagi, hasilnya negatif).
+  const L = '.header,.btn,.pfhead,.jbhead,.hero,.slideshow,.av,.nm-avatar,.tema-sw,img,video,canvas,[style*="url("],#muatLayar svg';
+  const BALIK = 'html[data-tema=gelap] :is(' + L + '):not(:is(' + L + ') *)';
   st.textContent =
     '.tema-baris{display:flex;align-items:center;gap:12px;padding:6px 0}.tema-baris .pfbd{flex:1;min-width:0}.tema-ket{font-size:12px;color:#5a7aa0;line-height:1.35;margin-top:2px}'
     + '.tema-sw{flex:none;position:relative;width:54px;height:30px;border-radius:15px;border:none;background:#b9c6d8;cursor:pointer;padding:0;transition:background .2s}'
@@ -29,7 +31,6 @@ function temaKartu(){ // kartu 'Tampilan' di menu Profil
     + 'html[data-tema=gelap]{filter:' + TEMA_FLIP + ';background:#e2eaf5}html[data-tema=gelap] body{background:#e2eaf5}'
     + 'html[data-tema=gelap] :is(.card,.pfcard,.jbkartu,.npopbox,.kbpHit){background:#d5deed}html[data-tema=gelap] :is(input,select,textarea){background:#c5d1e5}' // warna 'pra-balik': setelah dibalik menjadi abu kebiruan gelap (#0f1722 halaman, #1a2332 kartu, #243044 isian), bukan hitam pekat
     + BALIK + '{filter:' + TEMA_FLIP + '}'
-    + DALAM + '{filter:none}'
     + 'html[data-tema=gelap] :is(.npop,.kartu-modal,.infomodal,.dlg-bg,#jbProfil,#pkLihatDlg){background:rgba(255,255,255,.6)!important}' // latar bayangan gelap ikut terbalik: dibuat putih agar hasilnya gelap
     + '@media print{html[data-tema=gelap],html[data-tema=gelap] *{filter:none!important}}';
   document.head.appendChild(st);
