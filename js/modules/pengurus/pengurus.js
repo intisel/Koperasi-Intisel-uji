@@ -5,7 +5,7 @@ const pkRp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 const pkIc = v => v === 'Y' ? '✅' : v === 'N' ? '❌' : '⏳';
 const pkTgl = s => s ? String(s).split('-').reverse().join('/') : '-';
 const pkLabel = {REVIEW_PENGURUS:'⏳ Direview Pengurus', MENUNGGU_PIMPINAN:'⏳ Menunggu Pimpinan', MENUNGGU_PENCAIRAN:'💸 Menunggu Pencairan', DISETUJUI:'✅ Disetujui (berjalan)', LUNAS:'🎉 Lunas', DITOLAK:'❌ Ditolak'};
-const pkBadge = j => j === 'KASBON' ? '<span class="badge" style="background:#fff3cd;color:#8a6100">KASBON</span> ' : '';
+const pkBadge = j => j === 'KASBON' ? '<span class="badge" style="background:var(--kb-fff3cd,#fff3cd);color:var(--kf-8a6100,#8a6100)">KASBON</span> ' : '';
 /* SUPER ADMIN: sesi SA bertindak sebagai salah satu peran (Pimpinan bawaan). "sbg" dikirim di tiap permintaan; server yang memutuskan (hanya sesi SA yang diindahkan). */
 let pkSa = sessionStorage.getItem('pk_sa') === '1', pkSbg = sessionStorage.getItem('pk_sbg') || 'PIM';
 const PK_SBG = {PIM:'Pimpinan', P1:'Penasehat', P2:'Ketua', P3:'Bendahara'};
@@ -205,18 +205,18 @@ function pkVotes(p){
 const pkNm = {}; const pkNama = id => pkNm[id] || id; // nama karyawan per id (untuk teks konfirmasi)
 function pkKartu(p){
   pkNm[p.id] = p.nama + ' (' + pkRp(p.nominal) + (p.jenis === 'KASBON' ? ', kasbon' : ' / ' + p.tenor + ' bln') + ')';
-  const d = p.detail, kas = p.jenis === 'KASBON', row = (a, b) => `<tr><td style="padding:2px 10px 2px 0;color:#5a7aa0;vertical-align:top">${a}</td><td><b>${esc(b)}</b></td></tr>`;
+  const d = p.detail, kas = p.jenis === 'KASBON', row = (a, b) => `<tr><td style="padding:2px 10px 2px 0;color:var(--kf-5a7aa0,#5a7aa0);vertical-align:top">${a}</td><td><b>${esc(b)}</b></td></tr>`;
   const rows = kas
     ? row('Jenis', 'KASBON (30 hari)') + row('Jabatan', d.posisi) + row('Masa kerja', d.masaKerja) + row('Kasbon', pkRp(p.nominal)) + row('Alasan', d.alasan) +
       row('Gaji terakhir', pkRp(d.gaji1)) + row('Kontak darurat', d.namaDarurat + ' (' + d.hubungan + ') ' + d.hpDarurat)
     : row('Jabatan', d.posisi) + row('Masa kerja', d.masaKerja) + row('Pinjaman', pkRp(p.nominal) + ' / ' + p.tenor + ' bln') + row('Angsuran', pkRp(Math.round(p.nominal / p.tenor)) + '/bln') +
       row('Infaq', pkRp(d.infaq)) + row('Alasan', d.alasan) + row('Pinjaman sebelumnya', d.pernahPinjam + (d.tglLunas ? ' (lunas ' + d.tglLunas + ')' : '')) + row('Gaji ditahan', d.gajiDitahan) +
       row('Gaji 3 bulan', pkRp(d.gaji1) + ' | ' + pkRp(d.gaji2) + ' | ' + pkRp(d.gaji3)) + row('Kontak darurat', d.namaDarurat + ' (' + d.hubungan + ') ' + d.hpDarurat);
-  return `<div class="ok" style="background:#fff;margin-bottom:12px" id="pk-${esc(p.id)}">
+  return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:12px" id="pk-${esc(p.id)}">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span class="av sm" data-nik="${esc(p.nik)}" data-nama="${esc(p.nama)}">${esc(fotoInisial(p.nama))}</span><div>${pkBadge(p.jenis)}<b>${esc(p.nama)}</b> <span class="small">(${esc(p.id)} • ${esc(p.waktu)})</span></div></div>
     <table class="small" style="margin:6px 0;border-collapse:collapse">${rows}</table>
     <div class="small" style="margin-bottom:6px">${pkVotes(p)}</div>
-    ${d.dispensasi ? `<div class="small" style="background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:6px 8px;margin:6px 0">${d.dispensasi.jenis === 'LIMIT' ? `🎟️ <b>Dispensasi limit pinjaman</b>: limit naik satu tingkat ${pkRp(d.dispensasi.limitAsli)} → ${pkRp(d.dispensasi.limitBaru)} (tenor maks ${d.dispensasi.tenorAsli} → ${d.dispensasi.tenorBaru} bulan).` : `🎟️ <b>Dispensasi masa tunggu</b>: limit dipotong ${d.dispensasi.bulan} bulan × Rp 500.000 = ${pkRp(d.dispensasi.potongan)} (limit normal ${pkRp(d.dispensasi.limitAsli)}).`}</div>` : ''}
+    ${d.dispensasi ? `<div class="small" style="background:var(--kb-fff7ed,#fff7ed);border:1px solid var(--kd-fdba74,#fdba74);border-radius:8px;padding:6px 8px;margin:6px 0">${d.dispensasi.jenis === 'LIMIT' ? `🎟️ <b>Dispensasi limit pinjaman</b>: limit naik satu tingkat ${pkRp(d.dispensasi.limitAsli)} → ${pkRp(d.dispensasi.limitBaru)} (tenor maks ${d.dispensasi.tenorAsli} → ${d.dispensasi.tenorBaru} bulan).` : `🎟️ <b>Dispensasi masa tunggu</b>: limit dipotong ${d.dispensasi.bulan} bulan × Rp 500.000 = ${pkRp(d.dispensasi.potongan)} (limit normal ${pkRp(d.dispensasi.limitAsli)}).`}</div>` : ''}
     ${typeof disiplinHtml === 'function' ? disiplinHtml(d.disiplin) : ''}
     ${pkRencana(p)}
     ${pilihanCair(p)}
@@ -229,19 +229,19 @@ function pkKartu(p){
 function pkBudgetBaris(b){ // info budget untuk satu pilihan pencairan (mode manual lama; mode otomatis memakai pkDanaKas)
   if(!b || b.auto) return '';
   return b.cukup
-    ? `<br><span class="small" style="color:#1b5e20">✅ Budget ${esc(b.label)}: sisa ${pkRp(b.sisa)}${b.sisa === 0 ? ' (pas habis)' : ''}</span>`
-    : `<br><span class="small" style="color:#c0392b;font-weight:700">⚠️ Budget ${esc(b.label)} habis: terlampaui ${pkRp(b.lebih)}</span>`;
+    ? `<br><span class="small" style="color:var(--kf-1b5e20,#1b5e20)">✅ Budget ${esc(b.label)}: sisa ${pkRp(b.sisa)}${b.sisa === 0 ? ' (pas habis)' : ''}</span>`
+    : `<br><span class="small" style="color:var(--kf-c0392b,#c0392b);font-weight:700">⚠️ Budget ${esc(b.label)} habis: terlampaui ${pkRp(b.lebih)}</span>`;
 }
 function pkDanaKas(bo){ // mode otomatis: dana tersedia = saldo kas − cadangan − pinjaman yang belum cair
   const b = bo && (bo.REGULER || bo.URGEN); if(!b || !b.auto) return '';
   return b.cukup
-    ? `<div class="small" style="color:#1b5e20;margin:2px 0 6px">✅ <b>Dana kas tersedia: ${pkRp(b.sisa)}</b>${b.sisa === 0 ? ' (pas habis)' : ''}<br>Saldo kas ${pkRp(b.saldo)} dikurangi cadangan ${pkRp(b.cadangan)} dan pinjaman lain yang belum cair.</div>`
+    ? `<div class="small" style="color:var(--kf-1b5e20,#1b5e20);margin:2px 0 6px">✅ <b>Dana kas tersedia: ${pkRp(b.sisa)}</b>${b.sisa === 0 ? ' (pas habis)' : ''}<br>Saldo kas ${pkRp(b.saldo)} dikurangi cadangan ${pkRp(b.cadangan)} dan pinjaman lain yang belum cair.</div>`
     : `<div class="warn" style="margin:2px 0 6px">⚠️ <b>Dana kas kurang ${pkRp(b.lebih)}</b> bila pengajuan ini disetujui.<br><span class="small">Saldo kas ${pkRp(b.saldo)} dikurangi cadangan ${pkRp(b.cadangan)} dan pinjaman lain yang belum cair. Anda tetap dapat menyetujui; pencairan menunggu dana tersedia.</span></div>`;
 }
 function pkRencana(p){ // permintaan pencairan dari anggota (bulan, jenis, alasan + bukti urgen) - bahan pertimbangan
   const r = p.detail.rencana; if(!r || !r.bulan) return '';
   const urgen = r.jenis === 'URGEN';
-  return `<div class="warn" style="margin:8px 0;${urgen ? 'background:#fff3e0;border-color:#fb8c00;color:#7a4300' : ''}"><b>📅 Permintaan anggota:</b> pencairan <b>${urgen ? 'URGEN' : 'Reguler'}</b> bulan <b>${esc(r.bulan)}</b>${r.antre ? ' <span class="small">(dijadwalkan ke depan)</span>' : ''}
+  return `<div class="warn" style="margin:8px 0;${urgen ? 'background:var(--kb-fff3e0,#fff3e0);border-color:#fb8c00;color:var(--kf-7a4300,#7a4300)' : ''}"><b>📅 Permintaan anggota:</b> pencairan <b>${urgen ? 'URGEN' : 'Reguler'}</b> bulan <b>${esc(r.bulan)}</b>${r.antre ? ' <span class="small">(dijadwalkan ke depan)</span>' : ''}
     ${urgen ? `<div style="margin-top:4px">Alasan: <i>“${esc(r.alasan)}”</i></div>${r.adaBukti ? `<button class="btn" style="margin-top:6px;padding:8px;font-size:13px;background:#b45309" onclick="pkUrgenBukti('${esc(p.id)}')">📎 Lihat bukti urgen</button><div id="ug-${esc(p.id)}"></div>` : ''}` : ''}
     <div class="small" style="margin-top:4px">Keputusan jenis dan jadwal pencairan tetap pada pimpinan.</div></div>`;
 }
@@ -299,12 +299,12 @@ function pkCairKartu(p){
     <label class="small" style="margin:6px 0 4px;display:block"><b>Bukti transfer</b> (wajib) — foto/screenshot transfer ke rekening anggota</label>
     <input type="file" accept="image/*" id="pkCF-${esc(p.id)}" onchange="pkCairPilih('${esc(p.id)}', this)" style="margin-bottom:6px">
     <div id="pkCPW-${esc(p.id)}" style="display:${pkCairFoto[p.id] ? 'block' : 'none'};margin-bottom:8px">
-      <img id="pkCP-${esc(p.id)}" alt="Bukti transfer" ${pkCairFoto[p.id] ? 'src="' + pkCairFoto[p.id] + '"' : ''} style="max-width:100%;max-height:220px;border-radius:10px;border:1px solid #b9d2f0"><br>
-      <span class="small" id="pkCI-${esc(p.id)}"></span> <a href="#" class="small" onclick="pkCairHapusFoto('${esc(p.id)}');return false" style="color:#c0392b">Hapus foto</a>
+      <img id="pkCP-${esc(p.id)}" alt="Bukti transfer" ${pkCairFoto[p.id] ? 'src="' + pkCairFoto[p.id] + '"' : ''} style="max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--kd-b9d2f0,#b9d2f0)"><br>
+      <span class="small" id="pkCI-${esc(p.id)}"></span> <a href="#" class="small" onclick="pkCairHapusFoto('${esc(p.id)}');return false" style="color:var(--kf-c0392b,#c0392b)">Hapus foto</a>
     </div>
     <button class="btn" style="background:#0f766e;padding:12px;font-size:14px" onclick="pkCairkan('${esc(p.id)}')">✔ Sudah dicairkan</button>` : '<p class="small">Pencairan dicatat oleh pengurus.</p>';
-  return `<div class="ok" style="background:#fff;margin-bottom:12px${p.telat ? ';border-color:#e74c3c' : ''}" id="pc-${esc(p.id)}">
-    ${pkBadge(p.jenis)}<b>${esc(p.nama)}</b> <span class="small">(${esc(p.id)})</span>${p.telat ? ' <span style="color:#c0392b;font-weight:800">⚠️ WAKTUNYA / TERLEWAT</span>' : ''}<br>
+  return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:12px${p.telat ? ';border-color:#e74c3c' : ''}" id="pc-${esc(p.id)}">
+    ${pkBadge(p.jenis)}<b>${esc(p.nama)}</b> <span class="small">(${esc(p.id)})</span>${p.telat ? ' <span style="color:var(--kf-c0392b,#c0392b);font-weight:800">⚠️ WAKTUNYA / TERLEWAT</span>' : ''}<br>
     <span class="small">${pkRp(p.nominal)} / ${p.jenis === 'KASBON' ? '30 hari' : p.tenor + ' bln'} • Rek. ${esc(p.rek)}</span><br>
     <span class="small">${jenis} • target <b>${pkTgl(p.target)}</b></span>${aksi}</div>`;
 }
@@ -328,12 +328,12 @@ async function pkLihatBuktiCair(id){ // pengurus/pimpinan melihat bukti transfer
     if(r.expired){ pkExpired(); return; }
     if(!r.ok){ box.innerHTML = `<div class="err">${esc(r.msg)}</div>`; return; }
     const img = document.createElement('img'); img.src = r.data; img.alt = 'Bukti transfer pencairan';
-    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:8px;border:1px solid #b9d2f0';
+    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--kd-b9d2f0,#b9d2f0)';
     box.innerHTML = ''; box.appendChild(img);
   }catch(e){ box.innerHTML = '<div class="err">Gagal memuat foto.</div>'; }
 }
 function pkBaris(p){
-  return `<div style="border-bottom:1px solid #d6e6f8;padding:8px 0">${pkBadge(p.jenis)}<b>${esc(p.nama)}</b> <span class="small">${esc(p.id)} • ${esc(p.waktu)}</span><br>
+  return `<div style="border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8);padding:8px 0">${pkBadge(p.jenis)}<b>${esc(p.nama)}</b> <span class="small">${esc(p.id)} • ${esc(p.waktu)}</span><br>
     <span class="small">${pkRp(p.nominal)} / ${p.jenis === 'KASBON' ? '30 hari' : p.tenor + ' bln'}</span> • <b>${pkLabel[p.status] || esc(p.status)}</b>
     <div class="small" style="margin-top:4px">${pkVotes(p)}</div></div>`;
 }
@@ -353,24 +353,24 @@ async function pkVote(id, v){
 /* --- pinjaman berjalan: catat angsuran / pelunasan --- */
 function pkPinjamanKartu(p){
   pkNm[p.id] = p.nama;
-  if(!p.total) return `<div class="ok" style="background:#fff;margin-bottom:12px"><b>${esc(p.nama)}</b> <span class="small">(${esc(p.id)})</span><br><span class="small">Jadwal angsuran belum dibuat. Hubungi admin sistem.</span></div>`;
+  if(!p.total) return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:12px"><b>${esc(p.nama)}</b> <span class="small">(${esc(p.id)})</span><br><span class="small">Jadwal angsuran belum dibuat. Hubungi admin sistem.</span></div>`;
   const persen = Math.round(p.lunas / p.total * 100), telat = p.terlambat > 0;
   const baris = p.jadwal.map(j => {
     const lewat = j.status !== 'LUNAS' && j.due < pkHariIni;
     return `<tr><td style="padding:2px 8px 2px 0">${j.ke}</td><td style="padding:2px 8px 2px 0">${pkTgl(j.due)}</td><td style="padding:2px 8px 2px 0">${pkRp(j.jumlah)}</td>
-      <td>${j.status === 'LUNAS' ? (j.asli === 0 ? '⏸ ditunda' : '✅ ' + pkTgl(j.tglBayar)) : j.status === 'SEBAGIAN' ? '<span style="color:#b45309">🟡 sebagian (sudah ' + pkRp(j.terbayar) + ')</span>' + (lewat ? ' <span style="color:#c0392b">⚠️</span>' : '') : (lewat ? '<span style="color:#c0392b">⚠️ terlambat</span>' : '⏳')}</td></tr>`;
+      <td>${j.status === 'LUNAS' ? (j.asli === 0 ? '⏸ ditunda' : '✅ ' + pkTgl(j.tglBayar)) : j.status === 'SEBAGIAN' ? '<span style="color:var(--kf-b45309,#b45309)">🟡 sebagian (sudah ' + pkRp(j.terbayar) + ')</span>' + (lewat ? ' <span style="color:var(--kf-c0392b,#c0392b)">⚠️</span>' : '') : (lewat ? '<span style="color:var(--kf-c0392b,#c0392b)">⚠️ terlambat</span>' : '⏳')}</td></tr>`;
   }).join('');
   const id = esc(p.id), belum = p.jadwal.filter(j => j.status !== 'LUNAS'), ik = p.infaq || {target:0, terbayar:0, sisa:0, riwayat:[]};
   const aksi = !pkBisaVerif ? '<p class="small">Pencatatan pembayaran hanya dapat dilakukan oleh Ketua dan Bendahara.</p>' : !belum.length && !ik.sisa ? '' : `
     <button class="btn" style="padding:12px;font-size:14px;margin-top:8px" onclick="pkPanel('${id}')">✔ Tandai Lunas Angsuran Ke</button>
-    <div id="pkP-${id}" style="display:${pkPanelBuka[p.id] ? 'block' : 'none'};margin-top:8px;padding:10px;border:1px solid #b9d2f0;border-radius:10px;background:#f4f9ff">
+    <div id="pkP-${id}" style="display:${pkPanelBuka[p.id] ? 'block' : 'none'};margin-top:8px;padding:10px;border:1px solid var(--kd-b9d2f0,#b9d2f0);border-radius:10px;background:var(--kb-f4f9ff,#f4f9ff)">
       <div class="small"><b>Pilih angsuran yang dibayar</b> (boleh lebih dari satu)</div>
       ${belum.map(j => { const lewat = j.due < pkHariIni;
         return `<label style="display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px"><input type="checkbox" class="pkK-${id}" value="${j.ke}" data-nom="${j.jumlah}" onchange="pkHitung('${id}')" style="width:auto">
-        <span>Ke-${j.ke} • ${pkTgl(j.due)} • ${j.status === 'SEBAGIAN' ? 'kurang ' : ''}<b>${pkRp(j.jumlah)}</b>${lewat ? ' <span style="color:#c0392b">⚠️</span>' : ''}</span></label>`; }).join('')}
+        <span>Ke-${j.ke} • ${pkTgl(j.due)} • ${j.status === 'SEBAGIAN' ? 'kurang ' : ''}<b>${pkRp(j.jumlah)}</b>${lewat ? ' <span style="color:var(--kf-c0392b,#c0392b)">⚠️</span>' : ''}</span></label>`; }).join('')}
       ${ik.target > 0 ? `<label style="display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px"><input type="checkbox" id="pkIQ-${id}" data-sisa="${ik.sisa}" onchange="pkInfaqToggle('${id}')" style="width:auto">
         <span>${ik.sisa > 0 ? 'Infaq • sisa <b>' + pkRp(ik.sisa) + '</b>' : 'Infaq / sedekah tambahan <b>(infaq perjanjian sudah lunas)</b>'} <span class="small">(perjanjian ${pkRp(ik.target)}, terbayar ${pkRp(ik.terbayar)})</span></span></label>
-        <div id="pkIN-${id}" class="small" style="display:none;margin:0 0 6px 26px;padding:6px 8px;border-radius:8px;background:#fff7e6;color:#8a5200;font-weight:700"></div>
+        <div id="pkIN-${id}" class="small" style="display:none;margin:0 0 6px 26px;padding:6px 8px;border-radius:8px;background:var(--kb-fff7e6,#fff7e6);color:var(--kf-8a5200,#8a5200);font-weight:700"></div>
         <div id="pkIW-${id}" style="display:none;margin:0 0 6px 26px"><label class="small" style="margin:0">Jumlah infaq dibayar (Rp) — boleh dicicil, boleh lebih, total akhir tidak boleh kurang</label>
         <input type="text" inputmode="numeric" id="pkIJ-${id}" oninput="this.value=fmtMoney(this.value);pkHitung('${id}')"></div>` : ''}
       <label class="small" style="margin:8px 0 0">Tanggal pembayaran</label>
@@ -380,27 +380,27 @@ function pkPinjamanKartu(p){
       <label class="small" style="margin:0 0 4px;display:block"><b>Foto bukti pembayaran (wajib)</b></label>
       <input type="file" accept="image/*" onchange="pkBayarPilih('${id}', this)" style="margin-bottom:6px">
       <div id="pkBW-${id}" style="display:${pkBayarFoto[p.id] ? 'block' : 'none'};margin-bottom:8px">
-        <img id="pkBP-${id}" alt="Bukti pembayaran" ${pkBayarFoto[p.id] ? 'src="' + pkBayarFoto[p.id] + '"' : ''} style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid #b9d2f0"><br>
-        <a href="#" class="small" onclick="pkBayarHapusFoto('${id}');return false" style="color:#c0392b">Hapus foto</a>
+        <img id="pkBP-${id}" alt="Bukti pembayaran" ${pkBayarFoto[p.id] ? 'src="' + pkBayarFoto[p.id] + '"' : ''} style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid var(--kd-b9d2f0,#b9d2f0)"><br>
+        <a href="#" class="small" onclick="pkBayarHapusFoto('${id}');return false" style="color:var(--kf-c0392b,#c0392b)">Hapus foto</a>
       </div>
       <label class="small" style="margin:0">Catatan <b>(wajib bila jumlah kurang dari angsuran)</b></label>
       <textarea id="pkN-${id}" rows="2" maxlength="300" placeholder="Mis. dibayar tunai / transfer lewat WA. Bila kurang dari angsuran: tulis alasannya." style="margin-bottom:8px"></textarea>
       <button class="btn" style="background:#0f766e;padding:12px;font-size:14px" onclick="pkSimpanBayar('${id}')">💾 Simpan pembayaran</button>
     </div>`;
-  const rwy = (p.pembayaran || []).slice().reverse().map(x => `<div style="border-top:1px solid #d6e6f8;padding:6px 0">
-      <b>${x.alok ? x.alok.map(a => 'Ke-' + a.ke + (a.lunas ? '' : ' (sebagian ' + pkRp(a.jml) + ')')).join(', ') : x.kes.length ? 'Ke-' + x.kes.join(', ') : ''}${x.infaq ? (x.kes.length ? ' + ' : '') + 'Infaq ' + pkRp(x.infaq) : ''}</b> • ${pkTgl(x.tgl)} • ${pkRp(x.jumlah)}${x.jumlah !== x.wajib ? ' <span style="color:#b45309">(tagihan ' + pkRp(x.wajib) + ')</span>' : ''}<br>
+  const rwy = (p.pembayaran || []).slice().reverse().map(x => `<div style="border-top:1px solid var(--kd-d6e6f8,#d6e6f8);padding:6px 0">
+      <b>${x.alok ? x.alok.map(a => 'Ke-' + a.ke + (a.lunas ? '' : ' (sebagian ' + pkRp(a.jml) + ')')).join(', ') : x.kes.length ? 'Ke-' + x.kes.join(', ') : ''}${x.infaq ? (x.kes.length ? ' + ' : '') + 'Infaq ' + pkRp(x.infaq) : ''}</b> • ${pkTgl(x.tgl)} • ${pkRp(x.jumlah)}${x.jumlah !== x.wajib ? ' <span style="color:var(--kf-b45309,#b45309)">(tagihan ' + pkRp(x.wajib) + ')</span>' : ''}<br>
       <span class="small">oleh ${esc(x.oleh)}${x.catatan ? ' — “' + esc(x.catatan) + '”' : ''}</span>
       ${x.kw ? ` <a href="#" class="small" onclick="pkUnduhKuitansi('${id}',${x.i});return false">🧾 ${esc(x.kw)}</a>` : ''}${x.adaBukti ? ` <a href="#" class="small" onclick="pkLihatBuktiBayar('${id}',${x.i});return false">📎 Lihat bukti</a><div id="bb-${id}-${x.i}"></div>` : ''}</div>`).join('');
-  return `<div class="ok" style="background:#fff;margin-bottom:12px${telat ? ';border-color:#e74c3c' : ''}" id="pj-${esc(p.id)}" data-cari="${esc((p.nama + ' ' + p.id).toLowerCase())}">
-    ${pkBadge(p.jenis)}<b>${esc(p.nama)}</b> <span class="small">(${esc(p.id)})</span>${telat ? ' <span style="color:#c0392b;font-weight:800">⚠️ TERLAMBAT</span>' : ''}<br>
-    <span class="small">${pkRp(p.nominal)} / ${p.jenis === 'KASBON' ? '30 hari' : p.tenor + ' bln'} • angsuran ${pkRp(p.angsuran)}</span>${ik.target ? `<br><span class="small">Infaq: ${pkRp(ik.terbayar)} / ${pkRp(ik.target)} ${ik.sisa ? '• <b style="color:#b45309">sisa ' + pkRp(ik.sisa) + '</b>' : '✅ lunas'}</span>` : ''}
-    <div style="background:#d6e6f8;border-radius:8px;height:10px;margin:8px 0 4px;overflow:hidden"><div style="width:${persen}%;height:100%;background:#16a34a"></div></div>
+  return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:12px${telat ? ';border-color:#e74c3c' : ''}" id="pj-${esc(p.id)}" data-cari="${esc((p.nama + ' ' + p.id).toLowerCase())}">
+    ${pkBadge(p.jenis)}<b>${esc(p.nama)}</b> <span class="small">(${esc(p.id)})</span>${telat ? ' <span style="color:var(--kf-c0392b,#c0392b);font-weight:800">⚠️ TERLAMBAT</span>' : ''}<br>
+    <span class="small">${pkRp(p.nominal)} / ${p.jenis === 'KASBON' ? '30 hari' : p.tenor + ' bln'} • angsuran ${pkRp(p.angsuran)}</span>${ik.target ? `<br><span class="small">Infaq: ${pkRp(ik.terbayar)} / ${pkRp(ik.target)} ${ik.sisa ? '• <b style="color:var(--kf-b45309,#b45309)">sisa ' + pkRp(ik.sisa) + '</b>' : '✅ lunas'}</span>` : ''}
+    <div style="background:var(--kb-d6e6f8,#d6e6f8);border-radius:8px;height:10px;margin:8px 0 4px;overflow:hidden"><div style="width:${persen}%;height:100%;background:#16a34a"></div></div>
     <div class="small"><b>${p.lunas}/${p.total} lunas</b> • sisa ${pkRp(p.sisa)}${p.berikut ? '<br>Berikutnya: ke-' + p.berikut.ke + ', jatuh tempo ' + pkTgl(p.berikut.due) + ' (' + pkRp(p.berikut.jumlah) + ')' : ''}</div>
     ${pkIngatkan(p)}
     ${aksi}
     ${p.adaBuktiCair ? `<div style="margin-top:8px"><button class="btn" style="padding:10px;font-size:13px;background:#6b7f99" onclick="pkLihatBuktiCair('${esc(p.id)}')">🧾 Lihat bukti transfer pencairan</button><div id="bc-${esc(p.id)}"></div></div>` : ''}
-    <details style="margin-top:8px"><summary class="small" style="cursor:pointer;color:#134e8a;font-weight:700">Jadwal angsuran</summary>
-      <table class="small" style="margin-top:6px;border-collapse:collapse"><tr style="color:#5a7aa0"><td>Ke</td><td>Jatuh tempo</td><td>Jumlah</td><td>Status</td></tr>${baris}</table>
+    <details style="margin-top:8px"><summary class="small" style="cursor:pointer;color:var(--kf-134e8a,#134e8a);font-weight:700">Jadwal angsuran</summary>
+      <table class="small" style="margin-top:6px;border-collapse:collapse"><tr style="color:var(--kf-5a7aa0,#5a7aa0)"><td>Ke</td><td>Jatuh tempo</td><td>Jumlah</td><td>Status</td></tr>${baris}</table>
       ${rwy ? '<div class="small" style="margin-top:10px"><b>Riwayat pencatatan</b>' + rwy + '</div>' : ''}
       ${pkBisaVerif && (p.lunas > 0 || (p.pembayaran || []).length) ? `<button class="btn" style="margin-top:8px;padding:8px;font-size:13px;background:#6b7f99" onclick="pkBatalBayar('${esc(p.id)}')">↩ Batalkan pencatatan terakhir (salah input)</button>` : ''}
     </details></div>`;
@@ -480,7 +480,7 @@ async function pkLihatBuktiBayar(id, i){
     if(r.expired){ pkExpired(); return; }
     if(!r.ok){ box.innerHTML = `<div class="err">${esc(r.msg)}</div>`; return; }
     const img = document.createElement('img'); img.src = r.data; img.alt = 'Bukti pembayaran';
-    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:6px;border:1px solid #b9d2f0';
+    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:6px;border:1px solid var(--kd-b9d2f0,#b9d2f0)';
     box.innerHTML = ''; box.appendChild(img);
   }catch(e){ box.innerHTML = '<div class="err">Gagal memuat foto.</div>'; }
 }
@@ -500,7 +500,7 @@ function pkLaporanKartu(l){
       <button class="btn" style="background:#16a34a;padding:12px;font-size:14px" onclick="pkVerif('${esc(l.lid)}','Y')">✔ Verifikasi</button>
       <button class="btn" style="background:#dc2626;padding:12px;font-size:14px" onclick="pkVerif('${esc(l.lid)}','N')">✖ Tolak</button>
     </div>` : '<p class="small">Verifikasi pembayaran hanya dapat dilakukan oleh Ketua dan Bendahara.</p>';
-  return `<div class="ok" style="background:#fff;margin-bottom:12px" id="lp-${esc(l.lid)}">
+  return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:12px" id="lp-${esc(l.lid)}">
     <b>${esc(l.nama)}</b> <span class="small">(${esc(l.id)})</span><br>
     <span class="small">${(l.kes && l.kes.length) || l.ke ? 'Angsuran ke-' + ((l.kes && l.kes.length) ? l.kes.join(', ') : l.ke) : 'Infaq saja'}${l.infaq ? (l.ke || (l.kes && l.kes.length) ? ' + infaq ' : ' ') + pkRp(l.infaq) : ''} • <b>${pkRp(l.jumlah)}</b> • dibayar ${pkTgl(l.tgl)} • dilaporkan ${esc(l.waktu)}${l.catatan ? '<br>Catatan: ' + esc(l.catatan) : ''}</span>
     <div style="margin:8px 0"><button class="btn" style="padding:10px;font-size:13px;background:#6b7f99" onclick="pkBukti('${esc(l.lid)}')">🖼️ Lihat foto bukti</button><div id="bk-${esc(l.lid)}"></div></div>
@@ -508,8 +508,8 @@ function pkLaporanKartu(l){
 }
 function pkKoreksiBlok(l){ // koreksi jumlah sesuai foto bukti (opsional) sebelum memverifikasi
   const s = esc(l.lid), ada = (l.kes && l.kes.length) || l.ke;
-  return `<div style="margin:0 0 8px"><a href="#" class="small" style="color:#134e8a;font-weight:700" onclick="pkKorBuka('${s}');return false">✏️ Koreksi jumlah sesuai bukti transfer</a>
-    <div id="pkKR-${s}" style="display:none;margin-top:6px;padding:8px;border:1px dashed #b9d2f0;border-radius:10px;background:#f8fbff">
+  return `<div style="margin:0 0 8px"><a href="#" class="small" style="color:var(--kf-134e8a,#134e8a);font-weight:700" onclick="pkKorBuka('${s}');return false">✏️ Koreksi jumlah sesuai bukti transfer</a>
+    <div id="pkKR-${s}" style="display:none;margin-top:6px;padding:8px;border:1px dashed var(--kd-b9d2f0,#b9d2f0);border-radius:10px;background:var(--kb-f8fbff,#f8fbff)">
       <div class="small">Bila angka di foto bukti berbeda dari laporan anggota, ubah di sini lalu tekan Verifikasi. Alasan wajib diisi di kolom komentar.</div>
       <label class="small" style="margin:6px 0 0">${ada ? 'Total uang yang ditransfer = angsuran + infaq (Rp)' : 'Jumlah infaq yang ditransfer (Rp)'}</label><input type="text" inputmode="numeric" id="pkKJ-${s}" value="${fmtMoney(String(l.jumlah || 0))}" oninput="this.value=fmtMoney(this.value);pkKorHitung('${s}')" data-awal="${+l.jumlah || 0}">
       ${ada ? `<label class="small" style="margin:6px 0 0">Bagian infaq di dalamnya (Rp, boleh 0) — sudah termasuk dalam total di atas</label><input type="text" inputmode="numeric" id="pkKI-${s}" value="${fmtMoney(String(l.infaq || 0))}" oninput="this.value=fmtMoney(this.value);pkKorHitung('${s}')" data-awal="${+l.infaq || 0}">
@@ -524,7 +524,7 @@ function pkKorUang(lid){ // -> {j, i, uang, awalUang} bagian ANGSURAN = total - 
 }
 function pkKorHitung(lid){ // ringkasan langsung: angsuran + infaq = total, dan peringatan bila angsuran yang masuk lebih kecil dari laporan
   const e = $('pkKS-' + lid), x = pkKorUang(lid); if(!e || !x) return;
-  e.innerHTML = `Angsuran yang masuk: <b>${pkRp(Math.max(0, x.uang))}</b> + infaq <b>${pkRp(x.i)}</b> = total <b>${pkRp(x.j)}</b>` + (x.uang < x.awalUang ? `<div style="margin-top:4px;padding:6px 8px;border-radius:8px;background:#fff1f0;color:#b42318;font-weight:700">⚠️ Angsuran yang masuk ${pkRp(Math.max(0, x.uang))}, KURANG ${pkRp(x.awalUang - x.uang)} dari laporan anggota (${pkRp(x.awalUang)}). Bila total transfer di foto lebih besar, naikkan kolom TOTAL (total = angsuran + infaq), jangan hanya mengisi infaq.</div>` : '');
+  e.innerHTML = `Angsuran yang masuk: <b>${pkRp(Math.max(0, x.uang))}</b> + infaq <b>${pkRp(x.i)}</b> = total <b>${pkRp(x.j)}</b>` + (x.uang < x.awalUang ? `<div style="margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--kb-fff1f0,#fff1f0);color:var(--kf-b42318,#b42318);font-weight:700">⚠️ Angsuran yang masuk ${pkRp(Math.max(0, x.uang))}, KURANG ${pkRp(x.awalUang - x.uang)} dari laporan anggota (${pkRp(x.awalUang)}). Bila total transfer di foto lebih besar, naikkan kolom TOTAL (total = angsuran + infaq), jangan hanya mengisi infaq.</div>` : '');
 }
 async function pkBukti(lid){
   const box = $('bk-' + lid); box.innerHTML = '<span class="small">Memuat foto...</span>';
@@ -533,7 +533,7 @@ async function pkBukti(lid){
     if(r.expired){ pkExpired(); return; }
     if(!r.ok){ box.innerHTML = `<div class="err">${esc(r.msg)}</div>`; return; }
     const img = document.createElement('img'); img.src = r.data; img.alt = 'Bukti transaksi';
-    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:8px;border:1px solid #b9d2f0';
+    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--kd-b9d2f0,#b9d2f0)';
     box.innerHTML = ''; box.appendChild(img);
   }catch(e){ box.innerHTML = '<div class="err">Gagal memuat foto.</div>'; }
 }

@@ -58,7 +58,7 @@ async function inboxMuatIsi(){
 async function inboxBuka(){
   $('inboxModal').classList.remove('hidden'); modalPush(inboxTutupUI);
   const box = $('inboxList'), tb = $('inboxTutupBtn'); tb.classList.add('hidden'); // tombol Tutup baru muncul setelah data selesai dibaca
-  box.textContent = ''; const ld = document.createElement('p'); ld.style.cssText = 'text-align:center;margin:18px 0;font-weight:700;color:#134e8a'; ld.textContent = '⏳ Sedang membaca data notifikasi... mohon tunggu sebentar'; box.appendChild(ld);
+  box.textContent = ''; const ld = document.createElement('p'); ld.style.cssText = 'text-align:center;margin:18px 0;font-weight:700;color:var(--kf-134e8a,#134e8a)'; ld.textContent = '⏳ Sedang membaca data notifikasi... mohon tunggu sebentar'; box.appendChild(ld);
   const ok = await inboxMuat(); const seen = inboxSeen(); box.textContent = ''; tb.classList.remove('hidden');
   if(!ok && !inboxData.length){ const p = document.createElement('p'); p.className = 'small'; p.style.color = '#b91c1c'; p.textContent = 'Gagal memuat notifikasi. Periksa koneksi internet lalu buka lagi.'; box.appendChild(p); return; }
   if(!inboxData.length){ const p = document.createElement('p'); p.className = 'small'; p.textContent = 'Belum ada notifikasi dari pengurus.'; box.appendChild(p); }

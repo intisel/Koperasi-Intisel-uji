@@ -16,9 +16,9 @@ async function tlnMuat(){
     $('tlnBtn').disabled = aktif; $('tlnBtn').innerText = aktif ? 'Masih ada permintaan yang menunggu' : 'Kirim Permintaan';
     $('tlnList').innerHTML = r.list.length ? r.list.map(p => {
       const bd = TLN_BADGE[p.status] || [p.status, '#eef5ff', '#134e8a'];
-      return `<div style="border-bottom:1px solid #d6e6f8;padding:10px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(p.id)}</b><br><span class="small">${tglf(p.waktu.slice(0, 10))}</span></div><span class="badge" style="background:${bd[1]};color:${bd[2]};margin-left:0">${bd[0]}</span></div>
+      return `<div style="border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8);padding:10px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(p.id)}</b><br><span class="small">${tglf(p.waktu.slice(0, 10))}</span></div><span class="badge" style="background:${bd[1]};color:${bd[2]};margin-left:0">${bd[0]}</span></div>
         <div style="margin-top:6px"><b>${rpf(p.nominal)}</b></div><div class="small">${esc(p.ket)}<br>Dibutuhkan ${tglf(p.tglButuh)} • dikembalikan ${tglf(p.tglBayar)}</div>
-        ${p.status === 'DITOLAK' && p.catatan ? `<div class="small" style="color:#991b1b;margin-top:4px">Catatan pimpinan: ${esc(p.catatan)}</div>` : ''}
+        ${p.status === 'DITOLAK' && p.catatan ? `<div class="small" style="color:var(--kf-991b1b,#991b1b);margin-top:4px">Catatan pimpinan: ${esc(p.catatan)}</div>` : ''}
         ${p.status === 'MENUNGGU_PIMPINAN' ? `<span class="back-link" style="margin:6px 0 0;display:inline-block" onclick="tlnBatal('${esc(p.id)}')">✖ Batalkan permintaan</span>` : ''}</div>`;
     }).join('') : '<p class="small">Belum ada permintaan.</p>';
   }catch(e){ $('tlnList').innerHTML = '<div class="err">Gagal terhubung ke server.</div>'; }

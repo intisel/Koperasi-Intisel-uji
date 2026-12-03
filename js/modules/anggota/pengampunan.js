@@ -23,13 +23,13 @@ async function ampunMuat(){
   }catch(e){ if(ampunAktif) $('ampDaftar').innerHTML = '<div class="err">Gagal memuat data.</div>'; }
 }
 function ampunKartu(x, r){
-  const st = x.status === 'MENUNGGU' ? '<span class="badge" style="background:#dbeafe;color:#134e8a">MENUNGGU PIMPINAN</span>' : x.status === 'DISETUJUI' ? '<span class="badge" style="background:#d4f5dd;color:#1b7a3a">DISETUJUI</span>' : '<span class="badge" style="background:#fde0e0;color:#c0392b">DITOLAK</span>';
+  const st = x.status === 'MENUNGGU' ? '<span class="badge" style="background:var(--kb-dbeafe,#dbeafe);color:var(--kf-134e8a,#134e8a)">MENUNGGU PIMPINAN</span>' : x.status === 'DISETUJUI' ? '<span class="badge" style="background:var(--kb-d4f5dd,#d4f5dd);color:var(--kf-1b7a3a,#1b7a3a)">DISETUJUI</span>' : '<span class="badge" style="background:var(--kb-fde0e0,#fde0e0);color:var(--kf-c0392b,#c0392b)">DITOLAK</span>';
   const it = x.item.map(i => `<div class="small" style="margin:2px 0">• ${esc(i.id)} angsuran ke-${i.ke} (telat ${i.hari} hari)</div>`).join('');
   let aksi = '';
   if(x.status === 'MENUNGGU' && r.bisaPutus) aksi = `<textarea id="ampC_${esc(x.aid)}" rows="2" maxlength="200" placeholder="Catatan (wajib bila ditolak)" style="margin-top:6px"></textarea><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="background:#16a34a;padding:11px;font-size:14px" onclick="ampunPutus('${esc(x.aid)}','Y')">✔ Setujui</button><button class="btn" style="background:#dc2626;padding:11px;font-size:14px" onclick="ampunPutus('${esc(x.aid)}','N')">✖ Tolak</button></div>`;
   else if(x.status === 'MENUNGGU' && x.pengajuWho === r.who) aksi = `<button class="btn" style="margin-top:6px;padding:9px;font-size:13px;background:#6b7f99" onclick="ampunBatalKlik('${esc(x.aid)}')">Batalkan permintaan</button>`;
   else if(x.status !== 'MENUNGGU') aksi = `<div class="small" style="margin-top:4px">Oleh ${esc(x.oleh)} • ${esc(String(x.waktuPutus).slice(0, 16))}${x.catatan ? '<br>Catatan: ' + esc(x.catatan) : ''}</div>`;
-  return `<div class="ok" style="background:#fff;margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.nama)} <span class="small">(NIK ${esc(x.nik)})</span></b>${st}</div><div class="small">${esc(String(x.waktu).slice(0, 16))} • ${esc(x.aid)} • diajukan ${esc(x.pengaju)}</div>${it}<div class="small" style="margin-top:4px"><b>Total ${x.hari} hari.</b> Alasan: ${esc(x.alasan)}</div>${aksi}</div>`;
+  return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.nama)} <span class="small">(NIK ${esc(x.nik)})</span></b>${st}</div><div class="small">${esc(String(x.waktu).slice(0, 16))} • ${esc(x.aid)} • diajukan ${esc(x.pengaju)}</div>${it}<div class="small" style="margin-top:4px"><b>Total ${x.hari} hari.</b> Alasan: ${esc(x.alasan)}</div>${aksi}</div>`;
 }
 function ampunRender(){
   const r = ampunData; if(!r) return;
@@ -41,7 +41,7 @@ function ampunCariIsi(){
   if(q.length < 2){ box.innerHTML = ''; return; }
   if(!agData.length){ box.innerHTML = '<p class="small">Memuat daftar anggota...</p>'; agMuat().then(ampunCariIsi); return; }
   const L = agData.filter(a => a.aktif !== false && (a.nama + ' ' + a.nik).toLowerCase().includes(q)).slice(0, 6);
-  box.innerHTML = L.length ? L.map(a => `<div style="border-top:1px solid #d6e6f8;padding:8px 0;cursor:pointer" onclick="ampunPilih('${esc(a.nik)}')"><b>${esc(a.nama)}</b> <span class="small">• NIK ${esc(a.nik)}${a.tingkat ? ' • Disiplin ' + esc(a.tingkat) : ''}</span></div>`).join('') : '<p class="small">Tidak ada anggota yang cocok.</p>';
+  box.innerHTML = L.length ? L.map(a => `<div style="border-top:1px solid var(--kd-d6e6f8,#d6e6f8);padding:8px 0;cursor:pointer" onclick="ampunPilih('${esc(a.nik)}')"><b>${esc(a.nama)}</b> <span class="small">• NIK ${esc(a.nik)}${a.tingkat ? ' • Disiplin ' + esc(a.tingkat) : ''}</span></div>`).join('') : '<p class="small">Tidak ada anggota yang cocok.</p>';
 }
 async function ampunPilih(nik){
   ampunPilihNik = nik; $('ampSaran').innerHTML = ''; const box = $('ampInfo'); box.innerHTML = '<p class="small">Memuat...</p>';

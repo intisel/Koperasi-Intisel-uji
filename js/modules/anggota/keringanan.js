@@ -68,7 +68,7 @@ function krHitung(){
   const jad = p.angsuran.jadwal, idx = jad.findIndex(j => j.ke === krKeAktif), t = jad[idx], nx = jad.slice(idx + 1).find(j => j.status !== 'LUNAS');
   const raw = $('krSanggup').value.trim(); if(raw === '' || !t){ box.innerHTML = ''; krIsiTemplate(false); return; }
   const sg = moneyVal('krSanggup');
-  if(sg >= t.jumlah) box.innerHTML = '<span style="color:#c0392b">Jumlah harus kurang dari sisa angsuran (' + rpf(t.jumlah) + ').</span>';
+  if(sg >= t.jumlah) box.innerHTML = '<span style="color:var(--kf-c0392b,#c0392b)">Jumlah harus kurang dari sisa angsuran (' + rpf(t.jumlah) + ').</span>';
   else if(!nx) box.innerHTML = 'Ini angsuran terakhir. Kekurangan <b>' + rpf(t.jumlah - sg) + '</b> akan menjadi <b>angsuran tambahan</b> bulan berikutnya.';
   else box.innerHTML = 'Yang digeser ke angsuran ke-' + nx.ke + ': <b>' + rpf(t.jumlah - sg) + '</b>. Angsuran ke-' + nx.ke + ' menjadi <b>' + rpf(nx.jumlah + (t.jumlah - sg)) + '</b> (dari ' + rpf(nx.jumlah) + ').';
   krIsiTemplate(false);
@@ -76,7 +76,7 @@ function krHitung(){
 function renderKeringanan(){
   if(!$('krInfo')) return;
   const p = krPinjamanAktif(), L = dataSaya.keringanan || [];
-  $('krRiwayat').innerHTML = L.length ? L.map(k => `<div style="border-bottom:1px solid #d6e6f8;padding:8px 0" class="small">
+  $('krRiwayat').innerHTML = L.length ? L.map(k => `<div style="border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8);padding:8px 0" class="small">
       <b>${esc(k.id)} • angsuran ke-${k.ke}</b> • sanggup ${rpf(k.sanggup)} dari ${rpf(k.sisa)}<br>${esc(k.alasan)} • diajukan ${esc(k.waktu)}<br><b>${KR_LABEL[k.status] || esc(k.status)}</b>${k.komentar ? '<br><i>“' + esc(k.komentar) + '”</i>' : ''}</div>`).join('')
     : '<p class="small">Belum ada permohonan.</p>';
   const form = $('krForm'); form.style.display = 'none';
@@ -140,8 +140,8 @@ let pkKrTabSet = false, kraKand = [], kraNik = '';
 function kraPanel(r){
   if(!r || !r.ok) return '';
   kraKand = r.kandidat || []; kraNik = '';
-  const aktif = (r.aktif || []).map(a => `<div class="small" style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #d6e6f8"><span><b>${esc(a.nama)}</b> • NIK ${esc(a.nik)}<br>dibuka ${esc(a.oleh)} • sampai ${tglf(a.berlaku)}</span>${r.bisaBuka ? `<button class="btn" style="width:auto;background:#6b7280;padding:6px 10px;font-size:12px" onclick="kraTutup('${esc(a.nik)}')">Tutup</button>` : ''}</div>`).join('');
-  return `<div class="ok" style="background:#faf5ff;border-color:#c4b5fd;margin-bottom:12px"><b>🔓 Aktifkan tombol keringanan anggota</b>
+  const aktif = (r.aktif || []).map(a => `<div class="small" style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8)"><span><b>${esc(a.nama)}</b> • NIK ${esc(a.nik)}<br>dibuka ${esc(a.oleh)} • sampai ${tglf(a.berlaku)}</span>${r.bisaBuka ? `<button class="btn" style="width:auto;background:#6b7280;padding:6px 10px;font-size:12px" onclick="kraTutup('${esc(a.nik)}')">Tutup</button>` : ''}</div>`).join('');
+  return `<div class="ok" style="background:var(--kb-faf5ff,#faf5ff);border-color:var(--kd-c4b5fd,#c4b5fd);margin-bottom:12px"><b>🔓 Aktifkan tombol keringanan anggota</b>
     <p class="small" style="margin:2px 0 6px">Tombol Ajukan Keringanan di aplikasi anggota nonaktif. Aktifkan bila anggota meminta; berlaku 7 hari atau sampai permohonan dikirim.</p>
     ${r.bisaBuka ? `<input type="search" id="kraCari" placeholder="🔍 Cari nama / NIK anggota..." oninput="kraCariIsi()" autocomplete="off"><div id="kraSaran"></div>
     <button class="btn" id="kraBtn" style="display:none;margin-top:8px;background:#7c3aed" onclick="kraBuka()">Aktifkan tombol keringanan</button>` : '<p class="small">Hanya Penasehat, Ketua, dan Bendahara yang dapat mengaktifkan.</p>'}
@@ -151,7 +151,7 @@ function kraCariIsi(){
   kraNik = ''; $('kraBtn').style.display = 'none';
   const q = ($('kraCari').value || '').trim().toLowerCase(), box = $('kraSaran'); if(!q){ box.innerHTML = ''; return; }
   const hit = kraKand.filter(p => String(p.nama).toLowerCase().indexOf(q) >= 0 || String(p.nik).indexOf(q) >= 0).slice(0, 6);
-  box.innerHTML = hit.length ? hit.map(p => `<div class="small" style="padding:9px;border:1px solid #c4b5fd;border-radius:8px;margin:4px 0;background:#fff;cursor:pointer" onclick="kraPilih('${esc(p.nik)}')"><b>${esc(p.nama)}</b> • NIK ${esc(p.nik)} • ${esc(p.id)}</div>`).join('') : '<p class="small">Tidak ada anggota berpinjaman koperasi berjalan yang cocok (atau sudah aktif / masih menunggu keputusan).</p>';
+  box.innerHTML = hit.length ? hit.map(p => `<div class="small" style="padding:9px;border:1px solid var(--kd-c4b5fd,#c4b5fd);border-radius:8px;margin:4px 0;background:var(--kb-ffffff,#fff);cursor:pointer" onclick="kraPilih('${esc(p.nik)}')"><b>${esc(p.nama)}</b> • NIK ${esc(p.nik)} • ${esc(p.id)}</div>`).join('') : '<p class="small">Tidak ada anggota berpinjaman koperasi berjalan yang cocok (atau sudah aktif / masih menunggu keputusan).</p>';
 }
 function kraPilih(nik){ const x = kraKand.find(p => p.nik === nik); if(!x) return; kraNik = nik; $('kraCari').value = x.nama; $('kraSaran').innerHTML = ''; $('kraBtn').style.display = 'block'; }
 async function kraBuka(){
@@ -176,11 +176,11 @@ async function kraTutup(nik){
 }
 function pkKrKartu(k){
   const kid = esc(k.kid), geser = k.sisa - k.sanggup, st = KR_LABEL[k.status] || esc(k.status);
-  return `<div class="ok" style="background:#fff;margin-bottom:12px" id="kr-${kid}">
+  return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:12px" id="kr-${kid}">
     <b>${esc(k.nama)}</b> <span class="small">(${esc(k.id)} • ${esc(k.waktu)})</span><br>
     <span class="small">Angsuran ke-${k.ke} • sisa <b>${pkRp(k.sisa)}</b> • sanggup <b>${pkRp(k.sanggup)}</b> • digeser ke bulan depan <b>${pkRp(geser)}</b></span><br>
     <span class="small">Alasan: <b>${esc(k.alasanTeks)}</b></span>
-    <div class="small" style="white-space:pre-wrap;margin:6px 0;padding:8px;background:#f4f9ff;border-radius:8px">${esc(k.uraian)}</div>
+    <div class="small" style="white-space:pre-wrap;margin:6px 0;padding:8px;background:var(--kb-f4f9ff,#f4f9ff);border-radius:8px">${esc(k.uraian)}</div>
     <a href="#" class="small" onclick="pkKrBukti('${kid}');return false">📎 Lihat bukti pendukung</a><div id="krb-${kid}"></div>
     <div class="small" style="margin-top:6px"><b>Suara pengurus:</b> ${(k.suara || []).map(x => (x.v === 'Y' ? '✅' : x.v === 'N' ? '❌' : '⏳') + ' ' + esc(x.jabatan || x.nama) + (x.k ? ' <i>“' + esc(x.k) + '”</i>' : '')).join(' • ')}</div>
     ${k.status === 'MENUNGGU' ? (k.bisaPutus ? `
@@ -197,7 +197,7 @@ async function pkKrBukti(kid){
     if(r.expired){ pkExpired(); return; }
     if(!r.ok){ box.innerHTML = `<div class="err">${esc(r.msg)}</div>`; return; }
     const img = document.createElement('img'); img.src = r.data; img.alt = 'Bukti pendukung';
-    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:6px;border:1px solid #b9d2f0';
+    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:6px;border:1px solid var(--kd-b9d2f0,#b9d2f0)';
     box.innerHTML = ''; box.appendChild(img);
   }catch(e){ box.innerHTML = '<div class="err">Gagal memuat foto.</div>'; }
 }

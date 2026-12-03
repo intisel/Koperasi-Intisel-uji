@@ -26,22 +26,22 @@ function skCariIsi(){
   const q = ($('skCari').value || '').trim().toLowerCase(), box = $('skSaran');
   if(!q){ box.innerHTML = ''; return; }
   const hit = skPinjaman.filter(p => String(p.nama).toLowerCase().indexOf(q) >= 0 || String(p.id).toLowerCase().indexOf(q) >= 0).slice(0, 8);
-  box.innerHTML = hit.length ? hit.map(p => `<div class="small" style="padding:10px;border:1px solid #b9d2f0;border-radius:8px;margin:4px 0;background:#fff;cursor:pointer" onclick="skPilih('${esc(p.id)}')"><b>${esc(p.nama)}</b> • ${esc(p.id)}<br>Sisa belum terbayar <b>${pkRp(p.sisa)}</b></div>`).join('') : '<p class="small">Tidak ada pinjaman berjalan dengan nama itu.</p>';
+  box.innerHTML = hit.length ? hit.map(p => `<div class="small" style="padding:10px;border:1px solid var(--kd-b9d2f0,#b9d2f0);border-radius:8px;margin:4px 0;background:var(--kb-ffffff,#fff);cursor:pointer" onclick="skPilih('${esc(p.id)}')"><b>${esc(p.nama)}</b> • ${esc(p.id)}<br>Sisa belum terbayar <b>${pkRp(p.sisa)}</b></div>`).join('') : '<p class="small">Tidak ada pinjaman berjalan dengan nama itu.</p>';
 }
 function skPilih(id){
   const x = skPinjaman.filter(p => p.id === id)[0]; if(!x) return;
   $('skPinjaman').value = id; $('skCari').value = x.nama; $('skSaran').innerHTML = '';
   const b = $('skInfo'); b.style.display = 'block';
-  b.innerHTML = `<b>${esc(x.nama)}</b> (${esc(x.id)})<br><span class="small">Pinjaman ${pkRp(x.nominal)} • ${x.jenis === 'KASBON' ? 'kasbon' : x.tenor + ' bulan'} • ${x.lunasKe || 0}/${x.total || 0} angsuran lunas</span><div style="font-size:18px;font-weight:800;color:#b91c1c;margin-top:4px">Sisa belum terbayar ${pkRp(x.sisa)}</div>` +
+  b.innerHTML = `<b>${esc(x.nama)}</b> (${esc(x.id)})<br><span class="small">Pinjaman ${pkRp(x.nominal)} • ${x.jenis === 'KASBON' ? 'kasbon' : x.tenor + ' bulan'} • ${x.lunasKe || 0}/${x.total || 0} angsuran lunas</span><div style="font-size:18px;font-weight:800;color:var(--kf-b91c1c,#b91c1c);margin-top:4px">Sisa belum terbayar ${pkRp(x.sisa)}</div>` +
     (x.sisa > 1000000 ? '<div class="small" style="margin-top:4px">⚠ Di atas Rp 1.000.000 — Pimpinan juga wajib menyetujui.</div>' : '');
 }
 function skKartu(k){
   const sid = esc(k.sid);
-  return `<div class="ok" style="background:#fff;margin-bottom:12px" id="sk-${sid}">
+  return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:12px" id="sk-${sid}">
     <b>${esc(k.nama)}</b> <span class="small">(${esc(k.id)} • diusulkan ${esc(k.pengaju)} • ${esc(k.waktu)})</span><br>
     <span class="small">${esc(k.jenisTeks)} • tgl kejadian ${esc(k.tgl)}${k.perluPimpinan ? ' • <b>perlu persetujuan Pimpinan</b>' : ''}</span><br>
-    <span class="small">Sisa tagihan <b>${pkRp(k.sisa)}</b> • diterima <b>${pkRp(k.dibayar)}</b> • dihapuskan <b style="color:#b91c1c">${pkRp(k.dihapus)}</b></span>
-    <div class="small" style="white-space:pre-wrap;margin:6px 0;padding:8px;background:#f4f9ff;border-radius:8px">${esc(k.uraian)}</div>
+    <span class="small">Sisa tagihan <b>${pkRp(k.sisa)}</b> • diterima <b>${pkRp(k.dibayar)}</b> • dihapuskan <b style="color:var(--kf-b91c1c,#b91c1c)">${pkRp(k.dihapus)}</b></span>
+    <div class="small" style="white-space:pre-wrap;margin:6px 0;padding:8px;background:var(--kb-f4f9ff,#f4f9ff);border-radius:8px">${esc(k.uraian)}</div>
     <a href="#" class="small" onclick="skBukti('${sid}');return false">📎 Lihat dokumen pendukung</a><div id="skb-${sid}"></div>
     <div class="small" style="margin-top:6px"><b>Suara pengurus:</b> ${(k.suara || []).map(x => (x.v === 'Y' ? '✅' : x.v === 'N' ? '❌' : '⏳') + ' ' + esc(x.jabatan || x.nama) + (x.k ? ' <i>“' + esc(x.k) + '”</i>' : '')).join(' • ')}</div>
     ${k.status === 'MENUNGGU' ? (k.bisaPutus ? `
@@ -58,7 +58,7 @@ async function skBukti(sid){
     if(r.expired){ pkExpired(); return; }
     if(!r.ok){ box.innerHTML = `<div class="err">${esc(r.msg)}</div>`; return; }
     const img = document.createElement('img'); img.src = r.data; img.alt = 'Dokumen pendukung';
-    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:6px;border:1px solid #b9d2f0';
+    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:6px;border:1px solid var(--kd-b9d2f0,#b9d2f0)';
     box.innerHTML = ''; box.appendChild(img);
   }catch(e){ box.innerHTML = '<div class="err">Gagal memuat foto.</div>'; }
 }

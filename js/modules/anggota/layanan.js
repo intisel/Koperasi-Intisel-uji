@@ -6,7 +6,7 @@ const VIEWS = ['menuCard', 'formPinjam', 'vKasbon', 'vTalangan', 'vApproval', 'v
 const LABEL = {REVIEW_PENGURUS:'⏳ Direview Pengurus', MENUNGGU_PIMPINAN:'⏳ Menunggu Pimpinan', MENUNGGU_PENCAIRAN:'💸 Disetujui - Menunggu Pencairan', DISETUJUI:'✅ Disetujui (berjalan)', LUNAS:'🎉 Lunas', DITOLAK:'❌ Ditolak'};
 const LAPLABEL = {MENUNGGU:'⏳ Menunggu verifikasi', DIVERIFIKASI:'✅ Terverifikasi', DITOLAK:'❌ Ditolak'};
 const ICON = (v, selesai) => v === 'Y' ? '✅' : v === 'N' ? '❌' : (selesai ? '➖' : '⏳');
-const KOMEN = a => a ? `<div style="margin:2px 0 6px 22px;color:#334"><i>“${esc(a)}”</i></div>` : '';
+const KOMEN = a => a ? `<div style="margin:2px 0 6px 22px;color:var(--kf-333344,#334)"><i>“${esc(a)}”</i></div>` : '';
 const rpf = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 const tglf = s => s ? String(s).split('-').reverse().join('/') : '-';
 const hariIniStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -16,7 +16,7 @@ function pvSpanduk(nama){
   let e = document.getElementById('pvSpanduk');
   if(!nama){ if(e) e.remove(); return; }
   if(!e){ e = document.createElement('div'); e.id = 'pvSpanduk'; e.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:260;background:#374151;color:#fff;padding:9px 14px;font-size:13px;font-weight:700;text-align:center;display:flex;gap:10px;align-items:center;justify-content:center'; document.body.appendChild(e); }
-  e.innerHTML = '<span>👁️ LIHAT SAJA — ' + esc(nama) + ' (tidak ada data yang dikirim)</span><button onclick="keluarAnggota()" style="border:0;border-radius:8px;padding:6px 12px;font-weight:800;background:#fff;color:#374151">Keluar</button>';
+  e.innerHTML = '<span>👁️ LIHAT SAJA — ' + esc(nama) + ' (tidak ada data yang dikirim)</span><button onclick="keluarAnggota()" style="border:0;border-radius:8px;padding:6px 12px;font-weight:800;background:var(--kb-ffffff,#fff);color:var(--kf-374151,#374151)">Keluar</button>';
 }
 async function anggotaPreviewMulai(nik, atoken, nama){ // Ketua: buka tampilan anggota baca-saja
   if(anggotaAktif) resetAnggota();
@@ -44,7 +44,7 @@ const badgeStatus = p => { // bulatan status pinjaman: hijau lunas, kuning berja
   const k = p.status === 'DISETUJUI' ? (p.angsuran && p.angsuran.terlambat > 0 ? 'TERLAMBAT' : 'BERJALAN') : p.status, b = BADGE_ST[k] || [String(p.status || ''), '#eef5ff', '#134e8a', '#b9d2f0'];
   return `<span class="badge" style="background:${b[1]};color:${b[2]};border-color:${b[3]};margin-left:0">${esc(b[0])}</span>`;
 };
-const badgeJenis = j => j === 'KASBON' ? '<span class="badge" style="background:#fff3cd;color:#8a6100">KASBON</span>' : '<span class="badge">KOPERASI</span>';
+const badgeJenis = j => j === 'KASBON' ? '<span class="badge" style="background:var(--kb-fff3cd,#fff3cd);color:var(--kf-8a6100,#8a6100)">KASBON</span>' : '<span class="badge">KOPERASI</span>';
 
 /* ===== NAVIGASI (router ada di index.html; tiap layar = 1 entri riwayat) ===== */
 function tampilView(v){ // hanya menampilkan layar, tidak mengubah riwayat
@@ -69,9 +69,9 @@ function renderKontak(){
   const a = anggotaAktif, saya = a ? a.nama + ' (NIK ' + a.nik + ')' : '';
   $('kontakList').innerHTML = KONTAK.map(k => {
     const pesan = 'Assalamualaikum ' + k.jabatan + ' ' + k.sapaan + ' ' + k.nama + ', saya ' + saya + ' dari aplikasi Koperasi Intisel. Saya ingin bertanya: ';
-    return `<div class="ok" style="background:#fff;margin-bottom:8px;display:flex;align-items:center;gap:8px">
+    return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:8px;display:flex;align-items:center;gap:8px">
       <span class="av" data-kontak="${esc(k.jabatan)}" data-nama="${esc(k.nama)}">${esc(fotoInisial(k.nama))}</span>
-      <div style="flex:1;min-width:0"><div style="color:#5a7aa0;font-size:14px;font-weight:700">${esc(k.jabatan)}</div><b style="font-size:18px;line-height:1.25;display:block">${esc(k.sapaan)} ${esc(k.nama)}</b></div>
+      <div style="flex:1;min-width:0"><div style="color:var(--kf-5a7aa0,#5a7aa0);font-size:14px;font-weight:700">${esc(k.jabatan)}</div><b style="font-size:18px;line-height:1.25;display:block">${esc(k.sapaan)} ${esc(k.nama)}</b></div>
       <a href="https://wa.me/${k.hp}?text=${encodeURIComponent(pesan)}" target="_blank" rel="noopener" style="text-decoration:none;background:#16a34a;color:#fff;font-weight:800;padding:10px 8px;border-radius:10px;font-size:14px;white-space:nowrap;flex:none">WA</a>
       <a href="tel:+${k.hp}" style="text-decoration:none;background:#134e8a;color:#fff;padding:10px 10px;border-radius:10px;font-size:14px;flex:none" aria-label="Telepon ${esc(k.nama)}">📞</a></div>`;
   }).join('');
@@ -155,10 +155,10 @@ function muatMenara(){
   badan.push([94, -NAIK * N, 1], [98, -NAIK * N, 0], [100, 0, 0]);
   css += kf('mt_naik', badan.map(([p, y, o]) => [p, 'transform:translateY(' + y + 'px);opacity:' + o + ';']));
   css += kf('mt_tali', badan.map(([p, y, o]) => [p, 'transform:scaleY(' + f((Y0 - 2.6 + y - 22) / LT) + ');opacity:' + o + ';'])); // tali memanjang/memendek mengikuti badan, ujung atas tetap di puncak menara
-  css += '#muatLayar{position:fixed;inset:0;z-index:9000;background:#e9eef6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#134e8a;font-weight:700;font-size:16px}#muatLayar svg{width:150px;height:220px;overflow:visible}'
-    + '.mt-r{stroke:#134e8a;stroke-width:2.4;fill:none;stroke-linecap:round}.mt-b{stroke:#5b86bd;stroke-width:1.6;fill:none}.mt-k{fill:#e53935;animation:mtKedip 1s infinite}@keyframes mtKedip{50%{opacity:.2}}'
+  css += '#muatLayar{position:fixed;inset:0;z-index:9000;background:var(--kb-e9eef6,#e9eef6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--kf-134e8a,#134e8a);font-weight:700;font-size:16px}#muatLayar svg{width:150px;height:220px;overflow:visible}'
+    + '.mt-r{stroke:var(--kf-134e8a,#134e8a);stroke-width:2.4;fill:none;stroke-linecap:round}.mt-b{stroke:var(--kf-5b86bd,#5b86bd);stroke-width:1.6;fill:none}.mt-k{fill:#e53935;animation:mtKedip 1s infinite}@keyframes mtKedip{50%{opacity:.2}}'
     + '.mt-wk,.mt-tl,.mt-sd{animation-duration:' + MT_DUR + 's;animation-iteration-count:infinite;animation-timing-function:linear}.mt-wk{animation-name:mt_naik;transform:translateY(-44px)}'
-    + '.mt-tl{animation-name:mt_tali;transform-origin:65px 22px;transform-box:view-box;transform:scaleY(.45);stroke:#e8761b;stroke-width:1.8;stroke-linecap:round}'
+    + '.mt-tl{animation-name:mt_tali;transform-origin:65px 22px;transform-box:view-box;transform:scaleY(.45);stroke:var(--kf-e8761b,#e8761b);stroke-width:1.8;stroke-linecap:round}'
     + '.mt-sd{transform-origin:0 0;transform-box:view-box}'
     + '@media(prefers-reduced-motion:reduce){#muatLayar *{animation:none!important}}';
   const sd = (cls, x, y, d) => '<g transform="translate(' + x + ' ' + y + ')"><g class="mt-sd ' + cls + '">' + d + '</g></g>';
@@ -209,7 +209,7 @@ function sesiSpanduk(teks){
   if(!teks){ if(e) e.remove(); return; }
   if(!e){
     e = document.createElement('div'); e.id = 'sesiSpanduk'; e.setAttribute('role', 'status');
-    e.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:250;background:#fff3cd;color:#7a5200;border-bottom:2px solid #f0b429;padding:9px 14px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.2)';
+    e.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:250;background:var(--kb-fff3cd,#fff3cd);color:var(--kf-7a5200,#7a5200);border-bottom:2px solid #f0b429;padding:9px 14px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.2)';
     document.body.appendChild(e);
   }
   e.textContent = teks;
@@ -366,10 +366,10 @@ function renderApproval(){
   const L = dataSaya.list;
   $('apBox').innerHTML = L.length ? L.map(p => {
     const selesai = ['DITOLAK', 'MENUNGGU_PENCAIRAN', 'DISETUJUI', 'LUNAS'].includes(p.status), done = p.pengurus.filter(x => x.v === 'Y').length;
-    return `<div class="ok" style="margin-bottom:10px;background:#fff">
+    return `<div class="ok" style="margin-bottom:10px;background:var(--kb-ffffff,#fff)">
       ${badgeStatus(p)} <b>${esc(p.id)}</b> • ${esc(p.waktu)}<br>${p.jenis === 'KASBON' ? 'Kasbon' : 'Koperasi'} • ${rpf(p.nominal)} / ${p.jenis === 'KASBON' ? '30 hari' : p.tenor + ' bln'}<br>
       <b>${LABEL[p.status] || esc(p.status)}</b>
-      ${p.pencairan ? `<div class="small" style="margin-top:4px;color:#134e8a">💸 ${esc(p.pencairan.label)}${p.pencairan.tglCair ? '<br>✅ Dicairkan ' + tglf(p.pencairan.tglCair) : ''}${p.pencairan.adaBukti ? '<br><span class="chip" onclick="buktiCairLihat(\'' + esc(p.id) + '\')">🧾 Lihat bukti transfer</span><div id="bcA-' + esc(p.id) + '"></div>' : ''}</div>` : ''}
+      ${p.pencairan ? `<div class="small" style="margin-top:4px;color:var(--kf-134e8a,#134e8a)">💸 ${esc(p.pencairan.label)}${p.pencairan.tglCair ? '<br>✅ Dicairkan ' + tglf(p.pencairan.tglCair) : ''}${p.pencairan.adaBukti ? '<br><span class="chip" onclick="buktiCairLihat(\'' + esc(p.id) + '\')">🧾 Lihat bukti transfer</span><div id="bcA-' + esc(p.id) + '"></div>' : ''}</div>` : ''}
       <div class="small" style="margin-top:6px">
         ${p.pengurus.map(x => `<div>${ICON(x.v, selesai)} ${jbNama(x.nama, x.jabatan)}${x.jabatan ? ' ' + jbBadge(x.jabatan) : ''}</div>${KOMEN(x.a)}`).join('')}
         ${p.status === 'REVIEW_PENGURUS' ? '<div>Review pengurus: ' + done + '/3</div>' : ''}
@@ -383,15 +383,15 @@ async function buktiCairLihat(id, boxId){ // anggota melihat bukti transfer penc
     const r = await apiPost({a:'bukti_cair_a', nik:anggotaAktif.nik, atoken:anggotaAktif.atoken, id});
     if(!r.ok){ box.innerHTML = `<div class="err">${esc(r.msg)}</div>`; return; }
     const img = document.createElement('img'); img.src = r.data; img.alt = 'Bukti transfer pencairan';
-    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:8px;border:1px solid #b9d2f0';
+    img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--kd-b9d2f0,#b9d2f0)';
     box.innerHTML = ''; box.appendChild(img);
   }catch(e){ box.innerHTML = '<div class="err">Gagal memuat foto.</div>'; }
 }
 function jadwalTabel(a){
   const today = hariIniStr();
-  return `<table class="small" style="margin-top:6px;border-collapse:collapse"><tr style="color:#5a7aa0"><td>Ke</td><td>Jatuh tempo</td><td>Jumlah</td><td>Status</td></tr>` +
+  return `<table class="small" style="margin-top:6px;border-collapse:collapse"><tr style="color:var(--kf-5a7aa0,#5a7aa0)"><td>Ke</td><td>Jatuh tempo</td><td>Jumlah</td><td>Status</td></tr>` +
     a.jadwal.map(j => `<tr><td style="padding:2px 8px 2px 0">${j.ke}</td><td style="padding:2px 8px 2px 0">${tglf(j.due)}</td><td style="padding:2px 8px 2px 0">${rpf(j.jumlah)}</td>
-      <td>${j.status === 'LUNAS' ? (j.asli === 0 ? '⏸ ditunda' : '✅ ' + tglf(j.tglBayar)) : j.status === 'SEBAGIAN' ? '<span style="color:#b45309">🟡 sebagian (sudah ' + rpf(j.terbayar) + ')</span>' + (j.due < today ? ' <span style="color:#c0392b">⚠️</span>' : '') : (j.due < today ? '<span style="color:#c0392b">⚠️ terlambat</span>' : '⏳')}</td></tr>`).join('') +
+      <td>${j.status === 'LUNAS' ? (j.asli === 0 ? '⏸ ditunda' : '✅ ' + tglf(j.tglBayar)) : j.status === 'SEBAGIAN' ? '<span style="color:var(--kf-b45309,#b45309)">🟡 sebagian (sudah ' + rpf(j.terbayar) + ')</span>' + (j.due < today ? ' <span style="color:var(--kf-c0392b,#c0392b)">⚠️</span>' : '') : (j.due < today ? '<span style="color:var(--kf-c0392b,#c0392b)">⚠️ terlambat</span>' : '⏳')}</td></tr>`).join('') +
     ((a.infaq && a.infaq.riwayat || []).map(x => `<tr><td style="padding:2px 8px 2px 0">Infaq</td><td style="padding:2px 8px 2px 0">-</td><td style="padding:2px 8px 2px 0">${rpf(x.jumlah)}</td><td>✅ ${tglf(x.tgl)}</td></tr>`).join('')) + '</table>';
 }
 /* ===== KUITANSI PDF ===== */
@@ -412,28 +412,28 @@ async function kwUnduhAnggota(id, i, btn){
 function kwDaftarAnggota(p){
   const k = (p.kuitansi || []).slice().reverse();
   if(!k.length) return '';
-  return `<details style="margin-top:8px"><summary class="small" style="cursor:pointer;color:#134e8a;font-weight:700">🧾 Kuitansi pembayaran (${k.length})</summary>` +
-    k.map(x => `<div class="small" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #d6e6f8"><span><b>${esc(x.no)}</b><br>${tglf(x.tgl)} • ${rpf(x.jumlah)}</span><button class="btn" style="width:auto;padding:8px 12px;font-size:13px;margin:0" onclick="kwUnduhAnggota('${esc(p.id)}',${x.i},this)">⬇️ PDF</button></div>`).join('') + '</details>';
+  return `<details style="margin-top:8px"><summary class="small" style="cursor:pointer;color:var(--kf-134e8a,#134e8a);font-weight:700">🧾 Kuitansi pembayaran (${k.length})</summary>` +
+    k.map(x => `<div class="small" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--kd-d6e6f8,#d6e6f8)"><span><b>${esc(x.no)}</b><br>${tglf(x.tgl)} • ${rpf(x.jumlah)}</span><button class="btn" style="width:auto;padding:8px 12px;font-size:13px;margin:0" onclick="kwUnduhAnggota('${esc(p.id)}',${x.i},this)">⬇️ PDF</button></div>`).join('') + '</details>';
 }
 function renderBerjalan(){
   const bj = dataSaya.list.filter(p => p.status === 'DISETUJUI' && p.angsuran);
   const lunas = dataSaya.list.filter(p => p.status === 'LUNAS');
   let h = bj.length ? bj.map(p => {
     const a = p.angsuran, persen = a.total ? Math.round(a.lunas / a.total * 100) : 0, telat = a.terlambat > 0;
-    return `<div class="ok" style="background:#fff;margin-bottom:10px${telat ? ';border-color:#e74c3c' : ''}">
-      ${badgeJenis(p.jenis)} <b>${esc(p.id)}</b>${telat ? ' <span style="color:#c0392b;font-weight:800">⚠️ TERLAMBAT</span>' : ''}<br>
+    return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:10px${telat ? ';border-color:#e74c3c' : ''}">
+      ${badgeJenis(p.jenis)} <b>${esc(p.id)}</b>${telat ? ' <span style="color:var(--kf-c0392b,#c0392b);font-weight:800">⚠️ TERLAMBAT</span>' : ''}<br>
       <span class="small">${rpf(p.nominal)} • ${p.jenis === 'KASBON' ? '30 hari' : p.tenor + ' bulan'}</span>
-      <div style="background:#d6e6f8;border-radius:8px;height:10px;margin:8px 0 4px;overflow:hidden"><div style="width:${persen}%;height:100%;background:#16a34a"></div></div>
-      <div class="small"><b>${a.lunas}/${a.total} lunas</b> • sisa ${rpf(a.sisa)}${a.infaq && a.infaq.target ? '<br>Infaq: ' + rpf(a.infaq.terbayar) + ' / ' + rpf(a.infaq.target) + (a.infaq.sisa ? ' • <b style="color:#b45309">sisa ' + rpf(a.infaq.sisa) + '</b>' : ' ✅ lunas') : ''}${a.berikut ? '<br>Berikutnya: ke-' + a.berikut.ke + ', jatuh tempo <b>' + tglf(a.berikut.due) + '</b> (' + rpf(a.berikut.jumlah) + ')' : ''}</div>
+      <div style="background:var(--kb-d6e6f8,#d6e6f8);border-radius:8px;height:10px;margin:8px 0 4px;overflow:hidden"><div style="width:${persen}%;height:100%;background:#16a34a"></div></div>
+      <div class="small"><b>${a.lunas}/${a.total} lunas</b> • sisa ${rpf(a.sisa)}${a.infaq && a.infaq.target ? '<br>Infaq: ' + rpf(a.infaq.terbayar) + ' / ' + rpf(a.infaq.target) + (a.infaq.sisa ? ' • <b style="color:var(--kf-b45309,#b45309)">sisa ' + rpf(a.infaq.sisa) + '</b>' : ' ✅ lunas') : ''}${a.berikut ? '<br>Berikutnya: ke-' + a.berikut.ke + ', jatuh tempo <b>' + tglf(a.berikut.due) + '</b> (' + rpf(a.berikut.jumlah) + ')' : ''}</div>
       <button class="btn" style="margin-top:10px;padding:12px;font-size:14px" onclick="goReplace('anggota-bayar')">🧾 Lapor Pembayaran</button>
-      ${p.jenis !== 'KASBON' && a.total - a.lunas >= 1 ? `<button class="btn" ${dataSaya.krAkses ? `style="margin-top:8px;padding:12px;font-size:14px;background:#7c3aed" onclick="goReplace('anggota-keringanan')">🤝 Ajukan Keringanan Angsuran</button>` : `disabled style="margin-top:8px;padding:12px;font-size:14px;background:#b8c2d0;cursor:not-allowed">🔒 Ajukan Keringanan Angsuran</button><div class="small" style="margin-top:4px">Tombol nonaktif. Hubungi pengurus untuk meminta pengaktifan.</div>`}` : ''}
+      ${p.jenis !== 'KASBON' && a.total - a.lunas >= 1 ? `<button class="btn" ${dataSaya.krAkses ? `style="margin-top:8px;padding:12px;font-size:14px;background:#7c3aed" onclick="goReplace('anggota-keringanan')">🤝 Ajukan Keringanan Angsuran</button>` : `disabled style="margin-top:8px;padding:12px;font-size:14px;background:var(--kb-b8c2d0,#b8c2d0);cursor:not-allowed">🔒 Ajukan Keringanan Angsuran</button><div class="small" style="margin-top:4px">Tombol nonaktif. Hubungi pengurus untuk meminta pengaktifan.</div>`}` : ''}
       <button class="btn btn-yellow" style="margin-top:8px;padding:12px;font-size:14px" onclick="kartuBuka('${p.id}')">📄 Lihat Kartu Pinjaman</button>
       ${p.pencairan && p.pencairan.adaBukti ? `<button class="btn" style="margin-top:8px;padding:12px;font-size:14px;background:#6b7f99" onclick="buktiCairLihat('${esc(p.id)}', 'bcB-${esc(p.id)}')">🧾 Lihat Bukti Transfer Pencairan</button><div id="bcB-${esc(p.id)}"></div>` : ''}
       ${kwDaftarAnggota(p)}
-      <details style="margin-top:8px"><summary class="small" style="cursor:pointer;color:#134e8a;font-weight:700">Jadwal angsuran</summary>${jadwalTabel(a)}</details>
+      <details style="margin-top:8px"><summary class="small" style="cursor:pointer;color:var(--kf-134e8a,#134e8a);font-weight:700">Jadwal angsuran</summary>${jadwalTabel(a)}</details>
     </div>`;
   }).join('') : '<p class="small">Tidak ada pinjaman yang sedang berjalan.</p>';
-  if(lunas.length) h += '<div style="font-weight:800;margin-top:14px">Sudah lunas</div>' + lunas.map(p => `<div class="small" style="padding:6px 0;border-bottom:1px solid #d6e6f8">🎉 ${badgeJenis(p.jenis)} ${esc(p.id)} • ${rpf(p.nominal)} • lunas ${tglf(p.tglLunas)} <span class="chip" style="margin-left:6px" onclick="kartuBuka('${p.id}')">📄 Kartu</span></div>`).join('');
+  if(lunas.length) h += '<div style="font-weight:800;margin-top:14px">Sudah lunas</div>' + lunas.map(p => `<div class="small" style="padding:6px 0;border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8)">🎉 ${badgeJenis(p.jenis)} ${esc(p.id)} • ${rpf(p.nominal)} • lunas ${tglf(p.tglLunas)} <span class="chip" style="margin-left:6px" onclick="kartuBuka('${p.id}')">📄 Kartu</span></div>`).join('');
   $('bjBox').innerHTML = h;
 }
 
@@ -519,7 +519,7 @@ function renderBayar(){
     }
   }
   const L = dataSaya.laporan;
-  $('byRiwayat').innerHTML = L.length ? L.map(l => `<div style="border-bottom:1px solid #d6e6f8;padding:8px 0" class="small">
+  $('byRiwayat').innerHTML = L.length ? L.map(l => `<div style="border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8);padding:8px 0" class="small">
       <b>${esc(l.id)} • ${(l.kes && l.kes.length) || l.ke ? 'angsuran ke-' + ((l.kes && l.kes.length) ? l.kes.join(', ') : l.ke) : 'infaq'}${l.infaq && (l.ke || (l.kes && l.kes.length)) ? ' + infaq ' + rpf(l.infaq) : ''}</b> • ${rpf(l.jumlah)}<br>Dibayar ${tglf(l.tgl)} • dilaporkan ${esc(l.waktu)}<br><b>${LAPLABEL[l.status] || esc(l.status)}</b>${l.alasan ? '<br><i>“' + esc(l.alasan) + '”</i>' : ''}</div>`).join('')
     : '<p class="small">Belum ada laporan.</p>';
 }
@@ -596,7 +596,7 @@ function kartuBuka(id, pLuar, namaLuar){ // pLuar/namaLuar: dipakai pengurus unt
     const bayar = j.status === 'LUNAS';
     const telat = bayar ? Math.max(0, kSelisih(j.tglBayar, j.due)) : (j.due < today ? kSelisih(today, j.due) : null);
     return `<tr><td class="c">${j.ke}</td><td>${kas ? 'Kasbon' : kDua('Angsuran Ke ' + j.ke, 'Ke ' + j.ke)}</td><td class="c">${kDua(esc(kTgl(j.due)), kTglS(j.due))}</td><td class="c">${bayar ? kDua(esc(kTgl(j.tglBayar)), kTglS(j.tglBayar)) : ''}</td>` +
-      `<td class="r">${bayar ? kAngka(j.jumlah) : ''}</td><td class="c"${!bayar && telat ? ' style="color:#c0392b;font-weight:700"' : ''}>${telat === null ? '' : telat + ' Hari'}</td><td class="c">${bayar ? 'Lunas' : ''}</td></tr>`;
+      `<td class="r">${bayar ? kAngka(j.jumlah) : ''}</td><td class="c"${!bayar && telat ? ' style="color:var(--kf-c0392b,#c0392b);font-weight:700"' : ''}>${telat === null ? '' : telat + ' Hari'}</td><td class="c">${bayar ? 'Lunas' : ''}</td></tr>`;
   }).join('') + infaqBaris.map(x => `<tr><td class="c">-</td><td>Infaq</td><td class="c"></td><td class="c">${kDua(esc(kTgl(x.tgl)), kTglS(x.tgl))}</td><td class="r">${kAngka(x.jumlah)}</td><td class="c"></td><td class="c">Infaq</td></tr>`).join('');
   const nm = namaLuar !== undefined ? namaLuar : (anggotaAktif ? anggotaAktif.nama : '');
   window.KARTU_CUR = { id: p.id, kas, judul: 'BUKTI PEMBAYARAN ' + (kas ? 'KASBON' : 'PINJAMAN KOPERASI'), info: [

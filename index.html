@@ -8,62 +8,63 @@
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#134e8a">
+<link rel="stylesheet" href="assets/css/tema-gelap.css">
 <script src="js/core/tema.js"></script>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto}
-body{margin:0;background:#eef5ff;color:#0f2d4a;overflow-x:hidden}
+body{margin:0;background:var(--kb-eef5ff,#eef5ff);color:var(--kf-0f2d4a,#0f2d4a);overflow-x:hidden}
 .header{background:linear-gradient(135deg,#0d3b6e 0%,#1a5ea8 50%,#2a7bd0 100%);color:#fff;padding:12px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(13,59,110,.25)}
 .topfix{position:sticky;top:0;z-index:20}
-.header img{width:80px;height:42px;background:#fff;border-radius:8px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.2);object-fit:contain;flex-shrink:0}
+.header img{width:80px;height:42px;background:var(--kb-ffffff,#fff);border-radius:8px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.2);object-fit:contain;flex-shrink:0}
 .header-text{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .title-justify{display:block;width:100%;font-size:clamp(12px,4vw,16px);font-weight:900;letter-spacing:.2px;color:#fff;line-height:1.15;text-align:center;text-align-last:center;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .subtitle-justify{display:block;width:100%;font-size:13.5px;font-weight:600;color:#ffeb3b;line-height:1.25;margin-top:4px;text-align:center;text-align-last:center}
 .subtitle-justify .line2{display:block}
-.card{background:#fff;border-radius:18px;padding:18px;margin:14px;box-shadow:0 6px 20px rgba(13,76,168,.1);border:1px solid #d6e6f8}
+.card{background:var(--kb-ffffff,#fff);border-radius:18px;padding:18px;margin:14px;box-shadow:0 6px 20px rgba(13,76,168,.1);border:1px solid var(--kd-d6e6f8,#d6e6f8)}
 .btn{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#134e8a,#1a6fbf);color:#fff;font-weight:800;font-size:16px;box-shadow:0 4px 12px rgba(19,78,138,.25);cursor:pointer}
-.btn:disabled{background:#a8c0de;color:#e0ecfb}
+.btn:disabled{background:var(--kb-a8c0de,#a8c0de);color:#e0ecfb}
 .btn-yellow{background:linear-gradient(135deg,#ffdd00,#ffeb3b);color:#0d3b6e;border:1px solid #e6c700;box-shadow:0 4px 12px rgba(255,221,0,.3)}
 .btn:active{transform:scale(.98)}
-input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1.5px solid #b9d2f0;margin:6px 0 12px;font-size:16px;background:#f8fbff}
-input:focus,select:focus,textarea:focus{border-color:#134e8a;outline:none;box-shadow:0 0 0 3px #c2d8f5}
-.ok{background:#e3eeff;border:1px solid #134e8a;padding:12px;border-radius:12px;color:#134e8a;font-size:14px}
-.err{background:#fdecea;border:1px solid #e74c3c;padding:12px;border-radius:12px;color:#c0392b;font-size:14px}
-.warn{background:#fff9db;border:1px solid #ffcc00;padding:12px;border-radius:12px;color:#665500;font-size:13px}
-.small{font-size:12px;color:#5a7aa0;line-height:1.4}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--kd-b9d2f0,#b9d2f0);margin:6px 0 12px;font-size:16px;background:var(--kb-f8fbff,#f8fbff)}
+input:focus,select:focus,textarea:focus{border-color:#134e8a;outline:none;box-shadow:0 0 0 3px var(--kd-c2d8f5,#c2d8f5)}
+.ok{background:var(--kb-e3eeff,#e3eeff);border:1px solid #134e8a;padding:12px;border-radius:12px;color:var(--kf-134e8a,#134e8a);font-size:14px}
+.err{background:var(--kb-fdecea,#fdecea);border:1px solid #e74c3c;padding:12px;border-radius:12px;color:var(--kf-c0392b,#c0392b);font-size:14px}
+.warn{background:var(--kb-fff9db,#fff9db);border:1px solid #ffcc00;padding:12px;border-radius:12px;color:var(--kf-665500,#665500);font-size:13px}
+.small{font-size:12px;color:var(--kf-5a7aa0,#5a7aa0);line-height:1.4}
 .badge{display:inline-block;background:#ffdd00;color:#0d3b6e;padding:4px 12px;border-radius:20px;font-size:11px;margin-left:6px;font-weight:800;border:1px solid #e6c700}
 .table-ref{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
 .table-ref th{background:#134e8a;color:#ffeb3b;padding:10px}
-.table-ref td{padding:8px;text-align:center;border-bottom:1px solid #d6e6f8}
+.table-ref td{padding:8px;text-align:center;border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8)}
 .kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.kpi div{background:linear-gradient(135deg,#eef5ff,#d6e6f8);border:1px solid #134e8a;border-radius:12px;padding:10px;text-align:center}
-.kpi b{display:block;font-size:15px;color:#134e8a}
-.kpi span{font-size:10px;color:#134e8a;font-weight:700;letter-spacing:.5px}
-.hero{margin:14px;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 24px rgba(13,59,110,.18);border:1px solid #d6e6f8}
+.kpi div{background:linear-gradient(135deg,var(--kb-eef5ff,#eef5ff),var(--kb-d6e6f8,#d6e6f8));border:1px solid #134e8a;border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:15px;color:var(--kf-134e8a,#134e8a)}
+.kpi span{font-size:10px;color:var(--kf-134e8a,#134e8a);font-weight:700;letter-spacing:.5px}
+.hero{margin:14px;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 24px rgba(13,59,110,.18);border:1px solid var(--kd-d6e6f8,#d6e6f8)}
 .hero img{width:100%;height:270px;object-fit:cover;object-position:50% 12%;display:block}
 .hero-small img{height:220px}
 .slideshow{position:relative;height:270px;background:#0d3b6e}
 .hero-small .slideshow{height:220px}
-.infobar{display:flex;align-items:center;background:#fff3b0;color:#4a3b00;border-bottom:1px solid #e6c700;cursor:pointer;overflow:hidden;font-weight:700;font-size:14px}
+.infobar{display:flex;align-items:center;background:var(--kb-fff3b0,#fff3b0);color:var(--kf-4a3b00,#4a3b00);border-bottom:1px solid #e6c700;cursor:pointer;overflow:hidden;font-weight:700;font-size:14px}
 .infobar .infoic{flex:none;padding:8px 10px;background:#ffd400;font-size:16px;z-index:1}.infobar .infoic-r{display:inline-block;transform:scaleX(-1)}
 .infowin{flex:1;overflow:hidden;white-space:nowrap}
 .infotrack{display:inline-block;padding-left:100%;white-space:nowrap;animation:inforun 30s linear infinite}
 .infobar:active .infotrack{animation-play-state:paused}
-.infolate{color:#b3261e;font-weight:800}
+.infolate{color:var(--kf-b3261e,#b3261e);font-weight:800}
 @keyframes inforun{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.infotrack{animation:none;padding-left:8px;white-space:normal;display:block}.infowin{white-space:normal}}
 .av{width:56px;height:56px;border-radius:50%;background:#134e8a center/cover no-repeat;color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;position:relative;font-size:20px;font-style:normal;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 8px rgba(13,59,110,.3)}
 .av.sm{width:40px;height:40px;font-size:15px}.av.lg{width:64px;height:64px;font-size:22px}.av.xl{width:160px;height:160px;font-size:52px;cursor:default}
 .av .avcam{position:absolute;right:-4px;bottom:-4px;background:#ffd400;border-radius:50%;width:22px;height:22px;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;font-style:normal;color:#000}
-.notifbox{display:flex;align-items:center;gap:10px;background:#eef6ff;border:1.5px solid #b9d2f0;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:13px;color:#134e8a}.notifbox.hidden{display:none}.notifbox .nt{flex:1;min-width:0;line-height:1.3}.notifbox button{flex:none;border:0;border-radius:10px;padding:9px 12px;font-weight:800;font-size:13px;background:#134e8a;color:#fff;cursor:pointer;font-family:inherit}.notifbox button.off{background:#6b7f99}
-.npop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}.npopbox{background:#fff;border-radius:18px;padding:22px 20px 16px;max-width:340px;width:100%;text-align:center;color:#0f2d4a;box-shadow:0 8px 30px rgba(0,0,0,.35)}.npopic{font-size:44px;line-height:1}.npopbox b{display:block;font-size:18px;margin:8px 0 6px}.npopbox p{margin:0 0 16px;font-size:14px;line-height:1.45;color:#3d5877}.npopaksi{display:flex;gap:10px}.npopaksi button{flex:1;border:0;border-radius:12px;padding:13px 8px;font-weight:800;font-size:15px;background:#134e8a;color:#fff;cursor:pointer;font-family:inherit}.npopaksi button.off{background:#e8eef6;color:#41607f}
+.notifbox{display:flex;align-items:center;gap:10px;background:var(--kb-eef6ff,#eef6ff);border:1.5px solid var(--kd-b9d2f0,#b9d2f0);border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:13px;color:var(--kf-134e8a,#134e8a)}.notifbox.hidden{display:none}.notifbox .nt{flex:1;min-width:0;line-height:1.3}.notifbox button{flex:none;border:0;border-radius:10px;padding:9px 12px;font-weight:800;font-size:13px;background:#134e8a;color:#fff;cursor:pointer;font-family:inherit}.notifbox button.off{background:#6b7f99}
+.npop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}.npopbox{background:var(--kb-ffffff,#fff);border-radius:18px;padding:22px 20px 16px;max-width:340px;width:100%;text-align:center;color:var(--kf-0f2d4a,#0f2d4a);box-shadow:0 8px 30px rgba(0,0,0,.35)}.npopic{font-size:44px;line-height:1}.npopbox b{display:block;font-size:18px;margin:8px 0 6px}.npopbox p{margin:0 0 16px;font-size:14px;line-height:1.45;color:var(--kf-3d5877,#3d5877)}.npopaksi{display:flex;gap:10px}.npopaksi button{flex:1;border:0;border-radius:12px;padding:13px 8px;font-weight:800;font-size:15px;background:#134e8a;color:#fff;cursor:pointer;font-family:inherit}.npopaksi button.off{background:var(--kb-e8eef6,#e8eef6);color:var(--kf-41607f,#41607f)}
 .kartu-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:110;overflow:auto;padding:10px}
 .kartu-wrap{max-width:760px;margin:0 auto}
-.kartu-box{background:#fff;border-radius:10px;padding:12px 10px;color:#111;font-size:11px;position:relative}
+.kartu-box{background:var(--kb-ffffff,#fff);border-radius:10px;padding:12px 10px;color:var(--kf-111111,#111);font-size:11px;position:relative}
 .kartu-box::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='150'><g fill='%23134e8a' fill-opacity='.15' font-family='Arial,sans-serif' font-weight='700' font-size='10' letter-spacing='1.6'><text transform='translate(10 70) rotate(-28)'>KOPERASI INTISEL</text><text transform='translate(100 140) rotate(-28)'>KOPERASI INTISEL</text></g></svg>") repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .kartu-judul{text-align:center;font-weight:800;font-size:14px;margin:4px 0 10px}
 .kartu-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin-bottom:10px}
 .kartu-info .kr{display:flex;gap:6px;align-items:flex-start;line-height:1.3;min-width:0}
-.kartu-info .kr span{flex:0 0 44%;color:#333}.kartu-info .kr b{flex:1;overflow-wrap:anywhere;font-weight:700}.kartu-info .kr b.nb{font-weight:400}
+.kartu-info .kr span{flex:0 0 44%;color:var(--kf-333333,#333)}.kartu-info .kr b{flex:1;overflow-wrap:anywhere;font-weight:700}.kartu-info .kr b.nb{font-weight:400}
 .kartu-box *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .kartu-tbl .sm{display:none}
 @media screen and (max-width:480px){.kartu-info{grid-template-columns:1fr}.kartu-info .kr span{flex:0 0 38%}.kartu-tbl{font-size:9.5px}.kartu-tbl th,.kartu-tbl td{padding:4px 2px}.kartu-tbl .lg{display:none}.kartu-tbl .sm{display:inline}.kartu-ttd{margin-left:30%}}
@@ -74,20 +75,20 @@ input:focus,select:focus,textarea:focus{border-color:#134e8a;outline:none;box-sh
 .kartu-ttd{text-align:center;margin:16px 0 4px 40%;font-size:11px}.kartu-ttd img{display:block;width:130px;margin:4px auto 0}
 .kartu-aksi{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.kartu-aksi .btn{padding:12px;font-size:14px;flex:1 1 30%}
 body.kartu-open{overflow:hidden}
-@media print{#kartuZoomBox{zoom:1!important}body.kartu-open>*:not(#kartuModal){display:none!important}.kartu-modal{position:static;background:#fff;padding:0;overflow:visible}.kartu-aksi{display:none}.kartu-box{border-radius:0;font-size:12px}.kartu-tbl{font-size:11.5px}}
-.pktabs{display:flex;background:#fff;border:1.5px solid #d6e6f8;border-radius:99px;padding:4px;margin:0 0 12px}.pktabs button{flex:1;border:0;background:transparent;border-radius:99px;padding:11px 4px;font-weight:700;font-size:13px;white-space:nowrap;color:#5a7aa0;cursor:pointer;font-family:inherit}.pktabs button.on{background:#ffd400;color:#4a3b00}#kasTabBtnM.on,#kbpTabM.on{background:#16a34a;color:#fff}#kasTabBtnK.on,#kbpTabK.on{background:#dc2626;color:#fff}#kasTabBtnT.on{background:#134e8a;color:#fff}#kasTabBtnT:not(.on){color:#134e8a}#kasTabBtnM:not(.on),#kbpTabM:not(.on){color:#166534}#kasTabBtnK:not(.on),#kbpTabK:not(.on){color:#b91c1c}.kas-m{background:#ecfdf3!important;border:1.5px solid #86efac!important}.kas-k{background:#fef2f2!important;border:1.5px solid #fca5a5!important}.pktabs button.notif{background:#dc2626;color:#fff}.pktabs button.notif.on{background:#dc2626;color:#fff;box-shadow:inset 0 0 0 3px #ffd400}
-#dsTabBtnM{color:#92400e!important}#dsTabBtnM.on{background:#fbbf24!important;color:#451a03!important}#dsTabBtnL{color:#1d4ed8!important}#dsTabBtnL.on{background:#2563eb!important;color:#fff!important}#dsTabBtnA{color:#047857!important}#dsTabBtnA.on{background:#10b981!important;color:#fff!important}
+@media print{#kartuZoomBox{zoom:1!important}body.kartu-open>*:not(#kartuModal){display:none!important}.kartu-modal{position:static;background:var(--kb-ffffff,#fff);padding:0;overflow:visible}.kartu-aksi{display:none}.kartu-box{border-radius:0;font-size:12px}.kartu-tbl{font-size:11.5px}}
+.pktabs{display:flex;background:var(--kb-ffffff,#fff);border:1.5px solid var(--kd-d6e6f8,#d6e6f8);border-radius:99px;padding:4px;margin:0 0 12px}.pktabs button{flex:1;border:0;background:transparent;border-radius:99px;padding:11px 4px;font-weight:700;font-size:13px;white-space:nowrap;color:var(--kf-5a7aa0,#5a7aa0);cursor:pointer;font-family:inherit}.pktabs button.on{background:#ffd400;color:#4a3b00}#kasTabBtnM.on,#kbpTabM.on{background:#16a34a;color:#fff}#kasTabBtnK.on,#kbpTabK.on{background:#dc2626;color:#fff}#kasTabBtnT.on{background:#134e8a;color:#fff}#kasTabBtnT:not(.on){color:var(--kf-134e8a,#134e8a)}#kasTabBtnM:not(.on),#kbpTabM:not(.on){color:var(--kf-166534,#166534)}#kasTabBtnK:not(.on),#kbpTabK:not(.on){color:var(--kf-b91c1c,#b91c1c)}.kas-m{background:var(--kb-ecfdf3,#ecfdf3)!important;border:1.5px solid var(--kd-86efac,#86efac)!important}.kas-k{background:var(--kb-fef2f2,#fef2f2)!important;border:1.5px solid var(--kd-fca5a5,#fca5a5)!important}.pktabs button.notif{background:#dc2626;color:#fff}.pktabs button.notif.on{background:#dc2626;color:#fff;box-shadow:inset 0 0 0 3px #ffd400}
+#dsTabBtnM{color:var(--kf-92400e,#92400e)!important}#dsTabBtnM.on{background:#fbbf24!important;color:#451a03!important}#dsTabBtnL{color:var(--kf-1d4ed8,#1d4ed8)!important}#dsTabBtnL.on{background:#2563eb!important;color:#fff!important}#dsTabBtnA{color:var(--kf-047857,#047857)!important}#dsTabBtnA.on{background:#10b981!important;color:#fff!important}
 #pkvAnggota .pktabs button{flex:1 1 0;min-width:0;font-size:12px;padding:9px 3px;white-space:normal;line-height:1.2}
 .sesibar{display:flex;align-items:center;gap:10px;margin-top:6px}.sesiinfo{flex:1;min-width:0;line-height:1.3}.sesiinfo b{font-size:16px;overflow-wrap:anywhere}.sesiinfo .small{margin:1px 0 0}
-.sesibtn{flex:none;border:1.5px solid #b9d2f0;background:#eef5ff;color:#134e8a;border-radius:99px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;position:relative}.sesibtn.bell{width:42px;height:42px;font-size:20px;padding:0}.sesibtn.bell.big{width:54px;height:54px;font-size:27px}
+.sesibtn{flex:none;border:1.5px solid var(--kd-b9d2f0,#b9d2f0);background:var(--kb-eef5ff,#eef5ff);color:var(--kf-134e8a,#134e8a);border-radius:99px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;position:relative}.sesibtn.bell{width:42px;height:42px;font-size:20px;padding:0}.sesibtn.bell.big{width:54px;height:54px;font-size:27px}
 .pkaksi{display:flex;justify-content:space-between;gap:6px;margin-top:10px;align-items:center}.pkaksi .back-link{margin:0;padding:8px 9px;font-size:12.5px;white-space:nowrap}.sesibtn.out{padding:10px 12px}
 .bellbadge{display:none;position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:99px;background:#dc2626;color:#fff;font-size:11px;font-style:normal;font-weight:800;line-height:18px;text-align:center;padding:0 4px;border:2px solid #fff;box-sizing:content-box}
 .crown{position:absolute;left:-13px;top:-17px;width:41px;height:32px;transform:rotate(-18deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));pointer-events:none}.crown svg{width:100%;height:100%;display:block}
-.inbox{border:1.5px solid #d6e6f8;background:#f7fbff;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.4;overflow-wrap:anywhere}.inbox.baru{border-color:#134e8a;background:#eaf3ff}
-.infoitem{border:1.5px solid #e6c700;background:#fffbe0;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.4;overflow-wrap:anywhere}
-.infoitem.off{opacity:.55;background:#f3f3f3;border-color:#ccc}
+.inbox{border:1.5px solid var(--kd-d6e6f8,#d6e6f8);background:var(--kb-f7fbff,#f7fbff);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.4;overflow-wrap:anywhere}.inbox.baru{border-color:#134e8a;background:var(--kb-eaf3ff,#eaf3ff)}
+.infoitem{border:1.5px solid #e6c700;background:var(--kb-fffbe0,#fffbe0);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.4;overflow-wrap:anywhere}
+.infoitem.off{opacity:.55;background:var(--kb-f3f3f3,#f3f3f3);border-color:var(--kd-cccccc,#ccc)}
 .infomodal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
-.infomodal .infobox{background:#fff;border-radius:18px;padding:16px;max-width:480px;width:100%;max-height:80vh;overflow:auto}
+.infomodal .infobox{background:var(--kb-ffffff,#fff);border-radius:18px;padding:16px;max-width:480px;width:100%;max-height:80vh;overflow:auto}
 .slideshow .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
 .slideshow .slide.active{opacity:1}
 .hero .slideshow .slide{height:100%}
@@ -103,42 +104,42 @@ body.kartu-open{overflow:hidden}
 .choice-card.yellow .btnlogin{background:#ffcc00;color:#134e8a;box-shadow:0 3px 8px rgba(255,204,0,.4)}
 .choice-card.utama{padding:26px 18px}.choice-card.utama .icon{font-size:56px}.choice-card.utama b{font-size:21px}.choice-card.utama p{font-size:13px}
 .choice-card.kecil{padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:10px;border-width:1.5px;box-shadow:none}.choice-card.kecil .icon{font-size:22px;margin:0}.choice-card.kecil b{font-size:14px}.choice-card.kecil p,.choice-card.kecil .meta{display:none}
-.choice-card{background:#fff;border:2px solid #134e8a;border-radius:18px;padding:18px;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(13,76,168,.1);transition:.2s}
+.choice-card{background:var(--kb-ffffff,#fff);border:2px solid #134e8a;border-radius:18px;padding:18px;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(13,76,168,.1);transition:.2s}
 .choice-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(13,76,168,.18)}
-.choice-card.yellow{border-color:#ffcc00;background:linear-gradient(135deg,#fffef0,#fff9c4)}
+.choice-card.yellow{border-color:#ffcc00;background:linear-gradient(135deg,var(--kb-fffef0,#fffef0),var(--kb-fff9c4,#fff9c4))}
 .choice-card .icon{font-size:42px;margin-bottom:8px}
-.choice-card b{display:block;color:#134e8a;font-size:15px}
-.choice-card p{font-size:11px;color:#5a7aa0;margin:6px 0 0;line-height:1.3}
+.choice-card b{display:block;color:var(--kf-134e8a,#134e8a);font-size:15px}
+.choice-card p{font-size:11px;color:var(--kf-5a7aa0,#5a7aa0);margin:6px 0 0;line-height:1.3}
 .hidden{display:none!important}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.mtile{border:1.5px solid #b9d2f0;background:#fff;border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;color:#134e8a;font-family:inherit}
-.mtile .ic{font-size:30px;display:block}.mtile b{display:block;font-size:14px;margin:4px 0 2px}.mtile span.sub{display:block;font-size:11px;color:#5a7aa0;line-height:1.3}
-.mtile:has(.pbadge[style*="block"]){background:#fff1f2;border-color:#f87171;box-shadow:0 0 0 2px rgba(220,38,38,.12)}.mtile:has(.pbadge[style*="block"]) b{color:#b91c1c}
+.mtile{border:1.5px solid var(--kd-b9d2f0,#b9d2f0);background:var(--kb-ffffff,#fff);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;color:var(--kf-134e8a,#134e8a);font-family:inherit}
+.mtile .ic{font-size:30px;display:block}.mtile b{display:block;font-size:14px;margin:4px 0 2px}.mtile span.sub{display:block;font-size:11px;color:var(--kf-5a7aa0,#5a7aa0);line-height:1.3}
+.mtile:has(.pbadge[style*="block"]){background:var(--kb-fff1f2,#fff1f2);border-color:#f87171;box-shadow:0 0 0 2px rgba(220,38,38,.12)}.mtile:has(.pbadge[style*="block"]) b{color:var(--kf-b91c1c,#b91c1c)}
 .mtile.gelap,.mtile.gelap:has(.pbadge[style*="block"]){background:#374151;border-color:#1f2937;box-shadow:none;color:#fff}.mtile.gelap b,.mtile.gelap:has(.pbadge[style*="block"]) b{color:#fff}.mtile.gelap span.sub{color:#d1d5db}
 .mtile{position:relative}.pbadge{position:absolute;top:8px;right:10px;background:#dc2626;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:800;display:none}
-.chip{border:1.5px solid #b9d2f0;background:#fff;color:#134e8a;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.stile{border:2px solid #b9d2f0;background:#fff;border-radius:16px;padding:14px 8px 10px;text-align:center;cursor:pointer;font-family:inherit;color:#134e8a}
-.stile .num{display:block;font-size:32px;font-weight:900;line-height:1.1}.stile .lbl{display:block;font-size:15px;font-weight:800;margin-top:4px;line-height:1.25}.stile .hint{display:block;font-size:11px;font-weight:700;color:#5a7aa0;margin-top:3px}
-.stile.on{background:#e8f1fc;box-shadow:0 0 0 2px #134e8a inset}.stile.wide{grid-column:1/3}
-.stt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.stt>div{border:1.5px solid #d6e6f8;border-radius:12px;padding:10px;text-align:center;background:#fff}.stt b{display:block;font-size:17px}
-.agr{border-bottom:1px solid #d6e6f8;padding:8px 0}.agr summary{cursor:pointer;list-style:none}.agr summary::-webkit-details-marker{display:none}
-.tag{display:inline-block;border-radius:99px;font-size:11px;font-weight:800;padding:2px 8px;margin:2px 4px 0 0;background:#e8f1fc;color:#134e8a}.tag.w{background:#fff3cd;color:#8a6100}.tag.r{background:#fde2e2;color:#b42318}.tag.g{background:#dcfce7;color:#166534}
+.chip{border:1.5px solid var(--kd-b9d2f0,#b9d2f0);background:var(--kb-ffffff,#fff);color:var(--kf-134e8a,#134e8a);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.stile{border:2px solid var(--kd-b9d2f0,#b9d2f0);background:var(--kb-ffffff,#fff);border-radius:16px;padding:14px 8px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--kf-134e8a,#134e8a)}
+.stile .num{display:block;font-size:32px;font-weight:900;line-height:1.1}.stile .lbl{display:block;font-size:15px;font-weight:800;margin-top:4px;line-height:1.25}.stile .hint{display:block;font-size:11px;font-weight:700;color:var(--kf-5a7aa0,#5a7aa0);margin-top:3px}
+.stile.on{background:var(--kb-e8f1fc,#e8f1fc);box-shadow:0 0 0 2px #134e8a inset}.stile.wide{grid-column:1/3}
+.stt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.stt>div{border:1.5px solid var(--kd-d6e6f8,#d6e6f8);border-radius:12px;padding:10px;text-align:center;background:var(--kb-ffffff,#fff)}.stt b{display:block;font-size:17px}
+.agr{border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8);padding:8px 0}.agr summary{cursor:pointer;list-style:none}.agr summary::-webkit-details-marker{display:none}
+.tag{display:inline-block;border-radius:99px;font-size:11px;font-weight:800;padding:2px 8px;margin:2px 4px 0 0;background:var(--kb-e8f1fc,#e8f1fc);color:var(--kf-134e8a,#134e8a)}.tag.w{background:var(--kb-fff3cd,#fff3cd);color:var(--kf-8a6100,#8a6100)}.tag.r{background:var(--kb-fde2e2,#fde2e2);color:var(--kf-b42318,#b42318)}.tag.g{background:var(--kb-dcfce7,#dcfce7);color:var(--kf-166534,#166534)}
 #cetakArea{display:none}
-@media print{@page{size:A4 landscape;margin:12mm}body.cetak>*:not(#cetakArea){display:none!important}body.cetak #cetakArea{display:block!important;font:11px Arial,sans-serif;color:#000}
-#cetakArea h2{margin:0 0 4px;font-size:16px}#cetakArea h3{margin:14px 0 4px;font-size:13px}#cetakArea table{border-collapse:collapse;width:100%;margin-bottom:6px}#cetakArea th,#cetakArea td{border:1px solid #888;padding:3px 5px;text-align:left;vertical-align:top}#cetakArea th{background:#e8f1fc}#cetakArea td.n{text-align:right}}
-.mtile.off{opacity:.45;cursor:not-allowed;background:#eef3f9}.mtile.wide{grid-column:1/3}
+@media print{@page{size:A4 landscape;margin:12mm}body.cetak>*:not(#cetakArea){display:none!important}body.cetak #cetakArea{display:block!important;font:11px Arial,sans-serif;color:var(--kf-000000,#000)}
+#cetakArea h2{margin:0 0 4px;font-size:16px}#cetakArea h3{margin:14px 0 4px;font-size:13px}#cetakArea table{border-collapse:collapse;width:100%;margin-bottom:6px}#cetakArea th,#cetakArea td{border:1px solid #888;padding:3px 5px;text-align:left;vertical-align:top}#cetakArea th{background:var(--kb-e8f1fc,#e8f1fc)}#cetakArea td.n{text-align:right}}
+.mtile.off{opacity:.45;cursor:not-allowed;background:var(--kb-eef3f9,#eef3f9)}.mtile.wide{grid-column:1/3}
 .vback{display:inline-flex;margin-bottom:8px}
-.fotobtn{flex:1;padding:12px 6px;border-radius:12px;border:1.5px dashed #134e8a;background:#f1f8ff;color:#134e8a;font-weight:800;font-size:14px;text-align:center;cursor:pointer}
-.pktab{flex:1;padding:10px;border-radius:10px;border:1.5px solid #b9d2f0;background:#eef5ff;color:#134e8a;font-weight:800;font-size:14px;cursor:pointer}.pktab.on{background:#134e8a;color:#fff}
-.back-link{display:inline-flex;align-items:center;gap:6px;color:#134e8a;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:10px;background:#eef5ff;border:1px solid #b9d2f0;padding:6px 12px;border-radius:20px}
+.fotobtn{flex:1;padding:12px 6px;border-radius:12px;border:1.5px dashed #134e8a;background:var(--kb-f1f8ff,#f1f8ff);color:var(--kf-134e8a,#134e8a);font-weight:800;font-size:14px;text-align:center;cursor:pointer}
+.pktab{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--kd-b9d2f0,#b9d2f0);background:var(--kb-eef5ff,#eef5ff);color:var(--kf-134e8a,#134e8a);font-weight:800;font-size:14px;cursor:pointer}.pktab.on{background:#134e8a;color:#fff}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--kf-134e8a,#134e8a);font-size:13px;font-weight:800;cursor:pointer;margin-bottom:10px;background:var(--kb-eef5ff,#eef5ff);border:1px solid var(--kd-b9d2f0,#b9d2f0);padding:6px 12px;border-radius:20px}
 .search-box{display:flex;gap:8px;margin:10px 0}
 .search-box input{flex:1}
-.table-wrap{overflow:auto;max-height:400px;border:1px solid #d6e6f8;border-radius:12px}
+.table-wrap{overflow:auto;max-height:400px;border:1px solid var(--kd-d6e6f8,#d6e6f8);border-radius:12px}
 .pass-wrap{position:relative;display:flex;align-items:center}
 .pass-wrap input{padding-right:44px;margin-bottom:12px}
 .eye-btn{position:absolute;right:8px;top:50%;transform:translateY(-60%);background:none;border:none;font-size:20px;cursor:pointer;padding:6px;line-height:1}
-.kbpHit{display:block;width:100%;text-align:left;background:#fff;border:1px solid #b9d2f0;border-radius:10px;padding:9px 12px;margin-top:6px;font-size:15px;color:#0d3b6e;cursor:pointer}.kbpHit:active{background:#eef5ff}
-#avMember .avcam{display:none}#avProfil .avcam{display:flex}.pfhead{background:linear-gradient(160deg,#134e8a,#3b72c4);color:#fff;border-radius:16px;text-align:center;padding:18px 12px 16px;margin:0 0 12px}.pfhead .av{width:96px;height:96px;font-size:34px;margin:14px auto 8px;display:flex;border-width:3px}.pfhead .avcam{width:30px;height:30px;font-size:16px;right:-2px;bottom:-2px}.pfhead .crown{left:-20px;top:-26px;width:62px;height:48px}.pfhead b{font-size:20px;display:block}.pfhead .sub{font-size:14px;opacity:.9}.pfhead .tg{display:inline-block;margin-top:8px;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}.pfcard{background:#fff;border:1.5px solid #d6e6f8;border-radius:14px;padding:6px 14px 4px;margin:0 0 12px}.pfjudul{font-weight:800;font-size:14px;color:#134e8a;padding:8px 0 4px}.pfrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #eef3fa}.pfjudul+.pfrow{border-top:0}.pfic{flex:none;width:26px;text-align:center;font-size:18px;line-height:1.3}.pfbd{flex:1;min-width:0}.pflb{font-size:12px;color:#6b86a8}.pfvl{font-size:16px;font-weight:700;color:#0d3b6e;word-break:break-word}.pfvl.pfkosong{color:#9aa9bd;font-weight:500;font-style:italic}.pfhead{--tx:#fff;--tg:rgba(255,255,255,.22);--bt:#ffd400;--btx:#4a3b00;color:var(--tx)}.pfhead .tg{background:var(--tg)}.pfhead .pfbtn{background:var(--bt);color:var(--btx)}
+.kbpHit{display:block;width:100%;text-align:left;background:var(--kb-ffffff,#fff);border:1px solid var(--kd-b9d2f0,#b9d2f0);border-radius:10px;padding:9px 12px;margin-top:6px;font-size:15px;color:var(--kf-0d3b6e,#0d3b6e);cursor:pointer}.kbpHit:active{background:var(--kb-eef5ff,#eef5ff)}
+#avMember .avcam{display:none}#avProfil .avcam{display:flex}.pfhead{background:linear-gradient(160deg,#134e8a,#3b72c4);color:#fff;border-radius:16px;text-align:center;padding:18px 12px 16px;margin:0 0 12px}.pfhead .av{width:96px;height:96px;font-size:34px;margin:14px auto 8px;display:flex;border-width:3px}.pfhead .avcam{width:30px;height:30px;font-size:16px;right:-2px;bottom:-2px}.pfhead .crown{left:-20px;top:-26px;width:62px;height:48px}.pfhead b{font-size:20px;display:block}.pfhead .sub{font-size:14px;opacity:.9}.pfhead .tg{display:inline-block;margin-top:8px;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}.pfcard{background:var(--kb-ffffff,#fff);border:1.5px solid var(--kd-d6e6f8,#d6e6f8);border-radius:14px;padding:6px 14px 4px;margin:0 0 12px}.pfjudul{font-weight:800;font-size:14px;color:var(--kf-134e8a,#134e8a);padding:8px 0 4px}.pfrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--kd-eef3fa,#eef3fa)}.pfjudul+.pfrow{border-top:0}.pfic{flex:none;width:26px;text-align:center;font-size:18px;line-height:1.3}.pfbd{flex:1;min-width:0}.pflb{font-size:12px;color:var(--kf-6b86a8,#6b86a8)}.pfvl{font-size:16px;font-weight:700;color:var(--kf-0d3b6e,#0d3b6e);word-break:break-word}.pfvl.pfkosong{color:#9aa9bd;font-weight:500;font-style:italic}.pfhead{--tx:#fff;--tg:rgba(255,255,255,.22);--bt:#ffd400;--btx:#4a3b00;color:var(--tx)}.pfhead .tg{background:var(--tg)}.pfhead .pfbtn{background:var(--bt);color:var(--btx)}
 .pfhead[data-t=Brown]{background:linear-gradient(160deg,#6b3a14,#c07a3a)}
 .pfhead[data-t=Silver]{background:linear-gradient(160deg,#7d8590,#dfe3e8);--tx:#1f2937;--tg:rgba(255,255,255,.55);--bt:#134e8a;--btx:#fff}
 .pfhead[data-t=Gold]{background:linear-gradient(160deg,#c98400,#ffe066);--tx:#3d2a00;--tg:rgba(255,255,255,.5);--bt:#3d2a00;--btx:#ffe066}
@@ -147,7 +148,7 @@ body.kartu-open{overflow:hidden}
 /* ===== BERANDA SOFT-UI (desain uji) ===== */
 #landing{--nm-bg:#e9eef6;--nm-hi:#fff;--nm-lo:#c5cfde;--nm-ink:#101a3a;--nm-mut:#3a4560;--nm-blue:#0b57d0;background:var(--nm-bg);padding-bottom:104px;min-height:100vh}
 #landing .nm-wrap{padding:6px 14px 0;max-width:560px;margin:0 auto}
-.nm-card{background:linear-gradient(145deg,#f4f7fc,#e8edf5);border-radius:22px;box-shadow:8px 8px 20px var(--nm-lo),-6px -6px 16px var(--nm-hi);border:1px solid rgba(255,255,255,.7);padding:18px 18px 20px;margin:14px 0}
+.nm-card{background:linear-gradient(145deg,var(--kb-f4f7fc,#f4f7fc),var(--kb-e8edf5,#e8edf5));border-radius:22px;box-shadow:8px 8px 20px var(--nm-lo),-6px -6px 16px var(--nm-hi);border:1px solid rgba(255,255,255,.7);padding:18px 18px 20px;margin:14px 0}
 .nm-hk{font-size:clamp(20px,6vw,26px)!important;line-height:1.2}
 .nm-h{margin:0 0 12px;font-size:clamp(24px,7.4vw,32px);font-weight:800;color:var(--nm-ink);letter-spacing:-.4px}
 .nm-wave{display:inline-block;transform-origin:70% 70%;animation:nmwave 2.4s ease-in-out 1}
@@ -156,29 +157,29 @@ body.kartu-open{overflow:hidden}
 .nm-addr{display:flex;gap:10px;align-items:flex-start;color:var(--nm-mut);font-size:14.5px;line-height:1.4;flex:1;min-width:0}
 .nm-addr svg{flex:none;color:var(--nm-blue);margin-top:2px}
 .nm-maps{flex:none;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--nm-blue);color:var(--nm-blue);border-radius:14px;padding:10px 12px;font-weight:800;font-size:14.5px;text-decoration:none;background:transparent}
-.nm-maps:active{background:#dbe7fb}
+.nm-maps:active{background:var(--kb-dbe7fb,#dbe7fb)}
 .nm-grid{margin:0;gap:0}
 .nm-anggota{cursor:pointer;transition:transform .15s,box-shadow .15s}
 .nm-anggota:active{transform:scale(.985);box-shadow:4px 4px 10px var(--nm-lo),-3px -3px 8px var(--nm-hi)}
 .nm-anghead{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
-.nm-avatar{flex:none;width:clamp(92px,28vw,116px);height:clamp(92px,28vw,116px);border-radius:24px;background:#fbe18d url(assets/img/avatar-default.jpg) center/cover no-repeat;box-shadow:inset 0 -4px 10px rgba(0,0,0,.06),0 4px 12px rgba(120,100,20,.2)}
+.nm-avatar{flex:none;width:clamp(92px,28vw,116px);height:clamp(92px,28vw,116px);border-radius:24px;background:var(--kb-fbe18d,#fbe18d) url(assets/img/avatar-default.jpg) center/cover no-repeat;box-shadow:inset 0 -4px 10px rgba(0,0,0,.06),0 4px 12px rgba(120,100,20,.2)}
 .nm-avatar.foto svg{display:none}
 .nm-avatar.nm-avatar-pk{background:linear-gradient(145deg,color-mix(in srgb,var(--pk-w,#0f766e) 78%,#fff),var(--pk-w,#0f766e));display:flex;align-items:center;justify-content:center}
 .nm-avatar.nm-avatar-pk.foto{background-size:cover;background-position:center}
 .nm-login.nm-login-pk{background:var(--pk-w,#0f766e);background:linear-gradient(180deg,color-mix(in srgb,var(--pk-w,#0f766e) 82%,#fff),var(--pk-w,#0f766e));box-shadow:0 8px 16px color-mix(in srgb,var(--pk-w,#0f766e) 38%,transparent)}
-#chPk svg{color:var(--pk-w,#0f766e)}
+#chPk svg{color:var(--pk-w,var(--kf-0f766e,#0f766e))}
 .nm-title{word-break:break-word;margin:2px 0 6px;font-size:clamp(30px,9.5vw,42px);font-weight:900;color:var(--nm-ink);letter-spacing:-.8px;line-height:1.05}
 .nm-desc{margin:0;color:var(--nm-mut);font-size:15px;line-height:1.5}
 .nm-login{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding:17px 14px;border-radius:16px;background:linear-gradient(180deg,#1666e0,#0b52c8);color:#fff;font-weight:800;font-size:22px;box-shadow:0 8px 16px rgba(11,87,208,.35)}
 .nm-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
-.nm-small{display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:16px;border:1.5px solid #c9d2e0;background:linear-gradient(145deg,#f3f6fb,#e6ebf3);box-shadow:3px 3px 8px rgba(197,207,222,.7),-2px -2px 6px rgba(255,255,255,.8);color:var(--nm-ink);font:inherit;font-weight:600;font-size:15px;line-height:1.3;text-align:left;text-decoration:none;cursor:pointer;min-height:68px}
+.nm-small{display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:16px;border:1.5px solid var(--kd-c9d2e0,#c9d2e0);background:linear-gradient(145deg,var(--kb-f3f6fb,#f3f6fb),var(--kb-e6ebf3,#e6ebf3));box-shadow:3px 3px 8px rgba(197,207,222,.7),-2px -2px 6px rgba(255,255,255,.8);color:var(--nm-ink);font:inherit;font-weight:600;font-size:15px;line-height:1.3;text-align:left;text-decoration:none;cursor:pointer;min-height:68px}
 .nm-small svg{flex:none;color:var(--nm-blue)}
 .nm-small:active{transform:scale(.97)}
-#landing .card{background:linear-gradient(145deg,#f4f7fc,#e8edf5);border-radius:22px;box-shadow:8px 8px 20px var(--nm-lo),-6px -6px 16px var(--nm-hi);border:1px solid rgba(255,255,255,.7);max-width:532px;margin-left:auto;margin-right:auto}
+#landing .card{background:linear-gradient(145deg,var(--kb-f4f7fc,#f4f7fc),var(--kb-e8edf5,#e8edf5));border-radius:22px;box-shadow:8px 8px 20px var(--nm-lo),-6px -6px 16px var(--nm-hi);border:1px solid rgba(255,255,255,.7);max-width:532px;margin-left:auto;margin-right:auto}
 @media(max-width:560px){#landing .card{margin-left:14px;margin-right:14px}}
-.nm-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:536px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(145deg,#f6f8fc,#e9eef6);border-radius:28px;box-shadow:0 -2px 16px rgba(120,135,160,.25),8px 8px 22px rgba(160,175,200,.45),-6px -6px 16px #fff;padding:10px 6px 12px;border:1px solid rgba(255,255,255,.8)}
+.nm-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:536px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(145deg,var(--kb-f6f8fc,#f6f8fc),var(--kb-e9eef6,#e9eef6));border-radius:28px;box-shadow:0 -2px 16px rgba(120,135,160,.25),8px 8px 22px rgba(160,175,200,.45),-6px -6px 16px var(--kd-ffffff,#fff);padding:10px 6px 12px;border:1px solid rgba(255,255,255,.8)}
 .nm-bdg{position:absolute;top:-2px;left:calc(50% + 8px);min-width:19px;height:19px;border-radius:10px;background:#e53935;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px;font-style:normal;border:2px solid #eef2f8}.nm-bdg:not(:empty){display:flex}
-.nm-nav button{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:#4b5670;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:4px 0;-webkit-tap-highlight-color:transparent}
+.nm-nav button{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--kf-4b5670,#4b5670);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:4px 0;-webkit-tap-highlight-color:transparent}
 .nm-nav button svg{width:32px;height:32px}
 .nm-nav button.on{color:var(--nm-blue);font-weight:800}
 .nm-nav button.on svg{fill:currentColor}
@@ -262,7 +263,7 @@ body.kartu-open{overflow:hidden}
     </div>
   </div>
 
-  <div class="card hidden" id="apkBox" style="text-align:center;border-color:#b8d96b;background:#f4fbe6">
+  <div class="card hidden" id="apkBox" style="text-align:center;border-color:#b8d96b;background:var(--kb-f4fbe6,#f4fbe6)">
     <b id="apkJudul">📲 Dapatkan Aplikasi Android</b>
     <p class="small" id="apkInfo" style="margin:6px 0 10px">Pasang aplikasinya di HP Anda agar lebih cepat dibuka dan bisa menerima notifikasi.</p>
     <a class="btn" id="apkBtn" href="#" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;box-sizing:border-box">⬇️ Download Aplikasi (APK)</a>
@@ -307,26 +308,26 @@ body.kartu-open{overflow:hidden}
     <button type="button" class="btn" id="bioLoginBtn" style="display:none;margin:4px 0 10px;background:linear-gradient(135deg,#134e8a,#2563eb);font-size:16px" onclick="bioMasuk()">👆 Masuk dengan sidik jari<span id="bioLoginNama"></span></button>
     <div id="sesiLanjutWrap" class="ok" style="display:none;margin-bottom:10px">Anda masih masuk sebagai <b id="sesiLanjutNama"></b>.<button class="btn" style="margin-top:8px;padding:12px;font-size:14px" onclick="sesiLanjut()">▶ Lanjutkan ke Menu</button></div>
     <input id="nikInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="NIK, contoh: 91207191" autocomplete="off" oninput="resetNik()" onkeydown="if(event.key==='Enter')$('pinInput').focus()">
-    <div id="nikLupaWrap" class="small" style="display:none;margin-top:4px">NIK diingat di perangkat ini. <span style="text-decoration:underline;cursor:pointer;color:#134e8a" onclick="nikLupakan()">Bukan Anda? Hapus</span></div>
+    <div id="nikLupaWrap" class="small" style="display:none;margin-top:4px">NIK diingat di perangkat ini. <span style="text-decoration:underline;cursor:pointer;color:var(--kf-134e8a,#134e8a)" onclick="nikLupakan()">Bukan Anda? Hapus</span></div>
     <div id="lgPin">
       <style>
         #lgPop{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;width:calc(100% - 24px);max-width:420px;box-sizing:border-box;display:none;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 8px 28px rgba(0,0,0,.28);cursor:pointer;animation:lgpopIn .22s ease-out}
-        #lgPop.err{background:#fee2e2;color:#991b1b;border:1.5px solid #f87171}
-        #lgPop.ok{background:#dcfce7;color:#166534;border:1.5px solid #4ade80}
+        #lgPop.err{background:var(--kb-fee2e2,#fee2e2);color:var(--kf-991b1b,#991b1b);border:1.5px solid #f87171}
+        #lgPop.ok{background:var(--kb-dcfce7,#dcfce7);color:var(--kf-166534,#166534);border:1.5px solid #4ade80}
         #lgPop b{font-size:20px}#lgPop span{flex:1}#lgPop i{font-style:normal;opacity:.55;font-size:15px}
         @keyframes lgpopIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
         .pp-judul{text-align:center;font-weight:800;font-size:19px;margin:16px 0 2px}
-        .pp-sub{text-align:center;font-size:13px;color:#64748b;margin:0 0 18px}
+        .pp-sub{text-align:center;font-size:13px;color:var(--kf-64748b,#64748b);margin:0 0 18px}
         #pinDots{display:flex;justify-content:center;gap:14px;margin:0 0 22px}
         #pinDots i{width:14px;height:14px;border-radius:50%;border:2px solid #94a3b8;background:transparent;transition:background .12s,border-color .12s}
         #pinDots i.on{background:#134e8a;border-color:#134e8a}
-        #ppProses{display:none;align-items:center;justify-content:center;gap:10px;height:14px;margin:0 0 22px;color:#134e8a;font-size:14px}
-        .pp-spin{width:20px;height:20px;border-radius:50%;border:3px solid #cbd5e1;border-top-color:#134e8a;animation:ppputar .8s linear infinite}
+        #ppProses{display:none;align-items:center;justify-content:center;gap:10px;height:14px;margin:0 0 22px;color:var(--kf-134e8a,#134e8a);font-size:14px}
+        .pp-spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--kd-cbd5e1,#cbd5e1);border-top-color:#134e8a;animation:ppputar .8s linear infinite}
         @keyframes ppputar{to{transform:rotate(360deg)}}
         .pp-grid{display:grid;grid-template-columns:repeat(3,68px);justify-content:center;gap:14px 26px;margin:0 auto}
-        .pp-grid button{width:68px;height:68px;border-radius:50%;border:0;background:#eef0f3;color:#111827;font-size:24px;font-weight:800;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-        .pp-grid button:active{background:#dbe2ea}
-        .pp-grid button.pp-lupa{background:transparent;color:#ea7a1a;font-size:13px;font-weight:700;white-space:nowrap}
+        .pp-grid button{width:68px;height:68px;border-radius:50%;border:0;background:var(--kb-eef0f3,#eef0f3);color:var(--kf-111827,#111827);font-size:24px;font-weight:800;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+        .pp-grid button:active{background:var(--kb-dbe2ea,#dbe2ea)}
+        .pp-grid button.pp-lupa{background:transparent;color:var(--kf-ea7a1a,#ea7a1a);font-size:13px;font-weight:700;white-space:nowrap}
         .pp-grid button.pp-del{font-size:22px}
       </style>
       <input id="pinInput" type="hidden" value="">
@@ -351,7 +352,7 @@ body.kartu-open{overflow:hidden}
         <input id="otpInput" type="tel" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" style="letter-spacing:8px;text-align:center;font-size:22px" oninput="this.value=this.value.replace(/\D/g,'')" onkeydown="if(event.key==='Enter')otpVerAng()">
         <button class="btn" id="btnOtpVer" onclick="otpVerAng()" style="margin-top:8px">✔ Verifikasi</button>
       </div>
-      <p class="small" style="text-align:center;margin:12px 0 0"><span style="text-decoration:underline;cursor:pointer;color:#134e8a;font-weight:700" onclick="lgMode('pin')">← Kembali masuk dengan PIN</span></p>
+      <p class="small" style="text-align:center;margin:12px 0 0"><span style="text-decoration:underline;cursor:pointer;color:var(--kf-134e8a,#134e8a);font-weight:700" onclick="lgMode('pin')">← Kembali masuk dengan PIN</span></p>
     </div>
     <div id="lgSetPin" style="display:none">
       <p style="margin:10px 0 4px"><b>Buat PIN baru</b></p>
@@ -380,15 +381,15 @@ body.kartu-open{overflow:hidden}
       <button class="mtile" onclick="window.open('docs/panduan-anggota.html','_blank')"><span class="ic">📖</span><b>Panduan Penggunaan</b><span class="sub">Cara memakai setiap menu</span></button>
       <button class="mtile" onclick="bukaMenu('vKontak')"><span class="ic">📞</span><b>Kontak &amp; Bantuan</b><span class="sub">Hubungi pengurus lewat WhatsApp</span></button>
     </div>
-    <details id="bioKartu" style="margin-top:14px;display:none" ontoggle="if(this.open)bioSegarkan()"><summary class="small" style="cursor:pointer;color:#134e8a;font-weight:700">👆 Login Sidik Jari</summary>
+    <details id="bioKartu" style="margin-top:14px;display:none" ontoggle="if(this.open)bioSegarkan()"><summary class="small" style="cursor:pointer;color:var(--kf-134e8a,#134e8a);font-weight:700">👆 Login Sidik Jari</summary>
       <div style="margin-top:8px"><p class="small" id="bioStatus" style="margin:0 0 8px"></p>
         <button class="btn" id="bioBtnOn" onclick="bioAktifkan()" style="padding:12px;font-size:14px">Aktifkan di HP ini</button>
         <button class="btn" id="bioBtnOff" onclick="bioMatikan(false)" style="padding:12px;font-size:14px;background:#6b7280;display:none">Matikan di HP ini</button>
-        <p class="small" style="margin:8px 0 0"><span style="text-decoration:underline;cursor:pointer;color:#134e8a" onclick="bioMatikan(true)">Matikan di semua perangkat saya</span></p>
-        <p class="small" style="margin:8px 0 0;color:#64748b">Sidik jari tidak dikirim ke server. Yang dipakai adalah sidik jari / kunci layar yang sudah terdaftar di HP ini, jadi pastikan hanya Anda yang terdaftar di HP. Mengganti atau mereset PIN mematikan fitur ini di semua perangkat.</p>
+        <p class="small" style="margin:8px 0 0"><span style="text-decoration:underline;cursor:pointer;color:var(--kf-134e8a,#134e8a)" onclick="bioMatikan(true)">Matikan di semua perangkat saya</span></p>
+        <p class="small" style="margin:8px 0 0;color:var(--kf-64748b,#64748b)">Sidik jari tidak dikirim ke server. Yang dipakai adalah sidik jari / kunci layar yang sudah terdaftar di HP ini, jadi pastikan hanya Anda yang terdaftar di HP. Mengganti atau mereset PIN mematikan fitur ini di semua perangkat.</p>
       </div>
     </details>
-    <details style="margin-top:14px" ontoggle="if(this.open)$('pinLama').focus()"><summary class="small" style="cursor:pointer;color:#134e8a;font-weight:700">🔑 Ganti PIN</summary>
+    <details style="margin-top:14px" ontoggle="if(this.open)$('pinLama').focus()"><summary class="small" style="cursor:pointer;color:var(--kf-134e8a,#134e8a);font-weight:700">🔑 Ganti PIN</summary>
       <div style="margin-top:8px">
         <input id="pinLama" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="PIN lama" style="letter-spacing:6px;text-align:center" oninput="this.value=this.value.replace(/\D/g,'')">
         <input id="pinGanti1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="PIN baru (6 angka)" style="letter-spacing:6px;text-align:center;margin-top:6px" oninput="this.value=this.value.replace(/\D/g,'')">
@@ -483,12 +484,12 @@ body.kartu-open{overflow:hidden}
     <div id="byInfo" class="small" style="margin:6px 0"></div>
     <div id="byForm">
       <label>Angsuran yang dibayar <span class="small" style="font-weight:400">(boleh lebih dari satu)</span></label>
-      <style>.byck{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;margin:6px 0;border:1.5px solid #b9d2f0;border-radius:12px;background:#fff;font-size:14px;line-height:1.35;cursor:pointer}.byck input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#134e8a}.byck.on{background:#eaf3ff;border-color:#134e8a}</style>
+      <style>.byck{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;margin:6px 0;border:1.5px solid var(--kd-b9d2f0,#b9d2f0);border-radius:12px;background:var(--kb-ffffff,#fff);font-size:14px;line-height:1.35;cursor:pointer}.byck input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--kf-134e8a,#134e8a)}.byck.on{background:var(--kb-eaf3ff,#eaf3ff);border-color:#134e8a}</style>
       <div id="byList"></div><div id="byHintPilih" class="small" style="margin:2px 0 4px"></div>
       <div id="byInfaqWrap" style="display:none"><label id="byInfaqLbl">Infaq (opsional)</label><input id="byInfaq" type="text" inputmode="numeric" data-fmt="money" data-opt="1" placeholder="Contoh: 20.000" oninput="byIsiJumlah()"></div>
       <label>Tanggal pembayaran</label><input id="byTgl" type="date">
       <label>Jumlah dibayar (Rp)</label><input id="byJumlah" type="text" inputmode="numeric" data-fmt="money" placeholder="Contoh: 500.000" oninput="byCekSebagian()">
-      <div id="byHintSebagian" class="ok" style="display:none;margin-top:6px;background:#fff8e1;border-color:#ffd54f"></div>
+      <div id="byHintSebagian" class="ok" style="display:none;margin-top:6px;background:var(--kb-fff8e1,#fff8e1);border-color:#ffd54f"></div>
       <label id="byCatLbl">Catatan (opsional)</label><input id="byCatatan" maxlength="200" placeholder="Contoh: Transfer BNI a.n. ...">
       <label>Foto bukti transaksi (wajib)</label>
       <div style="display:flex;gap:8px">
@@ -498,7 +499,7 @@ body.kartu-open{overflow:hidden}
       <input type="file" id="byKamera" accept="image/*" capture="environment" style="display:none" onchange="pilihFoto(this)">
       <input type="file" id="byGaleri" accept="image/*" style="display:none" onchange="pilihFoto(this)">
       <div id="byPreviewWrap" style="display:none;margin-top:8px;text-align:center">
-        <img id="byPreview" alt="Pratinjau bukti" style="max-width:100%;max-height:260px;border-radius:12px;border:1px solid #b9d2f0">
+        <img id="byPreview" alt="Pratinjau bukti" style="max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--kd-b9d2f0,#b9d2f0)">
         <div class="small" id="byFotoInfo"></div>
         <span class="back-link" style="margin:4px 0 0" onclick="hapusFoto()">✖ Ganti foto</span>
       </div>
@@ -520,7 +521,7 @@ body.kartu-open{overflow:hidden}
       <label>Foto bukti pendukung (wajib)</label>
       <div class="small" style="margin:0 0 6px">Contoh: foto kejadian/musibah, surat keterangan dokter atau rumah sakit, atau bukti lain yang relevan.</div>
       <input type="file" accept="image/*" onchange="dsmPilihFoto(this)">
-      <div id="dsmPreviewWrap" style="display:none;margin-top:6px"><img id="dsmPreview" style="max-width:100%;border-radius:10px;border:1px solid #b9d2f0" alt="Bukti"><br><span class="back-link" onclick="dsmHapusFoto()">✖ Hapus foto</span></div>
+      <div id="dsmPreviewWrap" style="display:none;margin-top:6px"><img id="dsmPreview" style="max-width:100%;border-radius:10px;border:1px solid var(--kd-b9d2f0,#b9d2f0)" alt="Bukti"><br><span class="back-link" onclick="dsmHapusFoto()">✖ Hapus foto</span></div>
       <button class="btn" id="btnDsm" onclick="dsmKirim()" style="margin-top:10px">Kirim Permohonan</button>
     </div>
   </div>
@@ -547,7 +548,7 @@ body.kartu-open{overflow:hidden}
       <input type="file" id="krKamera" accept="image/*" capture="environment" style="display:none" onchange="krPilihFoto(this)">
       <input type="file" id="krGaleri" accept="image/*" style="display:none" onchange="krPilihFoto(this)">
       <div id="krPreviewWrap" style="display:none;margin-top:8px;text-align:center">
-        <img id="krPreview" alt="Pratinjau bukti" style="max-width:100%;max-height:260px;border-radius:12px;border:1px solid #b9d2f0">
+        <img id="krPreview" alt="Pratinjau bukti" style="max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--kd-b9d2f0,#b9d2f0)">
         <span class="back-link" style="margin:4px 0 0;display:block" onclick="krHapusFoto()">✖ Ganti foto</span>
       </div>
       <p class="small" style="margin:10px 0 0">Saat Anda menekan kirim, permohonan Anda akan ditinjau dan disetujui oleh <b>ketiga pengurus</b> koperasi (Penasehat, Ketua, dan Bendahara). Bila disetujui, kekurangan angsuran bulan ini digeser ke angsuran bulan berikutnya.</p>
@@ -604,10 +605,10 @@ body.kartu-open{overflow:hidden}
     <label>No. HP kontak darurat</label><input id="hpDarurat" type="tel" inputmode="numeric" data-fmt="hp" placeholder="+62 8xx-xxxx-xxxx">
     <label>Hubungan dengan peminjam</label><input id="hubungan" list="hubList" placeholder="Istri / Suami / Orang Tua ...">
     <datalist id="hubList"><option>Istri</option><option>Suami</option><option>Orang Tua</option><option>Saudara Kandung</option><option>Anak</option></datalist>
-    <div class="ok" id="rcBox" style="margin-top:14px;background:#fffdf0;border-color:#e6c700;color:#4a3b00">
+    <div class="ok" id="rcBox" style="margin-top:14px;background:var(--kb-fffdf0,#fffdf0);border-color:#e6c700;color:var(--kf-4a3b00,#4a3b00)">
       <b>📅 Rencana Pencairan</b>
       <p class="small" style="margin:4px 0 8px">Pilih kapan Anda ingin dana dicairkan, boleh direncanakan sampai 6 bulan ke depan (mis. untuk biaya sekolah). Keputusan akhir tetap di pimpinan.</p>
-      <p class="small" id="rcDispNote" style="display:none;margin:0 0 8px;font-weight:700;color:#1d4ed8">🎟️ Dispensasi masa tunggu aktif: jadwal pencairan Anda tidak terkunci masa tunggu, dan limit pinjaman Anda sudah dipotong.</p>
+      <p class="small" id="rcDispNote" style="display:none;margin:0 0 8px;font-weight:700;color:var(--kf-1d4ed8,#1d4ed8)">🎟️ Dispensasi masa tunggu aktif: jadwal pencairan Anda tidak terkunci masa tunggu, dan limit pinjaman Anda sudah dipotong.</p>
       <label class="small" style="margin:0">Bulan pencairan</label>
       <select id="rcBulan" onchange="rcRender()"><option>Memuat...</option></select>
       <label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="radio" name="rcJenis" value="REGULER" checked onchange="rcUbahJenis()" style="width:auto;margin-top:3px"><span><b>Reguler</b> — dicairkan tanggal 6</span></label>
@@ -688,7 +689,7 @@ body.kartu-open{overflow:hidden}
         <div class="sesiinfo"><b id="pkNama"></b><div class="small" id="pkPeran"></div><div class="small" id="pkMasa"></div></div>
         <button class="sesibtn bell big" onclick="inboxBuka()" aria-label="Notifikasi">🔔<i class="bellbadge" id="bellBadgePk"></i></button>
       </div>
-      <div id="pkSbgBar" class="hidden" style="margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:#fef3c7;border:1.5px solid #f59e0b"><label for="pkSbgSel" style="display:block;font-weight:800;font-size:13px;color:#92400e;margin-bottom:4px">⭐ Super Admin — bertindak sebagai</label><select id="pkSbgSel" onchange="pkSbgGanti(this.value)" style="width:100%;padding:9px;border-radius:10px;border:1.5px solid #d97706;font-size:15px;font-weight:700;background:#fff"><option value="PIM">👑 Pimpinan (persetujuan akhir)</option><option value="P1">🧭 Penasehat</option><option value="P2">🛡️ Ketua</option><option value="P3">💰 Bendahara</option></select></div>
+      <div id="pkSbgBar" class="hidden" style="margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:var(--kb-fef3c7,#fef3c7);border:1.5px solid #f59e0b"><label for="pkSbgSel" style="display:block;font-weight:800;font-size:13px;color:var(--kf-92400e,#92400e);margin-bottom:4px">⭐ Super Admin — bertindak sebagai</label><select id="pkSbgSel" onchange="pkSbgGanti(this.value)" style="width:100%;padding:9px;border-radius:10px;border:1.5px solid #d97706;font-size:15px;font-weight:700;background:var(--kb-ffffff,#fff)"><option value="PIM">👑 Pimpinan (persetujuan akhir)</option><option value="P1">🧭 Penasehat</option><option value="P2">🛡️ Ketua</option><option value="P3">💰 Bendahara</option></select></div>
       <div class="pkaksi"><span class="back-link" onclick="pkMuat()">↻ Muat ulang</span><span class="back-link" onclick="pkGantiTampil()">🔑 Ganti password</span><span class="back-link keluar" onclick="pkKeluar()">Keluar</span></div>
     </div>
     <div class="card hidden" id="pkGanti">
@@ -701,7 +702,7 @@ body.kartu-open{overflow:hidden}
     </div>
     <!-- MENU UTAMA PENGURUS -->
     <div class="pkv" id="pkvMenu">
-      <style>.mtile.big{padding:22px 8px}.mtile.big .ic{font-size:44px}.mtile.big b{font-size:15px;margin:8px 0 4px}.mtile.big .pbadge{top:10px;right:12px;font-size:12px;padding:2px 8px}.mtile.soon{opacity:.6;background:#f3f6fa}.grupHead{display:flex;align-items:center;gap:10px}.grupHead .back-link{margin:0}</style>
+      <style>.mtile.big{padding:22px 8px}.mtile.big .ic{font-size:44px}.mtile.big b{font-size:15px;margin:8px 0 4px}.mtile.big .pbadge{top:10px;right:12px;font-size:12px;padding:2px 8px}.mtile.soon{opacity:.6;background:var(--kb-f3f6fa,#f3f6fa)}.grupHead{display:flex;align-items:center;gap:10px}.grupHead .back-link{margin:0}</style>
       <div class="card"><b>Menu Pengurus</b>
         <div class="mgrid">
           <button class="mtile big" onclick="go('pengurus-g1')"><span class="pbadge" id="pbG1"></span><span class="ic">📋</span><b>Administrasi Pinjaman</b><span class="sub">Validasi, pencairan &amp; pembayaran angsuran</span></button>
@@ -732,7 +733,7 @@ body.kartu-open{overflow:hidden}
     </div>
     <div class="pkv hidden" id="pkvKbp">
       <div class="card"><div class="grupHead"><span class="back-link" onclick="history.back()">← Keuangan</span><b>🤝 Kasbon Pengelola</b></div>
-        <div style="text-align:center;margin:10px 0 4px"><div class="small">Total belum dikembalikan</div><div id="kbpTotal" style="font-size:26px;font-weight:800;color:#b91c1c">Rp 0</div><div class="small" id="kbpJml"></div></div>
+        <div style="text-align:center;margin:10px 0 4px"><div class="small">Total belum dikembalikan</div><div id="kbpTotal" style="font-size:26px;font-weight:800;color:var(--kf-b91c1c,#b91c1c)">Rp 0</div><div class="small" id="kbpJml"></div></div>
         <p class="small" style="margin:6px 0">Dicatat manual oleh Ketua/Bendahara. Peminjam harus sudah terdaftar di data Anggota. Pencatatan otomatis mengurangi / menambah saldo Kas Koperasi.</p>
       </div>
       <div class="card hidden" id="kbpReqCard"><b>📝 Permintaan Dana Talangan</b><p class="small" style="margin:4px 0">Diajukan pengelola lewat aplikasi, diputuskan oleh Pimpinan, lalu dicairkan Bendahara.</p><div id="kbpReq"></div></div>
@@ -745,7 +746,7 @@ body.kartu-open{overflow:hidden}
         <label>Keterangan (opsional)</label><input id="kbpKet" maxlength="200" placeholder="Contoh: Talangan operasional">
         <label>Foto bukti <span class="small" style="font-weight:400">(wajib)</span></label>
         <input type="file" accept="image/*" id="kbpFoto" onchange="kbpFotoPilih(this)">
-        <div id="kbpFotoPrev" style="display:none;margin:6px 0;text-align:center"><img id="kbpFotoImg" alt="Pratinjau" style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid #b9d2f0"><br><a href="#" class="small" style="color:#c0392b" onclick="kbpFotoHapus();return false">Hapus foto</a></div>
+        <div id="kbpFotoPrev" style="display:none;margin:6px 0;text-align:center"><img id="kbpFotoImg" alt="Pratinjau" style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid var(--kd-b9d2f0,#b9d2f0)"><br><a href="#" class="small" style="color:var(--kf-c0392b,#c0392b)" onclick="kbpFotoHapus();return false">Hapus foto</a></div>
         <button class="btn" id="kbpBtn" onclick="kbpSimpan()" style="margin-top:10px;background:#dc2626">Simpan Kasbon</button>
       </div>
       <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Status per orang</b><label class="small" style="margin:0"><input type="checkbox" onchange="kbpLunas=this.checked;kbpRender()" style="width:auto;margin-right:4px">tampilkan yang lunas</label></div><div id="kbpIsi"></div></div>
@@ -814,13 +815,13 @@ body.kartu-open{overflow:hidden}
       <div class="pktabs"><button id="dsTabBtnM" class="on" onclick="dsTab('MASA_TUNGGU')">⏳ Masa Tunggu <span id="dsTabNM"></span></button><button id="dsTabBtnL" onclick="dsTab('LIMIT')">📈 Limit Pinjaman <span id="dsTabNL"></span></button><button id="dsTabBtnA" onclick="dsTab('AMPUN')">🤝 Pengampunan <span id="dsTabNA"></span></button></div>
       <div class="card hidden" id="dsAmpunBox"><div class="grupHead"><span class="back-link" onclick="history.back()">← Administrasi</span><b>🤝 Pengampunan Keterlambatan</b></div>
         <p class="small" style="margin:2px 0 8px">Untuk keterlambatan yang bukan salah anggota (misalnya gaji dari perusahaan terlambat). Pengurus mengajukan, <b>Pimpinan yang memutuskan</b>. Bila disetujui, angsuran yang diampuni dihitung <b>tepat waktu</b> pada tingkat disiplin dan tidak menambah masa tunggu. Hanya angsuran dari 2 pinjaman terakhir yang sudah dibayar terlambat.</p>
-        <div id="ampFormBox" class="hidden" style="background:#ecfdf5;border:1px solid #86efac;border-radius:12px;padding:10px;margin:0 0 10px"><b>➕ Ajukan Pengampunan</b>
+        <div id="ampFormBox" class="hidden" style="background:var(--kb-ecfdf5,#ecfdf5);border:1px solid var(--kd-86efac,#86efac);border-radius:12px;padding:10px;margin:0 0 10px"><b>➕ Ajukan Pengampunan</b>
           <input type="search" id="ampCari" placeholder="🔍 Ketik nama anggota..." autocomplete="off" oninput="ampCariIsi()" style="margin-top:6px"><div id="ampSaran"></div><div id="ampInfo"></div></div>
         <div id="ampDaftar"><p class="small">Memuat...</p></div></div>
       <div class="card" id="dsMainCard"><div class="grupHead"><span class="back-link" onclick="history.back()">← Administrasi</span><b id="dsJudul">⏳ Dispensasi Masa Tunggu</b></div>
         <p class="small" id="dsIntro" style="margin:2px 0 8px"></p>
         <div id="dsDaftar"><p class="small">Memuat...</p></div></div>
-      <div class="card hidden" id="dsFormBox" style="background:#e5e7eb;border-color:#cbd5e1"><b id="dsFormJudul">🔓 Buka Menu Dispensasi untuk Anggota</b>
+      <div class="card hidden" id="dsFormBox" style="background:var(--kb-e5e7eb,#e5e7eb);border-color:var(--kd-cbd5e1,#cbd5e1)"><b id="dsFormJudul">🔓 Buka Menu Dispensasi untuk Anggota</b>
         <p class="small" id="dsFormTeks" style="margin:2px 0 6px"></p>
         <label>Anggota (ketik nama)</label><input type="search" id="dsCari" placeholder="🔍 Ketik nama anggota..." autocomplete="off" oninput="dsCariIsi()"><div id="dsSaran"></div><div id="dsInfo" class="ok" style="display:none;margin:6px 0"></div>
         <button class="btn" id="dsKirim" onclick="dsBuka()">Buka Akses untuk Anggota</button></div>
@@ -829,7 +830,7 @@ body.kartu-open{overflow:hidden}
       <div class="card"><div class="grupHead"><span class="back-link" onclick="history.back()">← Administrasi</span><b>🕊️ Penyelesaian Khusus</b></div>
         <p class="small" style="margin:2px 0 8px">Untuk anggota yang keluar dari perusahaan atau meninggal dunia dan masih punya sisa pinjaman. Usulan wajib disetujui Penasehat, Ketua, dan Bendahara. Bila sisa tagihan <b>di atas Rp 1.000.000</b>, Pimpinan juga wajib menyetujui. Satu penolakan berarti ditolak. Setelah disetujui, pinjaman ditutup dan sisa yang tidak terbayar dicatat sebagai dihapuskan.</p>
         <div id="skDaftar"><p class="small">Memuat...</p></div></div>
-      <div class="card hidden" id="skFormBox" style="background:#e5e7eb;border-color:#cbd5e1"><b>➕ Usulkan Penyelesaian</b>
+      <div class="card hidden" id="skFormBox" style="background:var(--kb-e5e7eb,#e5e7eb);border-color:var(--kd-cbd5e1,#cbd5e1)"><b>➕ Usulkan Penyelesaian</b>
         <label>Pinjaman (ketik nama peminjam)</label><input type="search" id="skCari" placeholder="🔍 Ketik nama peminjam..." autocomplete="off" oninput="skCariIsi()"><input type="hidden" id="skPinjaman"><div id="skSaran"></div><div id="skInfo" class="ok" style="display:none;margin:6px 0"></div>
         <label>Jenis</label><select id="skJenis"><option value="KELUAR">Anggota keluar / berhenti dari perusahaan</option><option value="MENINGGAL">Anggota meninggal dunia</option><option value="LAIN">Alasan khusus lain</option></select>
         <label>Tanggal kejadian</label><input type="date" id="skTgl">
@@ -950,8 +951,8 @@ body.kartu-open{overflow:hidden}
     </div>
     <div class="pkv hidden" id="pkvKas">
       <div class="card"><b>🏦 Kas Koperasi</b>
-        <div style="text-align:center;margin:10px 0 4px"><div class="small">Saldo kas saat ini (real-time)</div><div id="kasSaldo" style="font-size:28px;font-weight:800;color:#134e8a">Rp 0</div></div>
-        <div class="stt" style="margin:8px 0 0"><div><b id="kasMasukBln" style="color:#166534">Rp 0</b><span class="small">Kas masuk bulan dipilih</span></div><div><b id="kasKeluarBln" style="color:#b91c1c">Rp 0</b><span class="small">Kas keluar bulan dipilih</span></div></div>
+        <div style="text-align:center;margin:10px 0 4px"><div class="small">Saldo kas saat ini (real-time)</div><div id="kasSaldo" style="font-size:28px;font-weight:800;color:var(--kf-134e8a,#134e8a)">Rp 0</div></div>
+        <div class="stt" style="margin:8px 0 0"><div><b id="kasMasukBln" style="color:var(--kf-166534,#166534)">Rp 0</b><span class="small">Kas masuk bulan dipilih</span></div><div><b id="kasKeluarBln" style="color:var(--kf-b91c1c,#b91c1c)">Rp 0</b><span class="small">Kas keluar bulan dipilih</span></div></div>
         <div id="kasBanner"></div><label style="margin-top:6px">Bulan</label><input type="month" id="kasBulan" onchange="kasMuat()">
       </div>
       <div class="pktabs"><button id="kasTabBtnT" class="on" onclick="kasTab('MUTASI')">🧾 Mutasi</button><button id="kasTabBtnM" onclick="kasTab('MASUK')">⬇ Kas Masuk</button><button id="kasTabBtnK" onclick="kasTab('KELUAR')">⬆ Kas Keluar</button></div>
@@ -963,12 +964,12 @@ body.kartu-open{overflow:hidden}
         <label id="kasKetLbl">Keterangan (opsional)</label><input id="kasKet" maxlength="200" placeholder="Contoh: Premi asuransi Oktober">
         <div id="kasFotoWrap"><label>Foto bukti <span class="small" style="font-weight:400">(wajib — nota, kwitansi, atau screenshot transfer)</span></label>
           <input type="file" accept="image/*" id="kasFoto" onchange="kasFotoPilih(this)">
-          <div id="kasFotoPrev" style="display:none;margin:6px 0;text-align:center"><img id="kasFotoImg" alt="Pratinjau bukti" style="max-width:100%;max-height:220px;border-radius:10px;border:1px solid #b9d2f0"><br><span class="small" id="kasFotoInfo"></span> <a href="#" class="small" style="color:#c0392b" onclick="kasFotoHapus();return false">Hapus foto</a></div></div>
+          <div id="kasFotoPrev" style="display:none;margin:6px 0;text-align:center"><img id="kasFotoImg" alt="Pratinjau bukti" style="max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--kd-b9d2f0,#b9d2f0)"><br><span class="small" id="kasFotoInfo"></span> <a href="#" class="small" style="color:var(--kf-c0392b,#c0392b)" onclick="kasFotoHapus();return false">Hapus foto</a></div></div>
         <button class="btn" id="kasBtn" onclick="kasSimpan()" style="margin-top:10px">Simpan</button>
         <div id="kasPesan" style="margin-top:8px"></div>
       </div>
       <div class="card kas-m hidden" id="kasDaftarCard"><b id="kasDaftarJudul">Daftar Kas Masuk</b><p class="small" id="kasCatatan" style="margin:2px 0 6px"></p><div id="kasDaftar"><p class="small">Memuat...</p></div></div>
-      <div class="card" id="kasMutCard" style="border:1.5px solid #b9d2f0"><b>🧾 Mutasi Kas</b>
+      <div class="card" id="kasMutCard" style="border:1.5px solid var(--kd-b9d2f0,#b9d2f0)"><b>🧾 Mutasi Kas</b>
         <select id="mutPeriode" onchange="mutPilih(this.value)" style="margin:8px 0"><option value="T10">10 transaksi terakhir</option><option value="HARI">Hari ini</option><option value="MINGGU">7 hari terakhir</option><option value="BULAN">Bulan ini</option><option value="TGL">📅 Pilih tanggal...</option></select>
         <div id="mutTglBox" class="hidden" style="margin-bottom:8px"><label>Dari tanggal</label><input type="date" id="mutDari"><label>Sampai tanggal</label><input type="date" id="mutSampai"><button class="btn" style="margin-top:8px;padding:10px;font-size:14px" onclick="mutMuat()">Tampilkan</button></div>
         <div id="mutInfo" class="small" style="margin:4px 0 6px"></div>
@@ -984,11 +985,11 @@ body.kartu-open{overflow:hidden}
         <label>Jumlah sesuai mutasi bank (Rp)</label><input id="korJml" type="text" inputmode="numeric" data-fmt="money" placeholder="Contoh: 15.000 (boleh 0)">
         <label>Alasan koreksi</label><input id="korAlasan" maxlength="200" placeholder="Contoh: sesuai mutasi rekening tgl 30">
         <label>Foto bukti mutasi bank <span class="small" style="font-weight:400">(wajib)</span></label><input type="file" accept="image/*" onchange="korFotoPilih(this)">
-        <div id="korFotoPrev" style="display:none;margin:6px 0;text-align:center"><img id="korFotoImg" alt="Pratinjau" style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid #b9d2f0"><br><a href="#" class="small" style="color:#c0392b" onclick="korFotoHapus();return false">Hapus foto</a></div>
+        <div id="korFotoPrev" style="display:none;margin:6px 0;text-align:center"><img id="korFotoImg" alt="Pratinjau" style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid var(--kd-b9d2f0,#b9d2f0)"><br><a href="#" class="small" style="color:var(--kf-c0392b,#c0392b)" onclick="korFotoHapus();return false">Hapus foto</a></div>
         <button class="btn" id="korBtn" onclick="korSimpan()" style="margin-top:8px">Simpan Koreksi</button></div>
         <div id="bankPanelTarif" class="hidden" style="margin-top:10px">
           <p class="small" style="margin:0 0 6px">Potongan admin bank dihitung otomatis tiap akhir bulan. Bila bank mengubah biayanya, atur di sini supaya potongan otomatis sama dengan mutasi rekening.</p>
-          <div id="tarifSekarang" style="background:#f1f6fd;border-radius:10px;padding:8px 10px;margin-bottom:8px"></div>
+          <div id="tarifSekarang" style="background:var(--kb-f1f6fd,#f1f6fd);border-radius:10px;padding:8px 10px;margin-bottom:8px"></div>
           <label>Biaya admin rekening per bulan (Rp)</label><input id="tarifRek" type="text" inputmode="numeric" data-fmt="money" placeholder="Contoh: 15.000">
           <label>Biaya kartu per bulan (Rp)</label><input id="tarifKartu" type="text" inputmode="numeric" data-fmt="money" placeholder="Contoh: 5.000">
           <label>Berlaku mulai bulan</label><input type="month" id="tarifMulai">
@@ -1022,7 +1023,7 @@ body.kartu-open{overflow:hidden}
     <div class="ok" id="ttdJanji" style="margin:10px 0;line-height:1.5;font-size:14px"></div>
     <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ttdSetuju" style="width:auto;margin-top:3px"><b>Saya setuju dengan pernyataan di atas</b></label>
     <div style="font-weight:700;margin-top:6px">Tanda tangan (coret di layar)</div>
-    <canvas id="ttdCanvas" style="display:block;width:100%;height:180px;border:1.5px dashed #134e8a;border-radius:12px;background:#fff;touch-action:none;margin-top:6px"></canvas>
+    <canvas id="ttdCanvas" style="display:block;width:100%;height:180px;border:1.5px dashed #134e8a;border-radius:12px;background:var(--kb-ffffff,#fff);touch-action:none;margin-top:6px"></canvas>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span class="small" id="ttdNama" style="font-weight:700"></span><span class="back-link" style="margin:0" onclick="ttdHapus()">🗑️ Hapus tanda tangan</span></div>
     <div style="display:flex;gap:8px;margin-top:12px">
       <button class="btn" id="ttdBatal" style="flex:1;background:#6b7f99" onclick="ttdBatal()">Batal</button>

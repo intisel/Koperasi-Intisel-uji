@@ -113,5 +113,5 @@ function prefillProfil(p){
     });
   });
   const hasil = $('hasilCek');
-  if(terisi && hasil) hasil.insertAdjacentHTML('beforeend', '<div class="small" style="margin-top:6px;color:#2e7d32">✔ Data kontak Anda terisi otomatis dari pengajuan sebelumnya. Periksa dan ubah bila ada perubahan.</div>');
+  if(terisi && hasil) hasil.insertAdjacentHTML('beforeend', '<div class="small" style="margin-top:6px;color:var(--kf-2e7d32,#2e7d32)">✔ Data kontak Anda terisi otomatis dari pengajuan sebelumnya. Periksa dan ubah bila ada perubahan.</div>');
 }

@@ -6,13 +6,13 @@
   const antre = []; let tampil = false;
   const gaya = document.createElement('style');
   gaya.textContent = '.dlg-bg{position:fixed;inset:0;background:rgba(10,30,60,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:18px}' +
-    '.dlg{background:#fff;border-radius:16px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden;font-family:inherit}' +
+    '.dlg{background:var(--kb-ffffff,#fff);border-radius:16px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden;font-family:inherit}' +
     '.dlg-h{background:#134e8a;color:#fff;font-weight:800;font-size:18px;padding:14px 18px}' +
-    '.dlg-b{padding:20px 18px;font-size:20px;font-weight:600;line-height:1.45;color:#1b2b3f;white-space:pre-wrap;word-break:break-word;max-height:60vh;overflow:auto}' +
+    '.dlg-b{padding:20px 18px;font-size:20px;font-weight:600;line-height:1.45;color:var(--kf-1b2b3f,#1b2b3f);white-space:pre-wrap;word-break:break-word;max-height:60vh;overflow:auto}' +
     '.dlg-b{display:flex;align-items:flex-start;gap:14px}.dlg-ik{font-size:38px;line-height:1;flex:none}.dlg-tk{flex:1;min-width:0;padding-top:2px}' +
     '.dlg-f{display:flex;gap:8px;justify-content:flex-end;padding:0 18px 18px}' +
     '.dlg-f button{border:0;border-radius:10px;padding:13px 28px;font-weight:800;font-size:18px;cursor:pointer;background:#134e8a;color:#fff}' +
-    '.dlg-f button.dlg-batal{background:#e6eef8;color:#134e8a}';
+    '.dlg-f button.dlg-batal{background:var(--kb-e6eef8,#e6eef8);color:var(--kf-134e8a,#134e8a)}';
   (document.head || document.documentElement).appendChild(gaya);
 
   function jenisPesan(d){ // ikon sesuai isi: ❓ pertanyaan (konfirmasi), ✅ berhasil, ⚠️ peringatan/kesalahan

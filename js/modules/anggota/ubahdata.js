@@ -6,7 +6,7 @@ const UBAH_FIELD = [ // [kunci, label, tipe, maks, inputmode, kelompok]
   ['namaDarurat', 'Nama', 'text', 60, '', 'Kontak Darurat'], ['hpDarurat', 'Nomor HP', 'tel', 16, 'numeric', 'Kontak Darurat'], ['hubungan', 'Hubungan (mis. istri, orang tua)', 'text', 60, '', 'Kontak Darurat']];
 let ubahSayaData = [], pkKetua = false;
 function ubahNilai(k){ const a = anggotaAktif || {}, p = a.profil || {}; return k === 'rek' ? '' : (['hp', 'email', 'alamat', 'namaDarurat', 'hpDarurat', 'hubungan'].indexOf(k) >= 0 ? p[k] : a[k]) || ''; }
-function ubahRingkas(it){ return it.ubah.map(u => u.lama === null ? `<div class="small" style="margin:2px 0"><b>${esc(u.label)}</b>: ${esc(u.baru)}</div>` : `<div class="small" style="margin:2px 0"><b>${esc(u.label)}</b>: <s style="color:#9a6a6a">${esc(u.lama || '(kosong)')}</s> → <b style="color:#166534">${esc(u.baru)}</b></div>`).join(''); }
+function ubahRingkas(it){ return it.ubah.map(u => u.lama === null ? `<div class="small" style="margin:2px 0"><b>${esc(u.label)}</b>: ${esc(u.baru)}</div>` : `<div class="small" style="margin:2px 0"><b>${esc(u.label)}</b>: <s style="color:var(--kf-9a6a6a,#9a6a6a)">${esc(u.lama || '(kosong)')}</s> → <b style="color:var(--kf-166534,#166534)">${esc(u.baru)}</b></div>`).join(''); }
 async function profilSegarkan(){ // ambil permintaan saya + data terkini, lalu gambar ulang
   const a = anggotaAktif; if(!a) return;
   try{
@@ -69,11 +69,11 @@ async function ubMuat(diam){
     ubBadge(r.menunggu || 0);
     if(!r.list.length){ box.innerHTML = '<p class="small">Belum ada permintaan perubahan data.</p>'; return; }
     box.innerHTML = r.list.map(p => {
-      const st = p.status === 'MENUNGGU' ? '<span class="badge" style="background:#dbeafe;color:#134e8a">MENUNGGU</span>' : p.status === 'DISETUJUI' ? '<span class="badge" style="background:#d4f5dd;color:#1b7a3a">DISETUJUI</span>' : '<span class="badge" style="background:#fde0e0;color:#c0392b">DITOLAK</span>';
+      const st = p.status === 'MENUNGGU' ? '<span class="badge" style="background:var(--kb-dbeafe,#dbeafe);color:var(--kf-134e8a,#134e8a)">MENUNGGU</span>' : p.status === 'DISETUJUI' ? '<span class="badge" style="background:var(--kb-d4f5dd,#d4f5dd);color:var(--kf-1b7a3a,#1b7a3a)">DISETUJUI</span>' : '<span class="badge" style="background:var(--kb-fde0e0,#fde0e0);color:var(--kf-c0392b,#c0392b)">DITOLAK</span>';
       const ket = p.status === 'MENUNGGU' && p.sendiri ? '<div class="warn" style="margin-top:6px">Permintaan ini Anda ajukan sendiri / menyangkut data Anda. Harus diputuskan oleh pengurus lain.</div>' : p.status === 'MENUNGGU' ? `<textarea id="ubC_${esc(p.id)}" rows="2" maxlength="200" placeholder="Catatan (wajib bila ditolak)" style="margin-top:6px"></textarea>
         <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="background:#16a34a;padding:11px;font-size:14px" onclick="ubPutus('${esc(p.id)}','SETUJU')">✔ Setujui</button><button class="btn" style="background:#dc2626;padding:11px;font-size:14px" onclick="ubPutus('${esc(p.id)}','TOLAK')">✖ Tolak</button></div>`
         : `<div class="small" style="margin-top:4px">Oleh ${esc(p.oleh)} • ${esc(String(p.waktuPutus).slice(0, 16))}${p.catatan ? '<br>Catatan: ' + esc(p.catatan) : ''}</div>`;
-      return `<div class="ok" style="background:#fff;margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.nama)} <span class="small">(NIK ${esc(p.nik)})</span></b>${st}</div><div class="small">${esc(String(p.waktu).slice(0, 16))} • ${esc(p.id)}${p.judul ? ' • <b>' + esc(p.judul) + '</b> (diajukan ' + esc(p.pengaju) + ')' : ''}</div>${ubahRingkas(p)}${ket}</div>`;
+      return `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.nama)} <span class="small">(NIK ${esc(p.nik)})</span></b>${st}</div><div class="small">${esc(String(p.waktu).slice(0, 16))} • ${esc(p.id)}${p.judul ? ' • <b>' + esc(p.judul) + '</b> (diajukan ' + esc(p.pengaju) + ')' : ''}</div>${ubahRingkas(p)}${ket}</div>`;
     }).join('');
   }catch(e){ box.innerHTML = '<div class="err">Gagal terhubung ke server.</div>'; }
 }
@@ -109,7 +109,7 @@ function agKelolaRender(){ // tab Tambah Anggota: cari anggota lalu pilih tindak
   if(q.length < 2){ info.innerText = 'Ketik minimal 2 huruf nama atau angka NIK untuk mencari anggota.'; box.innerHTML = ''; return; }
   const L = agData.filter(a => (a.nama + ' ' + a.nik).toLowerCase().includes(q)), MAX = 8;
   info.innerText = L.length ? `${L.length} anggota ditemukan` + (L.length > MAX ? ` • menampilkan ${MAX} pertama, persempit pencarian` : '') : 'Tidak ada anggota yang cocok.';
-  box.innerHTML = L.slice(0, MAX).map(a => `<div style="border-top:1px solid #d6e6f8;padding:10px 0"><b>${esc(a.nama)}</b> <span class="small">• NIK ${esc(a.nik)}</span>${a.aktif === false ? ' <span class="tag r">NONAKTIF</span>' : ''}<div class="small">${esc(a.jabatan)}${a.base ? ' • ' + esc(a.base) : ''}</div>${agAksi(a)}</div>`).join('');
+  box.innerHTML = L.slice(0, MAX).map(a => `<div style="border-top:1px solid var(--kd-d6e6f8,#d6e6f8);padding:10px 0"><b>${esc(a.nama)}</b> <span class="small">• NIK ${esc(a.nik)}</span>${a.aktif === false ? ' <span class="tag r">NONAKTIF</span>' : ''}<div class="small">${esc(a.jabatan)}${a.base ? ' • ' + esc(a.base) : ''}</div>${agAksi(a)}</div>`).join('');
 }
 function agAksi(a){
   if(typeof pkBisaCatat === 'undefined' || !pkBisaCatat) return a.aktif === false && a.tglBerhenti ? `<div class="small" style="margin-top:4px">Berhenti ${esc(pkTgl(a.tglBerhenti))}. Alasan: ${esc(a.alasanBerhenti || '-')}</div>` : '';
@@ -121,7 +121,7 @@ function agAksi(a){
 function agKelolaForm(nik, jenis){
   const box = $('agKf_' + nik); if(!box) return;
   if(box.innerHTML){ box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="ok" style="background:#fff;margin-top:8px">` + (jenis === 'NONAKTIF' ? `<label class="small">Tanggal berhenti</label><input type="date" id="agkT_${nik}" value="${esc(pkHariIni || '')}">` : '') +
+  box.innerHTML = `<div class="ok" style="background:var(--kb-ffffff,#fff);margin-top:8px">` + (jenis === 'NONAKTIF' ? `<label class="small">Tanggal berhenti</label><input type="date" id="agkT_${nik}" value="${esc(pkHariIni || '')}">` : '') +
     `<label class="small">Alasan ${jenis === 'NONAKTIF' ? 'berhenti (resign, pensiun, PHK, dll.)' : 'mengaktifkan kembali'}</label><input id="agkA_${nik}" maxlength="100" autocomplete="off"><button class="btn" style="margin-top:8px;padding:10px;font-size:14px" onclick="agKelolaKirim('${nik}','${jenis}')">📨 Ajukan ke pengurus lain</button></div>`;
 }
 async function agKelolaKirim(nik, jenis){
@@ -144,7 +144,7 @@ function ubEdRender(){
   if(!agData.length){ info.innerText = 'Memuat daftar anggota...'; agMuat().then(ubEdRender); return; }
   const L = agData.filter(a => (a.nama + ' ' + a.nik).toLowerCase().includes(q)), MAX = 6;
   info.innerText = L.length ? `${L.length} anggota ditemukan` + (L.length > MAX ? ` • menampilkan ${MAX} pertama, persempit pencarian` : '') : 'Tidak ada anggota yang cocok.';
-  box.innerHTML = L.slice(0, MAX).map(a => `<div style="border-top:1px solid #d6e6f8;padding:10px 0"><b>${esc(a.nama)}</b> <span class="small">• NIK ${esc(a.nik)}</span>${a.aktif === false ? ' <span class="tag r">NONAKTIF</span>' : ''}<div class="small">${esc(a.jabatan)}${a.base ? ' • ' + esc(a.base) : ''}</div><button class="btn" style="display:inline-block;width:auto;margin:6px 0 0;padding:7px 12px;font-size:13px" onclick="ubEdBuka('${esc(a.nik)}')">✏️ Edit data</button><div id="ubEd_${esc(a.nik)}"></div></div>`).join('');
+  box.innerHTML = L.slice(0, MAX).map(a => `<div style="border-top:1px solid var(--kd-d6e6f8,#d6e6f8);padding:10px 0"><b>${esc(a.nama)}</b> <span class="small">• NIK ${esc(a.nik)}</span>${a.aktif === false ? ' <span class="tag r">NONAKTIF</span>' : ''}<div class="small">${esc(a.jabatan)}${a.base ? ' • ' + esc(a.base) : ''}</div><button class="btn" style="display:inline-block;width:auto;margin:6px 0 0;padding:7px 12px;font-size:13px" onclick="ubEdBuka('${esc(a.nik)}')">✏️ Edit data</button><div id="ubEd_${esc(a.nik)}"></div></div>`).join('');
 }
 async function ubEdBuka(nik){
   const box = $('ubEd_' + nik); if(!box) return;
@@ -153,7 +153,7 @@ async function ubEdBuka(nik){
   try{
     const r = await pkApi({a:'ubah_pk_data', token:pkToken, nik}); if(r.expired){ pkExpired(); return; }
     if(!r.ok){ box.innerHTML = '<div class="err">' + esc(r.msg) + '</div>'; return; }
-    let h = '<div class="ok" style="background:#fff;margin-top:8px"><div class="small">NIK, nama, dan tanggal masuk kerja tidak dapat diubah.</div>', grup = '';
+    let h = '<div class="ok" style="background:var(--kb-ffffff,#fff);margin-top:8px"><div class="small">NIK, nama, dan tanggal masuk kerja tidak dapat diubah.</div>', grup = '';
     UBAH_FIELD.forEach(f => {
       if(f[5] !== grup){ grup = f[5]; h += `<div class="small" style="margin:10px 0 0;font-weight:700">${esc(grup)}</div>`; }
       const v = f[0] === 'rek' ? '' : (r.data[f[0]] || ''), ph = f[0] === 'rek' ? (r.rekAkhir ? 'Tersimpan •••• ' + r.rekAkhir + ' (kosongkan bila tidak diubah)' : 'Masih kosong, isi bila ingin menambah') : (v ? '' : '(masih kosong)');

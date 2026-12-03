@@ -11,7 +11,7 @@ function waTagih(hp, nama, ke, jumlah, due, telat, kasbon){
 }
 const waBtn = (url, label) => url
   ? `<a href="${url}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#16a34a;color:#fff;font-weight:800;padding:8px 12px;border-radius:10px;font-size:13px">💬 ${label || 'Ingatkan via WA'}</a>`
-  : '<span class="small" style="color:#b42318">No. HP anggota tidak tersedia</span>';
+  : '<span class="small" style="color:var(--kf-b42318,#b42318)">No. HP anggota tidak tersedia</span>';
 function pkIngatkan(p){ // dipakai kartu pinjaman berjalan
   if(!p.berikut) return '';
   const telat = p.berikut.due < pkHariIni ? Math.round((new Date(pkHariIni) - new Date(p.berikut.due)) / 864e5) : 0;
@@ -36,7 +36,7 @@ function svgBar(judul, bulan, seri){ // seri: [{key,warna,nama}] batang berkelom
   });
   const leg = seri.map(s => `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px"><i style="width:10px;height:10px;border-radius:3px;background:${s.warna};display:inline-block"></i>${esc(s.nama)}</span>`).join('');
   return `<div style="margin:14px 0 4px"><b class="small" style="font-size:13px">${esc(judul)}</b></div><div class="small" style="margin-bottom:2px">${leg}</div>
-    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(judul)}" style="background:#fff;border:1px solid #d6e6f8;border-radius:12px"><line x1="${pl}" x2="${W - pl}" y1="${H - pb}" y2="${H - pb}" stroke="#c9d8ea"></line>${g}</svg>`;
+    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(judul)}" style="background:var(--kb-ffffff,#fff);border:1px solid var(--kd-d6e6f8,#d6e6f8);border-radius:12px"><line x1="${pl}" x2="${W - pl}" y1="${H - pb}" y2="${H - pb}" stroke="#c9d8ea"></line>${g}</svg>`;
 }
 const STATUS_URUT = [['REVIEW_PENGURUS', 'Review Pengurus', '#f59e0b'], ['MENUNGGU_PIMPINAN', 'Menunggu Pimpinan', '#f97316'], ['MENUNGGU_PENCAIRAN', 'Menunggu Pencairan', '#0ea5e9'], ['DISETUJUI', 'Berjalan', '#16a34a'], ['LUNAS', 'Lunas', '#64748b'], ['DITOLAK', 'Ditolak', '#dc2626']];
 let pkStatData = null, pkDetailAktif = '';
@@ -51,7 +51,7 @@ async function pkBuka(status, kunci){
     if(r.expired){ pkExpired(); return; }
     if(pkDetailAktif !== kunci) return;
     if(!r.ok){ box.innerHTML = `<div class="err">${esc(r.msg)}</div>`; return; }
-    box.innerHTML = `<div class="ok" style="background:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">${DETAIL_JUDUL[kunci]} (${r.total})</b><span class="back-link" style="margin:0" onclick="pkBuka('${status}','${kunci}')">✕ Tutup</span></div>` +
+    box.innerHTML = `<div class="ok" style="background:var(--kb-ffffff,#fff)"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">${DETAIL_JUDUL[kunci]} (${r.total})</b><span class="back-link" style="margin:0" onclick="pkBuka('${status}','${kunci}')">✕ Tutup</span></div>` +
       (r.list.length ? r.list.map(x => pkDetailBaris(x, status)).join('') : '<p class="small">Tidak ada data.</p>') + (r.total > r.list.length ? `<p class="small">Menampilkan ${r.list.length} dari ${r.total}.</p>` : '') + '</div>';
     box.scrollIntoView({behavior:'smooth', block:'nearest'});
   }catch(e){ box.innerHTML = '<div class="err">Gagal memuat data. Periksa koneksi internet.</div>'; }
@@ -61,7 +61,7 @@ function pkMenungguPimpinan(list){ // kartu di halaman Validasi: pengajuan yang 
   const hari = s => s ? Math.max(0, Math.round((new Date(pkHariIni) - new Date(s)) / 864e5)) : 0;
   return `<div class="card"><b>⏳ Menunggu Keputusan Pimpinan (${list.length})</b><p class="small" style="margin:2px 0 8px">Sudah disetujui 3 pengurus, tinggal keputusan akhir pimpinan. Ketuk tombol bila perlu mengingatkan.</p>` + list.map(x => {
     const h = hari(x.sejak), ig = x.ingat ? `<div class="small" style="margin-top:3px">🔔 Terakhir diingatkan ${esc(pkWaktuLalu(x.ingat.t))} oleh ${esc(x.ingat.oleh)}${x.ingat.n > 1 ? ' (' + x.ingat.n + '×)' : ''}</div>` : '';
-    return `<div style="border-bottom:1px solid #d6e6f8;padding:9px 0">${pkBadge(x.jenis)}<b>${esc(x.nama)}</b> <span class="small">${esc(x.id)}</span>
+    return `<div style="border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8);padding:9px 0">${pkBadge(x.jenis)}<b>${esc(x.nama)}</b> <span class="small">${esc(x.id)}</span>
       <div class="small">${pkRp(x.nominal)}${x.jenis === 'KASBON' ? ' / 30 hari' : ' / ' + x.tenor + ' bln'}${x.sejak ? ' • menunggu ' + (h > 0 ? h + ' hari' : 'sejak hari ini') : ''}</div>${ig}
       ${pkBisaCatat ? `<div style="margin-top:6px"><button class="btn" style="width:auto;display:inline-block;padding:9px 14px;font-size:13.5px;background:#ea580c" onclick="pkIngatPimpinan('${esc(x.id)}', '${esc(x.nama)}')">🔔 Ingatkan Pimpinan</button></div>` : ''}</div>`;
   }).join('') + '</div>';
@@ -82,7 +82,7 @@ function pkDetailBaris(x, status){
   if(status === 'MENUNGGU_PENCAIRAN') extra = `<div class="small">💸 ${x.pencairan === 'REGULER' ? 'Reguler (tgl 6)' : 'Urgen (maks 2 hari kerja)'} • target <b>${pkTgl(x.target)}</b></div>`;
   if(status === 'DISETUJUI' || status === 'TERLAMBAT'){
     extra = `<div class="small">Sisa <b>${pkRp(x.sisa)}</b> • ${x.lunasKe}/${x.total} lunas${x.tglCair ? ' • cair ' + pkTgl(x.tglCair) : ''}</div>` +
-      (x.berikut ? `<div class="small">Berikutnya: ${kas ? 'pelunasan' : 'ke-' + x.berikut.ke}, jatuh tempo ${pkTgl(x.berikut.due)} (${pkRp(x.berikut.jumlah)})${x.telatHari ? ' <b style="color:#b42318">terlambat ' + x.telatHari + ' hari</b>' : ''}</div>` : '');
+      (x.berikut ? `<div class="small">Berikutnya: ${kas ? 'pelunasan' : 'ke-' + x.berikut.ke}, jatuh tempo ${pkTgl(x.berikut.due)} (${pkRp(x.berikut.jumlah)})${x.telatHari ? ' <b style="color:var(--kf-b42318,#b42318)">terlambat ' + x.telatHari + ' hari</b>' : ''}</div>` : '');
     if(x.telatHari) extra += `<div style="margin-top:6px">${waBtn(waTagih(x.hp, x.nama, x.berikut.ke, x.berikut.jumlah, x.berikut.due, x.telatHari, kas), 'Tagih via WA')}</div>`;
   }
   if(status === 'MENUNGGU_PIMPINAN'){
@@ -91,7 +91,7 @@ function pkDetailBaris(x, status){
   }
   if(status === 'LUNAS' && x.tglLunas) extra = `<div class="small">🎉 Lunas ${pkTgl(x.tglLunas)}</div>`;
   if(status === 'DITOLAK' && x.alasan) extra = `<div class="small"><i>“${esc(x.alasan)}”</i></div>`;
-  return `<div style="border-bottom:1px solid #d6e6f8;padding:9px 0">${pkBadge(x.jenis)}<b style="font-size:15px">${esc(x.nama)}</b> <span class="small">${esc(x.id)}</span><div class="small">${info}</div>${extra}</div>`;
+  return `<div style="border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8);padding:9px 0">${pkBadge(x.jenis)}<b style="font-size:15px">${esc(x.nama)}</b> <span class="small">${esc(x.id)}</span><div class="small">${info}</div>${extra}</div>`;
 }
 async function pkStatMuat(){
   pkDetailAktif = '';
@@ -106,13 +106,13 @@ async function pkStatMuat(){
     const total = Object.values(r.status).reduce((a, b) => a + b, 0);
     const perhatian = r.perhatian.length ? r.perhatian.map(x => {
       const telat = x.telatHari > 0, url = waTagih(x.hp, x.nama, x.ke, x.jumlah, x.due, x.telatHari, x.jenis === 'KASBON');
-      return `<div style="border-bottom:1px solid #d6e6f8;padding:8px 0"><b>${esc(x.nama)}</b> <span class="small">(${esc(x.id)})</span><br>
-        <span class="small">${x.jenis === 'KASBON' ? 'Pelunasan kasbon' : 'Angsuran ke-' + x.ke} • ${pkRp(x.jumlah)} • jatuh tempo ${pkTgl(x.due)} ${telat ? '<b style="color:#b42318">terlambat ' + x.telatHari + ' hari</b>' : x.sisaHari === 0 ? '<b style="color:#8a6100">hari ini</b>' : '<b style="color:#8a6100">' + x.sisaHari + ' hari lagi</b>'}</span><div style="margin-top:6px">${waBtn(url, telat ? 'Tagih via WA' : 'Ingatkan via WA')}</div></div>`;
+      return `<div style="border-bottom:1px solid var(--kd-d6e6f8,#d6e6f8);padding:8px 0"><b>${esc(x.nama)}</b> <span class="small">(${esc(x.id)})</span><br>
+        <span class="small">${x.jenis === 'KASBON' ? 'Pelunasan kasbon' : 'Angsuran ke-' + x.ke} • ${pkRp(x.jumlah)} • jatuh tempo ${pkTgl(x.due)} ${telat ? '<b style="color:var(--kf-b42318,#b42318)">terlambat ' + x.telatHari + ' hari</b>' : x.sisaHari === 0 ? '<b style="color:var(--kf-8a6100,#8a6100)">hari ini</b>' : '<b style="color:var(--kf-8a6100,#8a6100)">' + x.sisaHari + ' hari lagi</b>'}</span><div style="margin-top:6px">${waBtn(url, telat ? 'Tagih via WA' : 'Ingatkan via WA')}</div></div>`;
     }).join('') : '<p class="small">Tidak ada angsuran yang terlambat atau jatuh tempo dalam 3 hari. ✅</p>';
     $('pkStat').innerHTML = `
       <b style="font-size:15px">Ringkasan</b><span class="small"> • ${total} pengajuan (${r.jenis.KOPERASI} koperasi, ${r.jenis.KASBON} kasbon). Ketuk kotak untuk melihat datanya.</span>
       <div class="mgrid" style="margin-top:8px">${tiles}
-        <button class="stile wide" data-k="BERJALAN_SISA" onclick="pkBuka('DISETUJUI','BERJALAN_SISA')"><span class="num" style="font-size:26px;color:#134e8a">${pkRp(r.sisaBeredar)}</span><span class="lbl">Sisa Pinjaman Beredar</span><span class="hint">Lihat daftar ›</span></button>
+        <button class="stile wide" data-k="BERJALAN_SISA" onclick="pkBuka('DISETUJUI','BERJALAN_SISA')"><span class="num" style="font-size:26px;color:var(--kf-134e8a,#134e8a)">${pkRp(r.sisaBeredar)}</span><span class="lbl">Sisa Pinjaman Beredar</span><span class="hint">Lihat daftar ›</span></button>
         <button class="stile wide" data-k="TERLAMBAT" onclick="pkBuka('TERLAMBAT')" style="${r.terlambat.n ? 'border-color:#e74c3c' : ''}"><span class="num" style="font-size:26px;color:${r.terlambat.n ? '#b42318' : '#15803d'}">${r.terlambat.n} angsuran</span><span class="lbl">Terlambat • ${pkRp(r.terlambat.total)}</span><span class="hint">${r.terlambat.n ? 'Lihat daftar & tagih ›' : 'Tidak ada tunggakan ✅'}</span></button></div>
       <div id="pkDetail" style="margin-top:10px"></div>
       ${svgBar('Dana dicairkan vs angsuran masuk (6 bulan)', r.bulan, [{key:'cair', warna:'#134e8a', nama:'Dicairkan', fmt:juta}, {key:'angsuran', warna:'#16a34a', nama:'Angsuran masuk', fmt:juta}])}
@@ -206,7 +206,7 @@ function lpTampil(){
   $('lpRingkas').innerHTML = `<b>Periode ${pkTgl(r.dari)} s.d. ${pkTgl(r.sampai)}</b><div class="stt" style="margin-top:8px">
     <div><b>${k.diajukan}</b><span class="small">Pengajuan</span></div><div><b>${k.ditolak}</b><span class="small">Ditolak</span></div>
     <div><b>${pkRp(k.dicairkanRp)}</b><span class="small">Dicairkan (${k.dicairkanN} pinjaman)</span></div><div><b>${pkRp(k.angsuranMasukRp)}</b><span class="small">Angsuran masuk (${k.angsuranMasukN}×)</span></div>
-    <div><b>${pkRp(k.infaqRp)}</b><span class="small">Infaq perjanjian<br>terbayar ${pkRp(k.infaqTerbayar||0)} • ${k.infaqSisa ? '<b style="color:#b45309">sisa ' + pkRp(k.infaqSisa) + '</b>' : '✅ lunas'}</span></div><div><b>${pkRp(k.sisaBeredar)}</b><span class="small">Sisa beredar (saat ini)</span></div>
+    <div><b>${pkRp(k.infaqRp)}</b><span class="small">Infaq perjanjian<br>terbayar ${pkRp(k.infaqTerbayar||0)} • ${k.infaqSisa ? '<b style="color:var(--kf-b45309,#b45309)">sisa ' + pkRp(k.infaqSisa) + '</b>' : '✅ lunas'}</span></div><div><b>${pkRp(k.sisaBeredar)}</b><span class="small">Sisa beredar (saat ini)</span></div>
     <div style="grid-column:1/3;${k.tunggakanN ? 'border-color:#e74c3c' : ''}"><b>${k.tunggakanN} angsuran • ${pkRp(k.tunggakanRp)}</b><span class="small">Tunggakan (saat ini)</span></div></div>`;
   $('lpPreview').innerHTML = `<p class="small">Berkas ekspor memuat <b>${r.pengajuan.length}</b> baris pengajuan dan <b>${r.angsuran.length}</b> baris angsuran.</p>`;
 }
@@ -296,7 +296,7 @@ async function pkLihatPilih(){
     const r = await pkApi({a:'lihat_pengurus', token:pkToken}); if(r.expired){ pkExpired(); return; }
     if(!r.ok){ alert('❌ ' + r.msg); return; }
     const o = document.createElement('div'); o.id = 'pkLihatDlg'; o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:400;display:flex;align-items:center;justify-content:center;padding:20px';
-    o.innerHTML = '<div style="background:#fff;border-radius:16px;padding:16px;max-width:360px;width:100%"><b style="font-size:16px">👁️ Lihat aplikasi sebagai...</b><p class="small" style="margin:6px 0 10px">Tampilan BACA-SAJA: tidak ada data yang dapat dikirim atau diubah. Berlaku ' + r.menit + ' menit dan tercatat.</p>' +
+    o.innerHTML = '<div style="background:var(--kb-ffffff,#fff);border-radius:16px;padding:16px;max-width:360px;width:100%"><b style="font-size:16px">👁️ Lihat aplikasi sebagai...</b><p class="small" style="margin:6px 0 10px">Tampilan BACA-SAJA: tidak ada data yang dapat dikirim atau diubah. Berlaku ' + r.menit + ' menit dan tercatat.</p>' +
       r.pilihan.map(x => `<button class="btn" style="margin:0 0 8px;padding:11px;font-size:14px" onclick="pkLihatMulai('${esc(x.id)}')">${esc(x.nama)} <span style="font-weight:400">• ${esc(x.jabatan)}</span></button>`).join('') +
       '<button class="btn" style="margin:0;padding:10px;font-size:14px;background:#6b7f99" onclick="document.getElementById(\'pkLihatDlg\').remove()">Batal</button></div>';
     document.body.appendChild(o);
@@ -317,7 +317,7 @@ function pkLihatSpanduk(teks){
   let e = document.getElementById('pkLihatSpanduk');
   if(!teks){ if(e) e.remove(); return; }
   if(!e){ e = document.createElement('div'); e.id = 'pkLihatSpanduk'; e.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:260;background:#374151;color:#fff;padding:9px 14px;font-size:13px;font-weight:700;text-align:center;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap'; document.body.appendChild(e); }
-  e.innerHTML = '<span>👁️ LIHAT SAJA — ' + esc(teks) + ' (tidak ada data yang dikirim)</span><button onclick="pkLihatKeluar()" style="border:0;border-radius:8px;padding:6px 12px;font-weight:800;background:#fff;color:#374151">Kembali ke akun saya</button>';
+  e.innerHTML = '<span>👁️ LIHAT SAJA — ' + esc(teks) + ' (tidak ada data yang dikirim)</span><button onclick="pkLihatKeluar()" style="border:0;border-radius:8px;padding:6px 12px;font-weight:800;background:var(--kb-ffffff,#fff);color:var(--kf-374151,#374151)">Kembali ke akun saya</button>';
 }
 function pkLihatKeluar(habis){
   if(!pkAsliToken) return;
