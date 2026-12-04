@@ -314,7 +314,9 @@ async function pkCairkan(id){
   if(!await dialogKonfirmasi('Tandai pinjaman ' + pkNama(id) + ' sudah dicairkan pada ' + pkTgl(tgl) + '? Bukti transfer akan disimpan. Jadwal angsuran akan dibuat sejak tanggal ini.')) return;
   document.querySelectorAll('#pc-' + id + ' button').forEach(b => b.disabled = true);
   try{
-    const r = await pkApi({a:'cairkan', token:pkToken, id, tgl, foto});
+    let r = await pkApi({a:'cairkan', token:pkToken, id, tgl, foto});
+    if(r.expired){ pkExpired(); return; }
+    if(r.kurang && await dialogKonfirmasi('⚠️ ' + r.msg + '\n\nTetap catat pencairan ini? Pengurus lain akan diberi tahu.')) r = await pkApi({a:'cairkan', token:pkToken, id, tgl, foto, lanjut:true});
     if(r.expired){ pkExpired(); return; }
     if(r.ok) delete pkCairFoto[id];
     alert(r.ok ? r.msg : '❌ ' + r.msg);
