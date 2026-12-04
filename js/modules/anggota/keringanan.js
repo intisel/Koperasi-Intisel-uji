@@ -86,7 +86,7 @@ function renderKeringanan(){
   const terpakai = (dataSaya.krTerpakai || {})[p.id] || 0, maks = dataSaya.krMaks || 3;
   if(!dataSaya.krAkses && terpakai < maks){ $('krInfo').innerHTML = '🔒 Tombol pengajuan keringanan <b>belum aktif</b>. Hubungi pengurus koperasi dan minta untuk mengaktifkannya; setelah diaktifkan, formulir ini terbuka (berlaku beberapa hari).'; return; }
   if(terpakai >= maks){ $('krInfo').innerText = 'Keringanan sudah disetujui ' + terpakai + ' kali untuk pinjaman ini (maksimal ' + maks + ' kali). Silakan hubungi pengurus koperasi.'; return; }
-  $('krInfo').innerHTML = 'Bila bulan ini Anda tidak sanggup membayar angsuran secara penuh (misalnya gaji berkurang), ajukan permohonan di sini. Permohonan harus disetujui oleh <b>ketiga pengurus</b> (Penasehat, Ketua, Bendahara). Bila disetujui, kekurangannya digeser ke angsuran bulan berikutnya.<br>Keringanan yang sudah disetujui untuk pinjaman ini: <b>' + terpakai + ' dari maksimal ' + maks + ' kali</b>.';
+  $('krInfo').innerHTML = 'Bila bulan ini Anda tidak sanggup membayar angsuran secara penuh (misalnya gaji berkurang), ajukan permohonan di sini. Permohonan cukup disetujui oleh <b>2 dari 3 pengurus</b> (Penasehat, Ketua, Bendahara; siapa saja). Bila disetujui, kekurangannya digeser ke angsuran bulan berikutnya.<br>Keringanan yang sudah disetujui untuk pinjaman ini: <b>' + terpakai + ' dari maksimal ' + maks + ' kali</b>.';
   krKeAktif = t.ke; krSisaAktif = t.jumlah; form.style.display = 'block';
   $('krAngsuran').innerHTML = `Pinjaman <b>${esc(p.id)}</b><br>Angsuran ke-${t.ke} • jatuh tempo ${tglf(t.due)} • sisa <b>${rpf(t.jumlah)}</b>`;
   if(!$('krAlasan').options.length) $('krAlasan').innerHTML = Object.keys(KR_TEMPLATE).map(k => `<option value="${k}">${esc(KR_TEMPLATE[k].label)}</option>`).join('');
@@ -106,7 +106,7 @@ async function krKirim(){
   if(/\[[^\]]*\]/.test(u)){ alert('Lengkapi dulu bagian dalam tanda [ ] pada uraian dengan keadaan Anda yang sebenarnya, lalu hapus tandanya.'); $('krUraian').focus(); return; }
   if(u.length < 30){ alert('Tuliskan uraian alasan dengan jelas (minimal 30 huruf).'); return; }
   if(!krFotoData){ alert('Lampirkan foto bukti pendukung (ambil foto atau pilih dari galeri).'); return; }
-  if(!await dialogKonfirmasi('Kirim permohonan keringanan angsuran ke-' + krKeAktif + '?\nSanggup dibayar: ' + rpf(sg) + '\nDigeser ke bulan depan: ' + rpf(krSisaAktif - sg) + '\nPermohonan harus disetujui ketiga pengurus.\n\nKeterangan yang Anda isi harus benar.')) return;
+  if(!await dialogKonfirmasi('Kirim permohonan keringanan angsuran ke-' + krKeAktif + '?\nSanggup dibayar: ' + rpf(sg) + '\nDigeser ke bulan depan: ' + rpf(krSisaAktif - sg) + '\nPermohonan harus disetujui 2 dari 3 pengurus.\n\nKeterangan yang Anda isi harus benar.')) return;
   const btn = $('btnKr'); btn.disabled = true; btn.innerText = 'Mengambil lokasi...';
   const lok = await lokasiMinta(); // lokasi WAJIB untuk permohonan keringanan
   if(!lok || lok.err){ alert('Lokasi wajib dibagikan untuk mengirim permohonan keringanan.\n\n' + (lok && lok.err === 'ditolak' ? 'Izin lokasi ditolak. Buka pengaturan browser/HP, izinkan lokasi untuk situs ini, lalu coba lagi.' : 'Lokasi tidak dapat dibaca. Aktifkan GPS / layanan lokasi di HP, lalu coba lagi.')); btn.disabled = false; btn.innerText = 'Kirim Permohonan'; return; }
@@ -157,7 +157,7 @@ function kraPilih(nik){ const x = kraKand.find(p => p.nik === nik); if(!x) retur
 async function kraBuka(){
   if(!kraNik){ alert('Pilih anggota terlebih dahulu.'); return; }
   const x = kraKand.find(p => p.nik === kraNik) || {};
-  if(!await dialogKonfirmasi('Aktifkan tombol Ajukan Keringanan untuk ' + (x.nama || '') + '?\n\nAnggota akan mengisi permohonannya sendiri dan tetap harus disetujui ketiga pengurus.')) return;
+  if(!await dialogKonfirmasi('Aktifkan tombol Ajukan Keringanan untuk ' + (x.nama || '') + '?\n\nAnggota akan mengisi permohonannya sendiri dan tetap harus disetujui 2 dari 3 pengurus.')) return;
   try{
     const r = await pkApi({a:'kra_buka', token:pkToken, nik:kraNik});
     if(r.expired){ pkExpired(); return; }
@@ -186,7 +186,7 @@ function pkKrKartu(k){
     ${k.status === 'MENUNGGU' ? (k.bisaPutus ? `
       <textarea id="krK-${kid}" rows="2" placeholder="Komentar (wajib bila menolak). Komentar tampil di aplikasi anggota." style="margin-top:8px"></textarea>
       <div style="display:flex;gap:8px"><button class="btn" style="background:#16a34a;padding:12px;font-size:14px" onclick="pkKrPutus('${kid}','Y')">✔ Setujui</button><button class="btn" style="background:#dc2626;padding:12px;font-size:14px" onclick="pkKrPutus('${kid}','N')">✖ Tolak</button></div>`
-      : '<p class="small">Menunggu suara pengurus lain. Keputusan hanya dapat diberikan oleh Penasehat, Ketua, dan Bendahara (ketiganya harus setuju).</p>')
+      : '<p class="small">Menunggu suara pengurus lain. Keputusan hanya dapat diberikan oleh Penasehat, Ketua, dan Bendahara (cukup 2 dari 3 setuju).</p>')
       : `<div class="small" style="margin-top:6px"><b>${st}</b> oleh ${esc(k.oleh)} • ${esc(k.waktuPutus)}${k.komentar ? '<br><i>“' + esc(k.komentar) + '”</i>' : ''}</div>`}
   </div>`;
 }
@@ -204,7 +204,7 @@ async function pkKrBukti(kid){
 async function pkKrPutus(kid, v){
   const kom = ($('krK-' + kid).value || '').trim();
   if(v === 'N' && !kom){ alert('Alasan penolakan wajib diisi.'); return; }
-  if(!await dialogKonfirmasi((v === 'Y' ? 'Setujui permohonan keringanan ini? Permohonan baru berlaku bila ketiga pengurus menyetujui.' : 'Tolak permohonan keringanan ini?') + '\n\nLanjutkan?')) return;
+  if(!await dialogKonfirmasi((v === 'Y' ? 'Setujui permohonan keringanan ini? Permohonan berlaku bila 2 dari 3 pengurus menyetujui.' : 'Tolak permohonan keringanan ini?') + '\n\nLanjutkan?')) return;
   document.querySelectorAll('#kr-' + kid + ' button').forEach(b => b.disabled = true);
   try{
     const r = await pkApi({a:'kr_putus', token:pkToken, kid, v, komentar:kom});
